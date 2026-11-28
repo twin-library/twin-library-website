@@ -1,126 +1,466 @@
 
-from pathlib import Path
-
-html = r'''<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6c3df4">
-  <title>مكتبة التوأم | كل اللي محتاجه في مكان واحد</title>
-  <meta name="description" content="مكتبة التوأم - أبيس، الإسكندرية. أدوات مدرسية ومكتبية وطلبات أونلاين مع خدمة توصيل داخل أبيس.">
-  <style>
-    :root{--purple:#6c3df4;--pink:#ff5ca8;--yellow:#ffd84d;--ink:#202033;--muted:#686879;--bg:#fbf9ff;--card:#fff;--line:#eee9fb}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}
-    .top{background:var(--ink);color:#fff;text-align:center;padding:8px 12px;font-size:13px}
-    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 7px 18px #6c3df433}
-    .links{display:flex;gap:20px;font-size:14px;color:#55556a}.links a:hover{color:var(--purple)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:13px;background:var(--purple);color:white;font-weight:800;box-shadow:0 7px 18px #6c3df42b}
-    .btn.alt{background:#fff;color:var(--purple);border:1px solid #e5dcff;box-shadow:none}
-    .hero{max-width:1120px;margin:26px auto 0;padding:20px 18px}
-    .hero-box{overflow:hidden;position:relative;border-radius:28px;padding:clamp(28px,6vw,66px);background:linear-gradient(120deg,#6c3df4,#9658f6 55%,#ff65a9);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
-    .hero-box:after{content:"";position:absolute;width:300px;height:300px;border:45px solid #ffffff18;border-radius:50%;left:-90px;bottom:-180px}
-    .eyebrow{display:inline-block;background:#ffffff25;padding:6px 12px;border-radius:30px;font-size:13px}
-    h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:15px 0}.hero p{font-size:17px;color:#f4edff;max-width:560px}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero .btn{background:var(--yellow);color:#30224b;box-shadow:none}.hero .btn.alt{background:#ffffff20;color:white;border-color:#ffffff66}
-    .hero-art{font-size:clamp(100px,18vw,190px);text-align:center;filter:drop-shadow(0 14px 15px #35108055);transform:rotate(-7deg)}
-    .wrap{max-width:1120px;margin:auto;padding:38px 18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.section-head h2{font-size:27px;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:14px}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature,.category,.product,.info-card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 8px 24px #33205b08}
-    .feature .ico{font-size:28px}.feature strong{display:block;margin:6px 0}.feature span{color:var(--muted);font-size:13px}
-    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{text-align:center;transition:.2s}.category:hover,.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #33205b12}.category .ico{font-size:35px}.category b{display:block;margin-top:5px}
-    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product{transition:.2s}.product-top{height:125px;border-radius:14px;background:linear-gradient(135deg,#f1eaff,#fff0f7);display:grid;place-items:center;font-size:57px;margin-bottom:13px}.product h3{margin:0 0 4px;font-size:17px}.product p{margin:0;color:var(--muted);font-size:13px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.price{font-weight:900;color:var(--purple);font-size:14px}.small-btn{background:#f0eaff;color:var(--purple);padding:8px 11px;border-radius:10px;font-size:13px;font-weight:800}
-    .banner{border-radius:22px;background:#fff4cc;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner h2{margin:0 0 5px}.banner p{margin:0;color:#6e5a20;font-size:14px}
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.info-card h3{margin:0 0 8px}.info-card p{color:var(--muted);margin:5px 0}
-    footer{background:#201d32;color:#fff;padding:30px 18px;text-align:center}footer p{color:#c9c3d8;font-size:13px;margin:6px}
-    .float{position:fixed;bottom:17px;left:17px;z-index:20;background:#20bd68;color:#fff;border-radius:50px;padding:13px 17px;font-weight:900;box-shadow:0 8px 24px #0003}
-    @media(max-width:760px){.links{display:none}.hero-box{grid-template-columns:1fr}.hero-art{display:none}.features{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
-    @media(max-width:420px){.products{grid-template-columns:1fr 1fr}.product-top{height:95px;font-size:43px}.product{padding:12px}.product h3{font-size:15px}.small-btn{padding:7px;font-size:12px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#713cf4">
+<title>مكتبة التوأم | الموقع الرسمي</title>
+<meta name="description" content="مكتبة التوأم - أبيس الإسكندرية. أدوات مدرسية ومكتبية وطلبات واتساب وتوصيل للمنازل.">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#faf8ff;
+ color:#25213a;
+ line-height:1.8;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.top{
+ background:#211b36;
+ color:white;
+ text-align:center;
+ padding:9px;
+ font-size:14px;
+}
+header{
+ background:#fff;
+ position:sticky;
+ top:0;
+ z-index:10;
+ box-shadow:0 3px 15px #0000000c;
+}
+nav{
+ max-width:1150px;
+ margin:auto;
+ padding:12px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:21px;
+ font-weight:bold;
+}
+.logo{
+ width:48px;height:48px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ color:white;
+ background:linear-gradient(135deg,#713cf4,#f34eaa);
+}
+.navlinks{display:flex;gap:20px;font-size:14px}
+.navlinks a:hover{color:#713cf4}
+.btn{
+ display:inline-block;
+ border:0;
+ border-radius:13px;
+ padding:11px 19px;
+ background:#713cf4;
+ color:white;
+ font-weight:bold;
+}
+.btn:hover{opacity:.9}
+.hero{
+ max-width:1150px;
+ margin:28px auto;
+ padding:18px;
+}
+.hero-box{
+ border-radius:30px;
+ padding:55px 35px;
+ background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);
+ color:white;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;
+ gap:20px;
+ overflow:hidden;
+}
+.hero h1{
+ font-size:clamp(32px,5vw,53px);
+ line-height:1.4;
+ margin:15px 0;
+}
+.hero p{font-size:17px;color:#fff}
+.hero-art{
+ text-align:center;
+ font-size:clamp(90px,16vw,170px);
+}
+.tag{
+ background:#ffffff30;
+ padding:7px 15px;
+ border-radius:30px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.yellow{background:#ffdc52;color:#302344}
+.white{background:#ffffff20;border:1px solid #ffffff70;color:white}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:30px 18px;
+}
+.heading{margin-bottom:20px}
+.heading h2{font-size:27px;margin:0}
+.heading p{color:#777;margin:4px 0}
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.card{
+ background:white;
+ border:1px solid #eee8fa;
+ border-radius:20px;
+ padding:22px;
+ box-shadow:0 7px 25px #33205b08;
+}
+.feature-icon{font-size:32px}
+.card h3{margin:8px 0}
+.muted{color:#777;font-size:14px}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+.category{
+ text-align:center;
+ background:white;
+ border:1px solid #eee8fa;
+ border-radius:18px;
+ padding:22px 10px;
+ transition:.2s;
+}
+.category:hover{transform:translateY(-4px)}
+.category span{font-size:38px}
+.category b{display:block;margin-top:8px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.product{
+ background:white;
+ border:1px solid #eee8fa;
+ border-radius:20px;
+ padding:15px;
+ transition:.2s;
+}
+.product:hover{transform:translateY(-4px)}
+.product-image{
+ height:135px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ font-size:60px;
+ background:linear-gradient(135deg,#f0eaff,#fff0f7);
+}
+.product h3{margin:12px 0 3px;font-size:17px}
+.product p{margin:0;color:#777;font-size:13px}
+.product-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-top:13px;
+}
+.price{color:#713cf4;font-weight:bold;font-size:14px}
+.order-btn{
+ background:#eee8ff;
+ color:#713cf4;
+ border:0;
+ padding:8px 13px;
+ border-radius:10px;
+ font-weight:bold;
+}
+.delivery{
+ background:#fff2c5;
+ border-radius:23px;
+ padding:25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+.delivery h2{margin:0}
+.delivery p{margin:5px 0;color:#705b21}
+.contact{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.contact .card{padding:25px}
+footer{
+ background:#211b36;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:30px;
+}
+footer p{color:#c9c1dc;font-size:13px}
+.float{
+ position:fixed;
+ bottom:17px;
+ left:17px;
+ z-index:20;
+ background:#20bd68;
+ color:white;
+ border-radius:50px;
+ padding:12px 19px;
+ font-weight:bold;
+ box-shadow:0 8px 20px #0003;
+}
+@media(max-width:750px){
+ .navlinks{display:none}
+ .hero-box{grid-template-columns:1fr;padding:35px 23px}
+ .hero-art{display:none}
+ .features{grid-template-columns:1fr}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .contact{grid-template-columns:1fr}
+ .delivery{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:420px){
+ .product{padding:11px}
+ .product-image{height:100px;font-size:45px}
+ .product h3{font-size:14px}
+ .order-btn{font-size:12px;padding:7px}
+}
+</style>
 </head>
+
 <body>
-  <div class="top">🚚 توصيل الطلبات للمنازل بـ 30 جنيه داخل أبيس — اطلب دلوقتي على واتساب</div>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="#home"><span class="logo">📚</span><span>مكتبة التوأم</span></a>
-      <div class="links"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#contact">تواصل معنا</a></div>
-      <a class="btn" href="https://wa.me/201229278210" target="_blank" rel="noopener">اطلب واتساب</a>
-    </nav>
-  </header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="hero-box">
-        <div>
-          <span class="eyebrow">✨ أهلاً بيك في مكتبة التوأم</span>
-          <h1>كل اللي محتاجه…<br>هتلاقيه عندنا 💜</h1>
-          <p>أدوات مدرسية ومكتبية ومستلزمات لكل يوم. ابعتلنا طلبك على واتساب وإحنا نجهزهولك بكل سهولة.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#products">🛍️ شوف المنتجات</a>
-            <a class="btn alt" href="https://wa.me/201229278210" target="_blank" rel="noopener">💬 كلمنا دلوقتي</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">🎒✏️📚</div>
-      </div>
-    </section>
+<div class="top">
+🚚 توصيل الطلبات للمنازل بـ 30 جنيه داخل أبيس — اطلب دلوقتي على واتساب
+</div>
 
-    <section class="wrap">
-      <div class="features">
-        <div class="feature"><div class="ico">🚚</div><strong>توصيل لحد البيت</strong><span>30 جنيه داخل أبيس</span></div>
-        <div class="feature"><div class="ico">💬</div><strong>طلب سهل وسريع</strong><span>اطلب مباشرة من خلال واتساب</span></div>
-        <div class="feature"><div class="ico">💜</div><strong>خدمة تهمنا</strong><span>مكتبة التوأم دايمًا معاك</span></div>
-      </div>
-    </section>
+<header>
+<nav>
+<a href="#home" class="brand">
+<span class="logo">📚</span>
+<span>مكتبة التوأم</span>
+</a>
 
-    <section class="wrap" id="categories">
-      <div class="section-head"><div><h2>أقسام المكتبة</h2><p>اختار القسم اللي بتدور عليه</p></div></div>
-      <div class="categories">
-        <a class="category" href="#products"><div class="ico">✏️</div><b>أدوات كتابة</b></a>
-        <a class="category" href="#products"><div class="ico">📒</div><b>كشاكيل ودفاتر</b></a>
-        <a class="category" href="#products"><div class="ico">🎨</div><b>ألوان ورسم</b></a>
-        <a class="category" href="#products"><div class="ico">🎒</div><b>مستلزمات مدرسية</b></a>
-      </div>
-    </section>
+<div class="navlinks">
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">تواصل معنا</a>
+</div>
 
-    <section class="wrap" id="products">
-      <div class="section-head"><div><h2>منتجات المكتبة</h2><p>دي أمثلة للأقسام — اسألنا عن الأنواع والأسعار المتاحة</p></div></div>
-      <div class="products">
-        <article class="product"><div class="product-top">🖊️</div><h3>أقلام وأدوات كتابة</h3><p>أقلام جاف ورصاص وأدوات متنوعة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('أقلام وأدوات كتابة')">اطلب</button></div></article>
-        <article class="product"><div class="product-top">📓</div><h3>كشاكيل ودفاتر</h3><p>دفاتر وكراسات بمقاسات مختلفة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('كشاكيل ودفاتر')">اطلب</button></div></article>
-        <article class="product"><div class="product-top">🖍️</div><h3>ألوان وأدوات رسم</h3><p>مستلزمات التلوين والرسم</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('ألوان وأدوات رسم')">اطلب</button></div></article>
-        <article class="product"><div class="product-top">📐</div><h3>أدوات هندسية</h3><p>مساطر وأطقم هندسة وغيرها</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('أدوات هندسية')">اطلب</button></div></article>
-        <article class="product"><div class="product-top">🎒</div><h3>شنط ومستلزمات مدارس</h3><p>مستلزمات للمدرسة والدراسة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('شنط ومستلزمات مدارس')">اطلب</button></div></article>
-        <article class="product"><div class="product-top">📎</div><h3>أدوات مكتبية متنوعة</h3><p>كل المستلزمات المكتبية اليومية</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="small-btn" onclick="order('أدوات مكتبية متنوعة')">اطلب</button></div></article>
-      </div>
-    </section>
+<a class="btn" href="https://wa.me/201229278210" target="_blank">
+اطلب واتساب 💬
+</a>
+</nav>
+</header>
 
-    <section class="wrap">
-      <div class="banner"><div><h2>طلبك لحد باب البيت 🚚</h2><p>خدمة توصيل الطلبات للمنازل بـ 30 جنيه داخل أبيس.</p></div><a class="btn" href="https://wa.me/201229278210?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">اطلب دلوقتي</a></div>
-    </section>
+<main id="home">
 
-    <section class="wrap" id="contact">
-      <div class="section-head"><div><h2>زورنا أو كلمنا</h2><p>مكتبة التوأم — في خدمتك دايمًا</p></div></div>
-      <div class="contact-grid">
-        <div class="info-card"><h3>📍 عنوان المكتبة</h3><p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p></div>
-        <div class="info-card"><h3>📱 واتساب وطلبات</h3><p>01229278210</p><a class="btn" href="https://wa.me/201229278210" target="_blank" rel="noopener">ابدأ محادثة واتساب</a></div>
-      </div>
-    </section>
-  </main>
+<section class="hero">
+<div class="hero-box">
+<div>
+<span class="tag">✨ أهلاً بيك في مكتبة التوأم</span>
+<h1>كل اللي محتاجه...<br>هتلاقيه عندنا 💜</h1>
+<p>
+أدوات مدرسية ومكتبية ومستلزمات لكل يوم.
+ابعتلنا طلبك على واتساب وإحنا نجهزهولك بكل سهولة.
+</p>
+<div class="actions">
+<a class="btn yellow" href="#products">🛍️ شوف المنتجات</a>
+<a class="btn white" href="https://wa.me/201229278210" target="_blank">💬 كلمنا دلوقتي</a>
+</div>
+</div>
+<div class="hero-art">🎒✏️📚</div>
+</div>
+</section>
 
-  <footer><strong>📚 مكتبة التوأم</strong><p>كل اللي محتاجه في مكان واحد 💜</p><p>الإسكندرية — أبيس | توصيل داخل أبيس بـ 30 جنيه</p><p>© <span id="year"></span> مكتبة التوأم — جميع الحقوق محفوظة</p></footer>
-  <a class="float" href="https://wa.me/201229278210" target="_blank" rel="noopener">واتساب 💬</a>
-  <script>
-    function order(product){
-      const message = `أهلاً مكتبة التوأم، عايز أستفسر/أطلب: ${product}. ممكن أعرف الأنواع والأسعار؟`;
-      window.open('https://wa.me/201229278210?text='+encodeURIComponent(message),'_blank');
-    }
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+<section class="container">
+<div class="features">
+<div class="card">
+<div class="feature-icon">🚚</div>
+<h3>توصيل لحد البيت</h3>
+<div class="muted">30 جنيه داخل أبيس</div>
+</div>
+<div class="card">
+<div class="feature-icon">💬</div>
+<h3>طلب سهل وسريع</h3>
+<div class="muted">اطلب مباشرة من خلال واتساب</div>
+</div>
+<div class="card">
+<div class="feature-icon">💜</div>
+<h3>مكتبة التوأم</h3>
+<div class="muted">كل اللي محتاجه في مكان واحد</div>
+</div>
+</div>
+</section>
+
+<section class="container" id="categories">
+<div class="heading">
+<h2>🌟 أقسام المكتبة</h2>
+<p>اختار القسم اللي بتدور عليه</p>
+</div>
+
+<div class="categories">
+<a class="category" href="#products">
+<span>✏️</span><b>أدوات كتابة</b>
+</a>
+<a class="category" href="#products">
+<span>📒</span><b>كشاكيل ودفاتر</b>
+</a>
+<a class="category" href="#products">
+<span>🎨</span><b>ألوان ورسم</b>
+</a>
+<a class="category" href="#products">
+<span>🎒</span><b>مستلزمات مدرسية</b>
+</a>
+</div>
+</section>
+
+<section class="container" id="products">
+<div class="heading">
+<h2>🛍️ منتجات المكتبة</h2>
+<p>اسألنا على الأنواع والأسعار المتاحة</p>
+</div>
+
+<div class="products">
+
+<div class="product">
+<div class="product-image">🖊️</div>
+<h3>أقلام وأدوات كتابة</h3>
+<p>أقلام جاف ورصاص وأدوات متنوعة</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('أقلام وأدوات كتابة')">اطلب الآن</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-image">📓</div>
+<h3>كشاكيل ودفاتر</h3>
+<p>دفاتر وكراسات بمقاسات مختلفة</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('كشاكيل ودفاتر')">اطلب الآن</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-image">🖍️</div>
+<h3>ألوان وأدوات رسم</h3>
+<p>مستلزمات التلوين والرسم</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('ألوان وأدوات رسم')">اطلب الآن</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-image">📐</div>
+<h3>أدوات هندسية</h3>
+<p>مساطر وأطقم هندسة وغيرها</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('أدوات هندسية')">اطلب الآن</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-image">🎒</div>
+<h3>شنط ومستلزمات مدارس</h3>
+<p>مستلزمات للمدرسة والدراسة</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('شنط ومستلزمات مدارس')">اطلب الآن</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-image">📎</div>
+<h3>أدوات مكتبية متنوعة</h3>
+<p>كل المستلزمات المكتبية اليومية</p>
+<div class="product-bottom">
+<span class="price">اسأل عن السعر</span>
+<button class="order-btn" onclick="order('أدوات مكتبية متنوعة')">اطلب الآن</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="container">
+<div class="delivery">
+<div>
+<h2>🚚 طلبك لحد باب البيت</h2>
+<p>خدمة توصيل الطلبات للمنازل بـ 30 جنيه داخل أبيس.</p>
+</div>
+<a class="btn" href="https://wa.me/201229278210?text=أهلاً،%20عايز%20أطلب%20من%20مكتبة%20التوأم" target="_blank">
+اطلب دلوقتي
+</a>
+</div>
+</section>
+
+<section class="container" id="contact">
+<div class="heading">
+<h2>📍 زورنا أو كلمنا</h2>
+<p>مكتبة التوأم — في خدمتك دايمًا</p>
+</div>
+
+<div class="contact">
+<div class="card">
+<h3>📍 عنوان المكتبة</h3>
+<p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p>
+</div>
+
+<div class="card">
+<h3>📱 واتساب وطلبات</h3>
+<p>01229278210</p>
+<a class="btn" href="https://wa.me/201229278210" target="_blank">
+ابدأ محادثة واتساب
+</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>📚 مكتبة التوأم</h2>
+<p>كل اللي محتاجه في مكان واحد 💜</p>
+<p>الإسكندرية — أبيس</p>
+<p>توصيل داخل أبيس بـ 30 جنيه</p>
+<p>© <span id="year"></span> مكتبة التوأم — جميع الحقوق محفوظة</p>
+</footer>
+
+<a class="float" href="https://wa.me/201229278210" target="_blank">
+💬 واتساب
+</a>
+
+<script>
+function order(product){
+ const message =
+ `أهلاً مكتبة التوأم ❤️
+عايز أطلب: ${product}
+ممكن أعرف الأنواع والأسعار المتاحة؟`;
+ window.open(
+ 'https://wa.me/201229278210?text='+encodeURIComponent(message),
+ '_blank'
+ );
+}
+document.getElementById('year').textContent =
+ new Date().getFullYear();
+</script>
+
 </body>
-</html>'''
-
-path = Path("/mnt/data/index.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size} bytes)")
+         </html>
+  

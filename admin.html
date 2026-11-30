@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة مكتبة التوأم</title>
+<style>
+body{font-family:Tahoma;background:#f7f3ff;margin:0;padding:20px;color:#25213a}
+main{max-width:600px;margin:auto}
+.card{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 4px 15px #0001}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font:inherit}
+button{background:#713cf4;color:white;border:0;padding:12px 18px;border-radius:10px;font:inherit;cursor:pointer;margin:4px}
+.danger{background:#d93656}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+</style>
+</head>
+<body>
+<main>
+<h2>📚 إدارة مكتبة التوأم</h2>
+
+<div class="card" id="loginBox">
+<h3>🔐 دخول المدير</h3>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">تسجيل الدخول</button>
+<p id="message"></p>
+</div>
+
+<div id="adminPanel" hidden>
+<div class="card">
+<h3>📢 إضافة إعلان أو خصم</h3>
+<input id="title" placeholder="عنوان الإعلان">
+<textarea id="details" placeholder="تفاصيل الإعلان"></textarea>
+<input id="discount" placeholder="مثلاً: خصم 20%">
+<button onclick="addAnnouncement()">نشر الإعلان</button>
+</div>
+
+<div class="card">
+<h3>📋 الإعلانات المنشورة</h3>
+<div id="announcements">جاري التحميل...</div>
+</div>
+
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+</main>
+
+<script type="module">
+import {
+auth,db,signInWithEmailAndPassword,signOut,onAuthStateChanged,
+collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp
+} from "./firebase.js";
+
+const ADMIN_UID="Ec3sRJoRgAg4jbweijMRhH81rgF3";
+const $=id=>document.getElementById(id);
+let manager=null;
+
+window.login=async()=>{
+try{
+const result=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+if(result.user.uid!==ADMIN_UID){
+await signOut(auth);
+$("message").textContent="هذا الحساب ليس حساب المدير.";
+}
+}catch(e){$("message").textContent="تعذر تسجيل الدخول. راجع البيانات.";}
+};
+
+onAuthStateChanged(auth,user=>{
+manager=user;
+const allowed=!!user&&user.uid===ADMIN_UID;
+$("loginBox").hidden=allowed;
+$("adminPanel").hidden=!allowed;
+if(allowed)loadAnnouncements();
+});
+
+window.logout=()=>signOut(auth);
+
+window.addAnnouncement=async()=>{
+if(!manager||manager.uid!==ADMIN_UID)return alert("غير مسموح.");
+const title=$("title").value.trim();
+const details=$("details").value.trim();
+const discount=$("discount").value.trim();
+if(!title||!details)return alert("اكتب عنوان الإعلان والتفاصيل.");
+try{
+await addDoc(collection(db,"announcements"),{
+title,details,discount,active:true,createdAt:serverTimestamp()
+});
+$("title").value="";
+$("details").value="";
+$("discount").value="";
+alert("تم نشر الإعلان ❤️");
+loadAnnouncements();
+}catch(e){alert("تعذر النشر. راجع قواعد Firebase.");}
+};
+
+async function loadAnnouncements(){
+const host=$("announcements");
+host.textContent="جاري التحميل...";
+try{
+const result=await getDocs(collection(db,"announcements"));
+host.replaceChildren();
+result.forEach(item=>{
+const data=item.data();
+const box=document.createElement("div");
+box.className="item";
+const heading=document.createElement("b");
+heading.textContent=data.title||"إعلان";
+const description=document.createElement("p");
+description.textContent=data.details||"";
+const discount=document.createElement("p");
+discount.textContent=data.discount||"";
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="حذف الإعلان";
+remove.onclick=()=>removeAnnouncement(item.id);
+box.append(heading,description,discount,remove);
+host.appendChild(box);
+});
+if(!host.children.length)host.textContent="لا توجد إعلانات حتى الآن.";
+}catch(e){host.textContent="تعذر تحميل الإعلانات.";}
+}
+
+async function removeAnnouncement(id){
+if(!manager||manager.uid!==ADMIN_UID)return;
+if(!confirm("هل تريد حذف الإعلان؟"))return;
+try{
+await deleteDoc(doc(db,"announcements",id));
+loadAnnouncements();
+}catch(e){alert("تعذر الحذف.");}
+}
+</script>
+</body>
+</html>

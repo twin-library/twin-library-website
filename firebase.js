@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
@@ -15,7 +16,11 @@ import {
   getDocs,
   query,
   where,
-  serverTimestamp
+  serverTimestamp,
+  updateDoc,
+  deleteDoc,
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -42,5 +47,9 @@ export {
   getDocs,
   query,
   where,
-  serverTimestamp
+  serverTimestamp,
+  updateDoc,
+  deleteDoc,
+  doc,
+  getDoc
 };

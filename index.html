@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#713cf4">
-<meta name="description" content="مكتبة التوأم - أبيس الإسكندرية. أدوات مدرسية وكتب تأسيس وكتب دراسية وخدمات متنوعة.">
+<meta name="description" content="مكتبة التوأم - أبيس الإسكندرية">
 <link rel="manifest" href="./manifest.json">
 <title>مكتبة التوأم | الموقع الرسمي</title>
 
@@ -14,21 +14,20 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 a{text-decoration:none;color:inherit}
-button,input,select{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
-.top{background:#211b36;color:#fff;text-align:center;padding:8px 12px;font-size:13px}
-header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0000000c}
+.top{background:#211b36;color:white;text-align:center;padding:8px;font-size:13px}
+header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0000000c}
 nav{max-width:1150px;margin:auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:bold}
 .logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:26px;color:white;background:linear-gradient(135deg,var(--purple),var(--pink))}
 .navlinks{display:flex;gap:18px;font-size:14px}
 .navlinks a:hover{color:var(--purple)}
-.btn{display:inline-block;border:0;border-radius:13px;padding:10px 17px;background:var(--purple);color:#fff;font-weight:bold}
+.btn{display:inline-block;border:0;border-radius:13px;padding:10px 17px;background:var(--purple);color:white;font-weight:bold;margin:3px}
 .btn:hover{opacity:.9}
 .hero{max-width:1150px;margin:25px auto;padding:0 18px}
-.hero-box{border-radius:28px;padding:48px 32px;background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;overflow:hidden}
-.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.4;margin:14px 0}
-.hero p{font-size:16px}
+.hero-box{border-radius:28px;padding:48px 32px;background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.4}
 .hero-art{text-align:center;font-size:clamp(85px,15vw,155px)}
 .tag{background:#ffffff30;padding:6px 14px;border-radius:30px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -39,19 +38,18 @@ nav{max-width:1150px;margin:auto;padding:10px 18px;display:flex;justify-content:
 .heading h2{font-size:26px;margin:0}
 .heading p{color:var(--muted);margin:3px 0}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 7px 25px #33205b08}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 7px 25px #33205b08}
 .feature-icon{font-size:30px}
 .card h3{margin:7px 0}
-.muted{color:var(--muted);font-size:14px}
+.muted,.hint{color:var(--muted);font-size:13px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 8px;text-align:center;font-weight:bold;color:var(--ink)}
+.category{border:1px solid var(--line);background:white;border-radius:16px;padding:15px 8px;text-align:center;font-weight:bold;color:var(--ink)}
 .category span{display:block;font-size:32px}
 .category.active,.category:hover{border-color:var(--purple);background:#f1ebff;color:var(--purple)}
-.shop-tools{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap}
-.search{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;outline:none}
-.search:focus{border-color:var(--purple)}
+.shop-tools{display:flex;gap:10px;margin:15px 0}
+.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:white}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.product{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px;transition:.2s}
+.product{background:white;border:1px solid var(--line);border-radius:19px;padding:14px}
 .product:hover{transform:translateY(-3px);box-shadow:0 8px 25px #33205b10}
 .product-image{height:125px;border-radius:14px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#f0eaff,#fff0f7)}
 .product h3{margin:10px 0 2px;font-size:16px}
@@ -59,17 +57,17 @@ nav{max-width:1150px;margin:auto;padding:10px 18px;display:flex;justify-content:
 .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:12px}
 .price{color:var(--purple);font-weight:bold;font-size:14px}
 .add-btn{background:#eee8ff;color:var(--purple);border:0;padding:8px 12px;border-radius:10px;font-weight:bold}
-.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+.empty{text-align:center;padding:25px;color:var(--muted)}
 .delivery{background:#fff2c5;border-radius:21px;padding:23px;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-footer{background:#211b36;color:#fff;text-align:center;padding:27px 15px;margin-top:25px}
+footer{background:#211b36;color:white;text-align:center;padding:27px 15px;margin-top:25px}
 footer p{color:#c9c1dc;font-size:13px}
-.float{position:fixed;bottom:16px;left:15px;z-index:25;background:#20bd68;color:#fff;border-radius:50px;padding:11px 17px;font-weight:bold;box-shadow:0 8px 20px #0003}
-.cart-fab{position:fixed;bottom:16px;right:15px;z-index:25;background:var(--purple);color:white;border:0;border-radius:50px;padding:11px 17px;font-weight:bold;box-shadow:0 8px 20px #0003}
+.float{position:fixed;bottom:16px;left:15px;z-index:25;background:#20bd68;color:white;border-radius:50px;padding:11px 17px;font-weight:bold}
+.cart-fab{position:fixed;bottom:16px;right:15px;z-index:25;background:var(--purple);color:white;border:0;border-radius:50px;padding:11px 17px;font-weight:bold}
 .count{display:inline-grid;place-items:center;background:#ffdc52;color:#302344;border-radius:50%;min-width:22px;height:22px;margin-right:4px;font-size:12px}
 .overlay{position:fixed;inset:0;background:#17112688;z-index:40;display:none;align-items:flex-end;justify-content:center}
 .overlay.show{display:flex}
-.cart-panel{background:#fff;width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:23px 23px 0 0;padding:20px}
+.cart-panel{background:white;width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:23px 23px 0 0;padding:20px}
 .cart-head{display:flex;justify-content:space-between;align-items:center}
 .close{border:0;background:#f1edfa;border-radius:10px;padding:6px 12px;font-size:20px}
 .cart-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
@@ -77,11 +75,18 @@ footer p{color:#c9c1dc;font-size:13px}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{border:0;background:#eee8ff;color:var(--purple);border-radius:8px;width:28px;height:28px;font-weight:bold}
 .totals{background:#f8f5ff;border-radius:14px;padding:12px;margin:14px 0}
-.total-line{display:flex;justify-content:space-between}
-.checkout input{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;margin:5px 0 10px}
-.checkout label{font-size:13px;font-weight:bold}
+.total-line{display:flex;justify-content:space-between;gap:10px}
+.checkout input,.account-input{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;margin:5px 0 10px}
+.checkout label,.account-box label{font-size:13px;font-weight:bold}
 .checkout .btn{width:100%;margin-top:8px}
-.hint{font-size:12px;color:var(--muted)}
+.account-box{max-width:650px}
+.account-box input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:5px 0 12px}
+.account-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.account-status{padding:12px;background:#f1ebff;border-radius:12px;margin-bottom:15px}
+.order-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:white}
+.order-card p{margin:4px 0;font-size:14px}
+.status-new{color:#a66b00;font-weight:bold}
+.status-other{color:var(--purple);font-weight:bold}
 @media(max-width:750px){
 .navlinks{display:none}
 .hero-box{grid-template-columns:1fr;padding:32px 22px}
@@ -104,7 +109,7 @@ footer p{color:#c9c1dc;font-size:13px}
 
 <body>
 
-<div class="top">🚚 توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس — اطلب دلوقتي على واتساب</div>
+<div class="top">🚚 توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس — اطلب دلوقتي</div>
 
 <header>
 <nav>
@@ -113,6 +118,7 @@ footer p{color:#c9c1dc;font-size:13px}
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
 <a href="#products">المنتجات والخدمات</a>
+<a href="#account">حسابي</a>
 <a href="#contact">تواصل معنا</a>
 </div>
 <a class="btn" href="https://wa.me/201229278210" target="_blank" rel="noopener">واتساب 💬</a>
@@ -126,10 +132,10 @@ footer p{color:#c9c1dc;font-size:13px}
 <div>
 <span class="tag">✨ أهلاً بيك في مكتبة التوأم</span>
 <h1>كل اللي محتاجه...<br>هتلاقيه عندنا 💜</h1>
-<p>أدوات مدرسية ومكتبية وخدمات متنوعة لكل يوم. اختار منتجاتك أو خدماتك من الموقع وابعت طلبك مباشرة على واتساب.</p>
+<p>أدوات مدرسية ومكتبية وخدمات متنوعة لكل يوم. اختار منتجاتك أو خدماتك وابعت طلبك مباشرة.</p>
 <div class="actions">
 <a class="btn yellow" href="#products">🛍️ تسوق دلوقتي</a>
-<a class="btn white" href="https://wa.me/201229278210" target="_blank" rel="noopener">💬 كلمنا</a>
+<a class="btn white" href="https://wa.me/201229278210" target="_blank">💬 كلمنا</a>
 </div>
 </div>
 <div class="hero-art">🎒✏️📚</div>
@@ -138,30 +144,14 @@ footer p{color:#c9c1dc;font-size:13px}
 
 <section class="container">
 <div class="features">
-<div class="card">
-<div class="feature-icon">🚚</div>
-<h3>توصيل لحد البيت</h3>
-<div class="muted">20 جنيه داخل أبيس</div>
-</div>
-<div class="card">
-<div class="feature-icon">🛒</div>
-<h3>سلة الطلبات</h3>
-<div class="muted">اجمع منتجاتك وخدماتك وابعت طلبك</div>
-</div>
-<div class="card">
-<div class="feature-icon">💜</div>
-<h3>مكتبة التوأم</h3>
-<div class="muted">كل اللي محتاجه في مكان واحد</div>
-</div>
+<div class="card"><div class="feature-icon">🚚</div><h3>توصيل لحد البيت</h3><div class="muted">20 جنيه داخل أبيس</div></div>
+<div class="card"><div class="feature-icon">🛒</div><h3>سلة الطلبات</h3><div class="muted">اجمع منتجاتك وخدماتك وابعت طلبك</div></div>
+<div class="card"><div class="feature-icon">💜</div><h3>مكتبة التوأم</h3><div class="muted">كل اللي محتاجه في مكان واحد</div></div>
 </div>
 </section>
 
 <section class="container" id="categories">
-<div class="heading">
-<h2>🌟 أقسام المكتبة</h2>
-<p>اختار القسم اللي بتدور عليه</p>
-</div>
-
+<div class="heading"><h2>🌟 أقسام المكتبة</h2><p>اختار القسم اللي بتدور عليه</p></div>
 <div class="categories">
 <button class="category active" data-category="الكل"><span>🛍️</span>كل المنتجات والخدمات</button>
 <button class="category" data-category="أدوات كتابة"><span>✏️</span>أدوات كتابة</button>
@@ -183,152 +173,113 @@ footer p{color:#c9c1dc;font-size:13px}
 </section>
 
 <section class="container" id="products">
-<div class="heading">
-<h2>🛍️ منتجات وخدمات المكتبة</h2>
-<p>الأسعار والتوافر يتم تأكيدهما من المكتبة عبر واتساب</p>
-</div>
-
-<div class="shop-tools">
-<input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة..." aria-label="ابحث عن منتج أو خدمة">
-</div>
+<div class="heading"><h2>🛍️ منتجات وخدمات المكتبة</h2><p>الأسعار والتوافر يتم تأكيدهما من المكتبة عبر واتساب</p></div>
+<div class="shop-tools"><input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة..."></div>
 
 <div class="products" id="productGrid">
 
 <div class="product" data-name="أقلام وأدوات كتابة أقلام جاف ورصاص" data-category="أدوات كتابة">
-<div class="product-image">🖊️</div>
-<h3>أقلام وأدوات كتابة</h3>
-<p>أقلام جاف ورصاص وأدوات متنوعة</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أقلام وأدوات كتابة')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🖊️</div><h3>أقلام وأدوات كتابة</h3><p>أقلام جاف ورصاص وأدوات متنوعة</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أقلام وأدوات كتابة')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="كشاكيل ودفاتر كراسات" data-category="كشاكيل ودفاتر">
-<div class="product-image">📓</div>
-<h3>كشاكيل ودفاتر</h3>
-<p>دفاتر وكراسات بمقاسات مختلفة</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كشاكيل ودفاتر')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">📓</div><h3>كشاكيل ودفاتر</h3><p>دفاتر وكراسات بمقاسات مختلفة</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كشاكيل ودفاتر')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="ألوان وأدوات رسم" data-category="ألوان ورسم">
-<div class="product-image">🖍️</div>
-<h3>ألوان وأدوات رسم</h3>
-<p>مستلزمات التلوين والرسم</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ألوان وأدوات رسم')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🖍️</div><h3>ألوان وأدوات رسم</h3><p>مستلزمات التلوين والرسم</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ألوان وأدوات رسم')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="أدوات هندسية" data-category="أدوات هندسية">
-<div class="product-image">📐</div>
-<h3>أدوات هندسية</h3>
-<p>مساطر وأطقم هندسة وغيرها</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات هندسية')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">📐</div><h3>أدوات هندسية</h3><p>مساطر وأطقم هندسة وغيرها</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات هندسية')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="شنط ومستلزمات مدارس" data-category="مستلزمات مدرسية">
-<div class="product-image">🎒</div>
-<h3>شنط ومستلزمات مدارس</h3>
-<p>مستلزمات للمدرسة والدراسة</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('شنط ومستلزمات مدارس')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🎒</div><h3>شنط ومستلزمات مدارس</h3><p>مستلزمات للمدرسة والدراسة</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('شنط ومستلزمات مدارس')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="أدوات مكتبية متنوعة" data-category="أدوات مكتبية">
-<div class="product-image">📎</div>
-<h3>أدوات مكتبية متنوعة</h3>
-<p>كل المستلزمات المكتبية اليومية</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات مكتبية متنوعة')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">📎</div><h3>أدوات مكتبية متنوعة</h3><p>كل المستلزمات المكتبية اليومية</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات مكتبية متنوعة')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="كتب تأسيس حروف وأرقام وقراءة وكتابة وحساب للأطفال" data-category="كتب تأسيس">
-<div class="product-image">🔤</div>
-<h3>كتب تأسيس للأطفال</h3>
-<p>كتب الحروف والأرقام والقراءة والكتابة والحساب والتأسيس</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب تأسيس للأطفال')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🔤</div><h3>كتب تأسيس للأطفال</h3><p>كتب الحروف والأرقام والقراءة والكتابة والحساب والتأسيس</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب تأسيس للأطفال')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="كتب دراسية جميع الصفوف والمراحل التعليمية" data-category="كتب دراسية">
-<div class="product-image">📚</div>
-<h3>كتب دراسية جميع الصفوف</h3>
-<p>كتب ومراجع دراسية لمختلف الصفوف والمراحل التعليمية</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب دراسية جميع الصفوف')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">📚</div><h3>كتب دراسية جميع الصفوف</h3><p>كتب ومراجع دراسية لمختلف الصفوف والمراحل التعليمية</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب دراسية جميع الصفوف')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="مستلزمات عيد الميلاد" data-category="عيد الميلاد">
-<div class="product-image">🎂</div>
-<h3>مستلزمات عيد الميلاد</h3>
-<p>شموع وأدوات وتجهيزات أعياد الميلاد</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('مستلزمات عيد الميلاد')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🎂</div><h3>مستلزمات عيد الميلاد</h3><p>شموع وأدوات وتجهيزات أعياد الميلاد</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('مستلزمات عيد الميلاد')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="ديكورات عيد الميلاد" data-category="ديكورات عيد الميلاد">
-<div class="product-image">🎈</div>
-<h3>ديكورات عيد الميلاد</h3>
-<p>بالونات وزينة وديكورات للحفلات</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ديكورات عيد الميلاد')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🎈</div><h3>ديكورات عيد الميلاد</h3><p>بالونات وزينة وديكورات للحفلات</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ديكورات عيد الميلاد')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="هدايا" data-category="هدايا">
-<div class="product-image">🎁</div>
-<h3>قسم الهدايا</h3>
-<p>هدايا ومستلزمات مناسبات متنوعة</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('قسم الهدايا')">أضف للسلة +</button></div>
-</div>
+<div class="product-image">🎁</div><h3>قسم الهدايا</h3><p>هدايا ومستلزمات مناسبات متنوعة</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('قسم الهدايا')">أضف للسلة +</button></div></div>
 
 <div class="product" data-name="تصوير الأوراق والمستندات" data-category="تصوير مستندات">
-<div class="product-image">🖨️</div>
-<h3>تصوير الأوراق والمستندات</h3>
-<p>تصوير ونسخ المستندات والأوراق</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('تصوير الأوراق والمستندات')">اطلب الخدمة</button></div>
-</div>
+<div class="product-image">🖨️</div><h3>تصوير الأوراق والمستندات</h3><p>تصوير ونسخ المستندات والأوراق</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('تصوير الأوراق والمستندات')">اطلب الخدمة</button></div></div>
 
 <div class="product" data-name="تقديم المدارس والمستشفيات أونلاين" data-category="خدمات إلكترونية">
-<div class="product-image">🌐</div>
-<h3>الخدمات الإلكترونية</h3>
-<p>مساعدة في تقديم المدارس والمستشفيات والخدمات عبر الإنترنت</p>
-<div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('خدمات التقديم الإلكتروني للمدارس والمستشفيات')">اطلب الخدمة</button></div>
-</div>
+<div class="product-image">🌐</div><h3>الخدمات الإلكترونية</h3><p>مساعدة في تقديم المدارس والمستشفيات والخدمات عبر الإنترنت</p>
+<div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('خدمات التقديم الإلكتروني للمدارس والمستشفيات')">اطلب الخدمة</button></div></div>
 
 <div class="product" data-name="إنشاء سيرة ذاتية CV" data-category="إنشاء CV">
-<div class="product-image">📄</div>
-<h3>إنشاء CV</h3>
-<p>إعداد وتنسيق سيرة ذاتية بشكل منظم</p>
-<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('إنشاء CV')">اطلب الخدمة</button></div>
-</div>
+<div class="product-image">📄</div><h3>إنشاء CV</h3><p>إعداد وتنسيق سيرة ذاتية بشكل منظم</p>
+<div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('إنشاء CV')">اطلب الخدمة</button></div></div>
 
 <div class="product" data-name="صيانة الكمبيوتر والمحمول" data-category="صيانة أجهزة">
-<div class="product-image">🛠️</div>
-<h3>صيانة الكمبيوتر والمحمول</h3>
-<p>استفسر عن أعطال الأجهزة وخدمات الصيانة المتاحة</p>
-<div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('صيانة أجهزة الكمبيوتر والمحمول')">اطلب الخدمة</button></div>
-</div>
+<div class="product-image">🛠️</div><h3>صيانة الكمبيوتر والمحمول</h3><p>استفسر عن أعطال الأجهزة وخدمات الصيانة المتاحة</p>
+<div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('صيانة أجهزة الكمبيوتر والمحمول')">اطلب الخدمة</button></div></div>
 
 </div>
-
-<p class="hint">ملحوظة: المنتجات والخدمات المعروضة للتعريف بالأقسام. الأسعار والتوافر والتفاصيل يتم تأكيدها من المكتبة عبر واتساب.</p>
+<p class="hint">الأسعار والتوافر والتفاصيل يتم تأكيدها من المكتبة عبر واتساب.</p>
 </section>
 
 <section class="container">
 <div class="delivery">
-<div>
-<h2>🚚 طلبك لحد باب البيت</h2>
-<p>خدمة توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس.</p>
-</div>
+<div><h2>🚚 طلبك لحد باب البيت</h2><p>خدمة توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس.</p></div>
 <a class="btn" href="#products">ابدأ التسوق</a>
 </div>
 </section>
 
+<!-- حساب العميل -->
+<section class="container" id="account">
+<div class="heading"><h2>👤 حساب العميل</h2><p>أنشئ حسابًا أو سجل الدخول لمتابعة طلباتك</p></div>
+<div class="card account-box">
+<div class="account-status" id="accountStatus">جاري التحقق من حالة تسجيل الدخول...</div>
+
+<div id="accountForm">
+<label for="accountEmail">البريد الإلكتروني</label>
+<input id="accountEmail" type="email" placeholder="اكتب بريدك الإلكتروني">
+<label for="accountPassword">كلمة المرور</label>
+<input id="accountPassword" type="password" placeholder="كلمة المرور - 6 أحرف على الأقل">
+<div class="account-buttons">
+<button class="btn" onclick="registerAccount()">إنشاء حساب جديد</button>
+<button class="btn" onclick="loginAccount()">تسجيل الدخول</button>
+</div>
+</div>
+
+<div id="loggedInControls" hidden>
+<button class="btn" onclick="logoutAccount()">تسجيل الخروج</button>
+<button class="btn" onclick="trackOrders()">عرض طلباتي</button>
+</div>
+
+<div id="ordersStatus" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="container" id="contact">
-<div class="heading">
-<h2>📍 زورنا أو كلمنا</h2>
-<p>مكتبة التوأم — في خدمتك دايمًا</p>
-</div>
+<div class="heading"><h2>📍 زورنا أو كلمنا</h2><p>مكتبة التوأم — في خدمتك دايمًا</p></div>
 <div class="contact">
-<div class="card">
-<h3>📍 عنوان المكتبة</h3>
-<p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p>
-</div>
-<div class="card">
-<h3>📱 واتساب وطلبات</h3>
-<p>01229278210</p>
-<a class="btn" href="https://wa.me/201229278210" target="_blank" rel="noopener">ابدأ محادثة واتساب</a>
-</div>
+<div class="card"><h3>📍 عنوان المكتبة</h3><p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p></div>
+<div class="card"><h3>📱 واتساب وطلبات</h3><p>01229278210</p><a class="btn" href="https://wa.me/201229278210" target="_blank">ابدأ محادثة واتساب</a></div>
 </div>
 </section>
 
@@ -342,183 +293,426 @@ footer p{color:#c9c1dc;font-size:13px}
 <p>© <span id="year"></span> مكتبة التوأم — جميع الحقوق محفوظة</p>
 </footer>
 
-<a class="float" href="https://wa.me/201229278210" target="_blank" rel="noopener">💬 واتساب</a>
+<a class="float" href="https://wa.me/201229278210" target="_blank">💬 واتساب</a>
 <button class="cart-fab" onclick="openCart()">🛒 السلة <span class="count" id="cartCount">0</span></button>
 
 <div class="overlay" id="cartOverlay" onclick="overlayClick(event)">
-<section class="cart-panel" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
-<div class="cart-head">
-<h2>🛒 سلة الطلبات</h2>
-<button class="close" onclick="closeCart()" aria-label="إغلاق">×</button>
-</div>
-
-<div id="cartItems">
-<p class="empty">السلة فارغة حاليًا. اختار منتجاتك أو خدماتك الأول 💜</p>
-</div>
-
+<section class="cart-panel" role="dialog" aria-modal="true">
+<div class="cart-head"><h2>🛒 سلة الطلبات</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"><p class="empty">السلة فارغة حاليًا 💜</p></div>
 <div class="totals">
 <div class="total-line"><span>عدد المنتجات والخدمات</span><b id="itemsTotal">0</b></div>
 <div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div>
 <div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات والخدمات</strong></div>
 </div>
-
 <div class="checkout">
 <label for="customerName">اسمك</label>
 <input id="customerName" placeholder="اكتب اسمك">
-
 <label for="customerAddress">عنوان التوصيل</label>
 <input id="customerAddress" placeholder="المنطقة والشارع ورقم البيت">
-
 <label for="customerPhone">رقم موبايل للتواصل (اختياري)</label>
 <input id="customerPhone" type="tel" placeholder="01xxxxxxxxx">
-
-<button class="btn" onclick="sendOrder()">إرسال الطلب على واتساب 📲</button>
-<p class="hint">الأسعار غير مضافة لأن الأسعار الفعلية لم تُحدد بعد. المكتبة ستؤكد السعر النهائي معك.</p>
+<button class="btn" onclick="sendOrder()">حفظ الطلب وإرساله على واتساب 📲</button>
+<p class="hint">يجب تسجيل الدخول قبل إرسال الطلب. الأسعار النهائية تؤكدها المكتبة.</p>
 </div>
 </section>
 </div>
 
-<script>
-const WHATSAPP='201229278210';
-const DELIVERY_FEE=20;
-const cart={};
+<script type="module">
+import {
+  auth, db,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  serverTimestamp
+} from "./firebase.js";
 
-function addToCart(name){
- cart[name]=(cart[name]||0)+1;
- updateCart();
- alert(`اتضاف "${name}" للسلة ❤️`);
+const WHATSAPP = "201229278210";
+const DELIVERY_FEE = 20;
+const cart = {};
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message) {
+  $(id).textContent = message;
 }
 
-function changeQty(name,delta){
- cart[name]=(cart[name]||0)+delta;
- if(cart[name]<=0)delete cart[name];
- updateCart();
+function getCredentials() {
+  return {
+    email: $("accountEmail").value.trim(),
+    password: $("accountPassword").value
+  };
 }
 
-function updateCart(){
- const names=Object.keys(cart);
- const count=names.reduce((s,n)=>s+cart[n],0);
- document.getElementById('cartCount').textContent=count;
- document.getElementById('itemsTotal').textContent=count;
- const host=document.getElementById('cartItems');
+window.registerAccount = async function() {
+  const {email,password} = getCredentials();
 
- if(!names.length){
-  host.innerHTML='<p class="empty">السلة فارغة حاليًا. اختار منتجاتك أو خدماتك الأول 💜</p>';
-  return;
- }
-
- host.innerHTML=names.map(n=>`
- <div class="cart-row">
- <div><b>${escapeHTML(n)}</b><small>السعر والتفاصيل يتم تأكيدهما من المكتبة</small></div>
- <div class="qty">
- <button onclick="changeQty('${escapeJS(n)}',-1)">−</button>
- <b>${cart[n]}</b>
- <button onclick="changeQty('${escapeJS(n)}',1)">+</button>
- </div>
- </div>`).join('');
-}
-
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function escapeJS(s){
- return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-}
-
-function openCart(){
- document.getElementById('cartOverlay').classList.add('show');
-}
-
-function closeCart(){
- document.getElementById('cartOverlay').classList.remove('show');
-}
-
-function overlayClick(e){
- if(e.target.id==='cartOverlay')closeCart();
-}
-
-function sendOrder(){
- const names=Object.keys(cart);
-
- if(!names.length){
-  alert('السلة فارغة. أضف منتجًا أو خدمة الأول.');
-  return;
- }
-
- const customer=document.getElementById('customerName').value.trim();
- const address=document.getElementById('customerAddress').value.trim();
- const phone=document.getElementById('customerPhone').value.trim();
-
- if(!customer||!address){
-  alert('من فضلك اكتب اسمك وعنوان التوصيل.');
-  return;
- }
-
- let msg=`أهلاً مكتبة التوأم ❤️\nعايز أطلب المنتجات أو الخدمات دي:\n\n`;
-
- names.forEach(n=>msg+=`• ${n} — الكمية: ${cart[n]} (التفاصيل والسعر يتم تأكيدهما)\n`);
-
- msg+=`\nالاسم: ${customer}\nالعنوان: ${address}\n`;
-
- if(phone)msg+=`رقم الموبايل: ${phone}\n`;
-
- msg+=`\nالتوصيل داخل أبيس: ${DELIVERY_FEE} جنيه\nمن فضلك أكدوا الأسعار والإجمالي النهائي.`;
-
- window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
-}
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-let activeCategory='الكل';
-
-function filterProducts(){
- const term=document.getElementById('search').value.trim().toLowerCase();
- let shown=0;
-
- document.querySelectorAll('.product').forEach(p=>{
-  const matchCategory=activeCategory==='الكل'||p.dataset.category===activeCategory;
-  const matchTerm=p.dataset.name.toLowerCase().includes(term)||p.textContent.toLowerCase().includes(term);
-  p.style.display=matchCategory&&matchTerm?'':'none';
-  if(matchCategory&&matchTerm)shown++;
- });
-
- let empty=document.getElementById('noResults');
-
- if(!shown){
-  if(!empty){
-   empty=document.createElement('p');
-   empty.id='noResults';
-   empty.className='empty';
-   empty.textContent='مفيش منتجات أو خدمات مطابقة للبحث.';
-   document.getElementById('productGrid').appendChild(empty);
+  if (!email || !password) {
+    alert("اكتب البريد الإلكتروني وكلمة المرور.");
+    return;
   }
- }else if(empty){
-  empty.remove();
- }
+
+  if (password.length < 6) {
+    alert("كلمة المرور لازم تكون 6 أحرف على الأقل.");
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth,email,password);
+    alert("تم إنشاء حسابك بنجاح ❤️");
+  } catch(error) {
+    alert(authError(error));
+  }
+};
+
+window.loginAccount = async function() {
+  const {email,password} = getCredentials();
+
+  if (!email || !password) {
+    alert("اكتب البريد الإلكتروني وكلمة المرور.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth,email,password);
+    alert("تم تسجيل الدخول بنجاح ❤️");
+  } catch(error) {
+    alert(authError(error));
+  }
+};
+
+window.logoutAccount = async function() {
+  try {
+    await signOut(auth);
+    showMessage("ordersStatus","");
+    alert("تم تسجيل الخروج.");
+  } catch(error) {
+    alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+  }
+};
+
+function authError(error) {
+  const messages = {
+    "auth/email-already-in-use":"البريد الإلكتروني مستخدم بالفعل.",
+    "auth/invalid-email":"البريد الإلكتروني غير صحيح.",
+    "auth/weak-password":"كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.",
+    "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "auth/network-request-failed":"تحقق من اتصال الإنترنت وحاول مرة أخرى."
+  };
+  return messages[error.code] || "حصل خطأ: " + error.message;
 }
 
-document.getElementById('search').addEventListener('input',filterProducts);
+onAuthStateChanged(auth,user => {
+  currentUser = user;
 
-document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{
- activeCategory=btn.dataset.category;
- document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b===btn));
- filterProducts();
- document.getElementById('products').scrollIntoView({behavior:'smooth'});
-}));
+  if (user) {
+    showMessage("accountStatus","أنت مسجل الدخول بالبريد: " + user.email);
+    $("accountForm").hidden = true;
+    $("loggedInControls").hidden = false;
+  } else {
+    showMessage("accountStatus","أنت غير مسجل الدخول. سجل حسابك لمتابعة طلباتك.");
+    $("accountForm").hidden = false;
+    $("loggedInControls").hidden = true;
+    showMessage("ordersStatus","");
+  }
+});
+
+window.trackOrders = async function() {
+  if (!currentUser) {
+    alert("سجل الدخول أولًا علشان تقدر تشوف طلباتك.");
+    $("account").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  showMessage("ordersStatus","جاري تحميل طلباتك...");
+
+  try {
+    const ordersQuery = query(
+      collection(db,"orders"),
+      where("userId","==",currentUser.uid)
+    );
+
+    const result = await getDocs(ordersQuery);
+    const orders = [];
+
+    result.forEach(doc => orders.push({id:doc.id,...doc.data()}));
+
+    orders.sort((a,b) => {
+      const aTime = a.createdAt?.seconds || 0;
+      const bTime = b.createdAt?.seconds || 0;
+      return bTime-aTime;
+    });
+
+    const host = $("ordersStatus");
+    host.replaceChildren();
+
+    if (!orders.length) {
+      showMessage("ordersStatus","لا توجد طلبات مسجلة في حسابك حتى الآن.");
+      return;
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = "📦 طلباتك";
+    host.appendChild(title);
+
+    orders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "order-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "طلب رقم: " + order.id;
+      card.appendChild(heading);
+
+      const status = document.createElement("p");
+      status.textContent = "حالة الطلب: " + statusText(order.status);
+      status.className = order.status === "new" ? "status-new" : "status-other";
+      card.appendChild(status);
+
+      const items = document.createElement("p");
+      items.textContent = "المنتجات: " + (order.items || []).map(item => item.name + " × " + item.quantity).join("، ");
+      card.appendChild(items);
+
+      const address = document.createElement("p");
+      address.textContent = "العنوان: " + (order.address || "");
+      card.appendChild(address);
+
+      const date = document.createElement("p");
+      const seconds = order.createdAt?.seconds;
+      date.textContent = seconds
+        ? "تاريخ الطلب: " + new Date(seconds*1000).toLocaleString("ar-EG")
+        : "تاريخ الطلب: جاري تسجيله";
+      card.appendChild(date);
+
+      host.appendChild(card);
+    });
+
+  } catch(error) {
+    console.error(error);
+    showMessage("ordersStatus","تعذر تحميل الطلبات. تأكد من اتصال الإنترنت وحاول مرة أخرى.");
+  }
+};
+
+function statusText(status) {
+  const statuses = {
+    new:"تم استلام الطلب",
+    preparing:"جاري تجهيز الطلب",
+    ready:"الطلب جاهز",
+    delivered:"تم تسليم الطلب",
+    cancelled:"تم إلغاء الطلب"
+  };
+  return statuses[status] || "قيد المراجعة";
+}
+
+window.addToCart = function(name) {
+  cart[name] = (cart[name] || 0) + 1;
+  updateCart();
+  alert('اتضاف "' + name + '" للسلة ❤️');
+};
+
+window.changeQty = function(name,delta) {
+  cart[name] = (cart[name] || 0) + delta;
+  if (cart[name] <= 0) delete cart[name];
+  updateCart();
+};
+
+function updateCart() {
+  const names = Object.keys(cart);
+  const count = names.reduce((sum,name) => sum+cart[name],0);
+  $("cartCount").textContent = count;
+  $("itemsTotal").textContent = count;
+
+  const host = $("cartItems");
+  host.replaceChildren();
+
+  if (!names.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "السلة فارغة حاليًا. اختار منتجاتك أو خدماتك الأول 💜";
+    host.appendChild(empty);
+    return;
+  }
+
+  names.forEach(name => {
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    const info = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = name;
+    const small = document.createElement("small");
+    small.textContent = "السعر والتفاصيل يتم تأكيدهما من المكتبة";
+    info.append(title,small);
+
+    const controls = document.createElement("div");
+    controls.className = "qty";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => window.changeQty(name,-1);
+
+    const quantity = document.createElement("b");
+    quantity.textContent = cart[name];
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => window.changeQty(name,1);
+
+    controls.append(minus,quantity,plus);
+    row.append(info,controls);
+    host.appendChild(row);
+  });
+}
+
+window.openCart = function() {
+  $("cartOverlay").classList.add("show");
+};
+
+window.closeCart = function() {
+  $("cartOverlay").classList.remove("show");
+};
+
+window.overlayClick = function(event) {
+  if (event.target.id === "cartOverlay") window.closeCart();
+};
+
+window.sendOrder = async function() {
+  const names = Object.keys(cart);
+
+  if (!names.length) {
+    alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");
+    return;
+  }
+
+  if (!currentUser) {
+    alert("لازم تسجل الدخول أو تنشئ حساب قبل إرسال الطلب.");
+    $("cartOverlay").classList.remove("show");
+    $("account").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  const customer = $("customerName").value.trim();
+  const address = $("customerAddress").value.trim();
+  const phone = $("customerPhone").value.trim();
+
+  if (!customer || !address) {
+    alert("من فضلك اكتب اسمك وعنوان التوصيل.");
+    return;
+  }
+
+  const items = names.map(name => ({
+    name,
+    quantity:cart[name]
+  }));
+
+  const button = document.querySelector(".checkout .btn");
+  button.disabled = true;
+  button.textContent = "جاري حفظ الطلب...";
+
+  try {
+    const orderData = {
+      userId:currentUser.uid,
+      customerName:customer,
+      email:currentUser.email || "",
+      address,
+      phone,
+      items,
+      deliveryFee:DELIVERY_FEE,
+      status:"new",
+      createdAt:serverTimestamp()
+    };
+
+    const savedOrder = await addDoc(collection(db,"orders"),orderData);
+
+    let message = `أهلاً مكتبة التوأم ❤️\nطلب جديد رقم: ${savedOrder.id}\n\n`;
+
+    items.forEach(item => {
+      message += `• ${item.name} — الكمية: ${item.quantity}\n`;
+    });
+
+    message += `\nالاسم: ${customer}\nالعنوان: ${address}\n`;
+    if (phone) message += `رقم الموبايل: ${phone}\n`;
+    message += `التوصيل داخل أبيس: ${DELIVERY_FEE} جنيه\n`;
+    message += "تم تسجيل الطلب على الموقع. من فضلك أكدوا الأسعار والإجمالي النهائي.";
+
+    cartClear();
+    $("customerName").value = "";
+    $("customerAddress").value = "";
+    $("customerPhone").value = "";
+    window.closeCart();
+
+    alert("تم حفظ طلبك بنجاح ❤️ سيتم فتح واتساب لإرسال التفاصيل للمكتبة.");
+    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
+
+  } catch(error) {
+    console.error(error);
+    alert("لم نتمكن من حفظ الطلب. تأكد من اتصال الإنترنت وحاول مرة أخرى.\n" + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "حفظ الطلب وإرساله على واتساب 📲";
+  }
+};
+
+function cartClear() {
+  Object.keys(cart).forEach(name => delete cart[name]);
+  updateCart();
+}
+
+$("year").textContent = new Date().getFullYear();
+
+let activeCategory = "الكل";
+
+function filterProducts() {
+  const term = $("search").value.trim().toLowerCase();
+  let shown = 0;
+
+  document.querySelectorAll(".product").forEach(product => {
+    const matchCategory = activeCategory === "الكل" || product.dataset.category === activeCategory;
+    const matchTerm = product.dataset.name.toLowerCase().includes(term) || product.textContent.toLowerCase().includes(term);
+    product.style.display = matchCategory && matchTerm ? "" : "none";
+    if (matchCategory && matchTerm) shown++;
+  });
+
+  let empty = $("noResults");
+
+  if (!shown && !empty) {
+    empty = document.createElement("p");
+    empty.id = "noResults";
+    empty.className = "empty";
+    empty.textContent = "مفيش منتجات أو خدمات مطابقة للبحث.";
+    $("productGrid").appendChild(empty);
+  } else if (shown && empty) {
+    empty.remove();
+  }
+}
+
+$("search").addEventListener("input",filterProducts);
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click",() => {
+    activeCategory = button.dataset.category;
+    document.querySelectorAll(".category").forEach(item => item.classList.toggle("active",item === button));
+    filterProducts();
+    $("products").scrollIntoView({behavior:"smooth"});
+  });
+});
 </script>
 
-<!-- تسجيل التطبيق وربطه بملف Service Worker -->
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
+  window.addEventListener("load",function() {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(function (error) {
-        console.error("Service Worker Error:", error);
-      });
+      .catch(error => console.error("Service Worker Error:",error));
   });
 }
 </script>
 
 </body>
-</html>
+ </html>
+                                   

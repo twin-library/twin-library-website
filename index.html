@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#713cf4">
-<title>مكتبة التوأم | الموقع الرسمي</title>
 <meta name="description" content="مكتبة التوأم - أبيس الإسكندرية. أدوات مدرسية وكتب تأسيس وكتب دراسية وخدمات متنوعة.">
+<link rel="manifest" href="./manifest.json">
+<title>مكتبة التوأم | الموقع الرسمي</title>
+
 <style>
 :root{--purple:#713cf4;--pink:#f34eaa;--ink:#25213a;--muted:#777;--line:#eee8fa;--bg:#faf8ff}
 *{box-sizing:border-box}
@@ -99,6 +101,7 @@ footer p{color:#c9c1dc;font-size:13px}
 }
 </style>
 </head>
+
 <body>
 
 <div class="top">🚚 توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس — اطلب دلوقتي على واتساب</div>
@@ -233,7 +236,6 @@ footer p{color:#c9c1dc;font-size:13px}
 <div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات مكتبية متنوعة')">أضف للسلة +</button></div>
 </div>
 
-<!-- قسم كتب التأسيس الجديد -->
 <div class="product" data-name="كتب تأسيس حروف وأرقام وقراءة وكتابة وحساب للأطفال" data-category="كتب تأسيس">
 <div class="product-image">🔤</div>
 <h3>كتب تأسيس للأطفال</h3>
@@ -241,7 +243,6 @@ footer p{color:#c9c1dc;font-size:13px}
 <div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب تأسيس للأطفال')">أضف للسلة +</button></div>
 </div>
 
-<!-- قسم الكتب الدراسية الجديد -->
 <div class="product" data-name="كتب دراسية جميع الصفوف والمراحل التعليمية" data-category="كتب دراسية">
 <div class="product-image">📚</div>
 <h3>كتب دراسية جميع الصفوف</h3>
@@ -506,6 +507,18 @@ document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click'
  document.getElementById('products').scrollIntoView({behavior:'smooth'});
 }));
 </script>
+
+<!-- تسجيل التطبيق وربطه بملف Service Worker -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(function (error) {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+
 </body>
- </html>
-                                                                     
+</html>

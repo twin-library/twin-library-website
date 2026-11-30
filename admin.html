@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#713cf4">
 <title>إدارة مكتبة التوأم</title>
+
 <style>
 :root{--p:#713cf4;--ink:#25213a;--muted:#777187;--line:#eee8fa;--bg:#f7f4fc;--red:#d93656;--green:#168653}
 *{box-sizing:border-box}
@@ -51,11 +52,15 @@ label{font-size:12px;font-weight:bold}
 .hidden{display:none!important}
 .error{color:var(--red);font-size:12px}
 .success{color:var(--green);font-size:12px}
+.image-preview{display:none;width:100%;max-height:230px;object-fit:contain;background:#faf8ff;border:1px dashed #d9ccef;border-radius:12px;padding:6px;margin:8px 0 12px}
+.item-image{display:block;width:100%;max-height:220px;object-fit:contain;background:#faf8ff;border-radius:10px;margin:8px 0}
+.upload-help{font-size:11px;color:var(--muted);margin:0 0 12px}
+.upload-status{font-size:12px;margin:5px 0 10px;min-height:18px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:10px}.card{padding:13px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <div class="wrap">
 <h1>📚 لوحة إدارة مكتبة التوأم</h1>
@@ -108,6 +113,7 @@ label{font-size:12px;font-weight:bold}
 <h2>📦 طلبات العملاء</h2>
 <button class="btn secondary" id="refreshOrders" type="button">تحديث</button>
 </div>
+
 <label for="orderFilter">تصفية حسب الحالة</label>
 <select id="orderFilter">
 <option value="all">كل الطلبات</option>
@@ -117,11 +123,13 @@ label{font-size:12px;font-weight:bold}
 <option value="delivered">تم التسليم</option>
 <option value="cancelled">ملغي</option>
 </select>
+
 <div id="ordersList" class="muted">جاري تحميل الطلبات...</div>
 </div>
 </section>
 
 <section class="panel" id="productsPanel">
+
 <div class="card">
 <h2 id="productFormTitle">🛍️ إضافة منتج أو خدمة</h2>
 <input id="productId" type="hidden">
@@ -131,6 +139,7 @@ label{font-size:12px;font-weight:bold}
 <label for="productName">اسم المنتج أو الخدمة *</label>
 <input id="productName" placeholder="مثلاً: كراسة">
 </div>
+
 <div>
 <label for="productCategory">القسم *</label>
 <select id="productCategory">
@@ -151,10 +160,12 @@ label{font-size:12px;font-weight:bold}
 <option>صيانة أجهزة الكمبيوتر والمحمول</option>
 </select>
 </div>
+
 <div>
 <label for="productPrice">السعر بالجنيه (اختياري)</label>
 <input id="productPrice" type="number" min="0" step="0.01" placeholder="مثلاً 25">
 </div>
+
 <div>
 <label for="productEmoji">رمز تعبيري</label>
 <input id="productEmoji" maxlength="8" placeholder="📚">
@@ -164,10 +175,19 @@ label{font-size:12px;font-weight:bold}
 <label for="productDescription">وصف المنتج أو الخدمة</label>
 <textarea id="productDescription" placeholder="اكتب وصفًا مختصرًا"></textarea>
 
+<hr>
+
+<label for="productImage">📸 صورة المنتج من معرض الموبايل</label>
+<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="productPreview" class="image-preview" alt="معاينة صورة المنتج">
+<p class="upload-help">اختار صورة JPG أو PNG أو WEBP. الحد الأقصى 5 ميجابايت. الصورة اختيارية.</p>
+<p id="productUploadStatus" class="upload-status muted"></p>
+
 <div class="item-actions">
 <button class="btn" id="saveProduct" type="button">حفظ المنتج</button>
 <button class="btn secondary hidden" id="cancelProductEdit" type="button">إلغاء التعديل</button>
 </div>
+
 <p class="muted">المنتجات تُحفظ في Firestore باسم products.</p>
 </div>
 
@@ -181,6 +201,7 @@ label{font-size:12px;font-weight:bold}
 </section>
 
 <section class="panel" id="announcementsPanel">
+
 <div class="card">
 <h2 id="announcementFormTitle">📢 إضافة إعلان أو خصم</h2>
 <input id="announcementId" type="hidden">
@@ -193,6 +214,14 @@ label{font-size:12px;font-weight:bold}
 
 <label for="announcementDiscount">الخصم أو العرض (اختياري)</label>
 <input id="announcementDiscount" placeholder="مثلاً: خصم 20%">
+
+<hr>
+
+<label for="announcementImage">📸 صورة الإعلان من معرض الموبايل</label>
+<input id="announcementImage" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="announcementPreview" class="image-preview" alt="معاينة صورة الإعلان">
+<p class="upload-help">اختار صورة JPG أو PNG أو WEBP. الحد الأقصى 5 ميجابايت. الصورة اختيارية.</p>
+<p id="announcementUploadStatus" class="upload-status muted"></p>
 
 <div class="item-actions">
 <button class="btn" id="saveAnnouncement" type="button">نشر الإعلان</button>
@@ -214,7 +243,9 @@ label{font-size:12px;font-weight:bold}
 <p class="muted">بعد تسجيل الدخول بالإيميل لأول مرة، اضغط هنا لربط حساب Google بحساب المدير الحالي.</p>
 <button class="btn secondary" id="linkGoogleBtn" type="button">ربط حساب Google بحساب المدير</button>
 <p id="linkMessage" class="muted"></p>
+
 <hr style="border:0;border-top:1px solid #eee8fa;margin:15px 0">
+
 <button class="btn danger" id="logoutBtn" type="button">تسجيل الخروج</button>
 <p id="globalMessage" class="muted" aria-live="polite"></p>
 </div>
@@ -239,12 +270,21 @@ import {
 
 const ADMIN_UID = "Ec3sRJoRgAg4jbweijMRhH81rgF3";
 
+// إعدادات Cloudinary الخاصة بالمكتبة
+const CLOUDINARY_CLOUD_NAME = "wgesw25u";
+const CLOUDINARY_UPLOAD_PRESET = "mugl8ekx";
+
 const $ = id => document.getElementById(id);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
 let manager = null;
-let ordersCache = [], productsCache = [], announcementsCache = [];
+let ordersCache = [];
+let productsCache = [];
+let announcementsCache = [];
+
+let productImageUrl = "";
+let announcementImageUrl = "";
 
 function message(id,text,kind="muted"){
  const el=$(id);
@@ -252,12 +292,20 @@ function message(id,text,kind="muted"){
  el.className=kind;
 }
 
+function requireAdmin(){
+ if(!manager || manager.uid!==ADMIN_UID){
+  throw new Error("غير مسموح: حساب المدير فقط.");
+ }
+}
+
 function formatDate(timestamp){
  try{
   return timestamp?.seconds
    ?new Date(timestamp.seconds*1000).toLocaleString("ar-EG")
    :"—";
- }catch{return "—";}
+ }catch{
+  return "—";
+ }
 }
 
 function statusLabel(status){
@@ -270,18 +318,97 @@ function statusLabel(status){
  })[status]||"قيد المراجعة";
 }
 
-function requireAdmin(){
- if(!manager||manager.uid!==ADMIN_UID)
-  throw new Error("غير مسموح: حساب المدير فقط.");
+// =====================================
+// رفع الصور إلى Cloudinary
+// =====================================
+
+async function uploadImage(file,statusId){
+ requireAdmin();
+
+ if(!file) return "";
+
+ const allowedTypes=["image/jpeg","image/png","image/webp"];
+
+ if(!allowedTypes.includes(file.type)){
+  throw new Error("اختار صورة JPG أو PNG أو WEBP فقط.");
+ }
+
+ if(file.size>5*1024*1024){
+  throw new Error("حجم الصورة أكبر من 5 ميجابايت. اختار صورة أصغر.");
+ }
+
+ message(statusId,"جاري رفع الصورة... انتظر حتى يكتمل الرفع.","muted");
+
+ const formData=new FormData();
+ formData.append("file",file);
+ formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+
+ const response=await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+  {
+   method:"POST",
+   body:formData
+  }
+ );
+
+ const result=await response.json();
+
+ if(!response.ok || !result.secure_url){
+  console.error("Cloudinary upload error:",result);
+  throw new Error(
+   result.error?.message || "فشل رفع الصورة. راجع إعدادات Cloudinary."
+  );
+ }
+
+ message(statusId,"تم رفع الصورة بنجاح ✅","success");
+
+ return result.secure_url;
 }
 
-// تسجيل الدخول بالإيميل
+// معاينة الصورة قبل رفعها
+function setupImagePreview(inputId,previewId,statusId){
+ $(inputId).addEventListener("change",()=>{
+  const file=$(inputId).files[0];
+  const preview=$(previewId);
+
+  preview.style.display="none";
+  preview.removeAttribute("src");
+  message(statusId,"");
+
+  if(!file) return;
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+   alert("اختار صورة JPG أو PNG أو WEBP فقط.");
+   $(inputId).value="";
+   return;
+  }
+
+  if(file.size>5*1024*1024){
+   alert("حجم الصورة أكبر من 5 ميجابايت.");
+   $(inputId).value="";
+   return;
+  }
+
+  const localUrl=URL.createObjectURL(file);
+  preview.src=localUrl;
+  preview.style.display="block";
+ });
+}
+
+setupImagePreview("productImage","productPreview","productUploadStatus");
+setupImagePreview("announcementImage","announcementPreview","announcementUploadStatus");
+
+// =====================================
+// تسجيل الدخول
+// =====================================
+
 $("loginBtn").addEventListener("click",async()=>{
  message("loginMessage","");
+
  const email=$("email").value.trim();
  const password=$("password").value;
 
- if(!email||!password){
+ if(!email || !password){
   message("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.","error");
   return;
  }
@@ -323,14 +450,14 @@ $("googleLoginBtn").addEventListener("click",async()=>{
   }else if(e.code==="auth/popup-closed-by-user"){
    message("loginMessage","تم إغلاق نافذة Google قبل إتمام الدخول.","error");
   }else{
-   message("loginMessage","تعذر الدخول باستخدام Google. تأكد من إعدادات Firebase والنطاق المصرح به.","error");
+   message("loginMessage","تعذر الدخول باستخدام Google. تأكد من إعداد تسجيل Google في Firebase.","error");
   }
  }finally{
   $("googleLoginBtn").disabled=false;
  }
 });
 
-// ربط Google بالحساب الأصلي للمدير
+// ربط Google بالحساب الأصلي
 $("linkGoogleBtn").addEventListener("click",async()=>{
  message("linkMessage","");
 
@@ -340,19 +467,19 @@ $("linkGoogleBtn").addEventListener("click",async()=>{
 
   const result=await linkWithPopup(auth.currentUser,googleProvider);
 
-  message("linkMessage","تم ربط Google بحساب المدير بنجاح. يمكنك الآن الدخول باستخدام Google.","success");
+  message("linkMessage","تم ربط Google بحساب المدير بنجاح.","success");
   console.log("Google linked:",result.user.uid);
  }catch(e){
   console.error(e);
 
   if(e.code==="auth/provider-already-linked"){
    message("linkMessage","حساب Google مربوط بالفعل.","success");
-  }else if(e.code==="auth/credential-already-in-use"||e.code==="auth/email-already-in-use"){
+  }else if(e.code==="auth/credential-already-in-use" || e.code==="auth/email-already-in-use"){
    message("linkMessage","حساب Google مرتبط بحساب آخر. لا يمكن ربطه بهذا الحساب مباشرة.","error");
   }else if(e.code==="auth/popup-closed-by-user"){
    message("linkMessage","تم إغلاق نافذة Google.","error");
   }else{
-   message("linkMessage","تعذر ربط Google. حاول مرة أخرى وتأكد من إعدادات Firebase.","error");
+   message("linkMessage","تعذر ربط Google. حاول مرة أخرى.","error");
   }
  }finally{
   $("linkGoogleBtn").disabled=false;
@@ -361,7 +488,8 @@ $("linkGoogleBtn").addEventListener("click",async()=>{
 
 onAuthStateChanged(auth,async user=>{
  manager=user;
- const allowed=!!user&&user.uid===ADMIN_UID;
+
+ const allowed=!!user && user.uid===ADMIN_UID;
 
  $("loginBox").classList.toggle("hidden",allowed);
  $("adminPanel").classList.toggle("hidden",!allowed);
@@ -380,9 +508,13 @@ onAuthStateChanged(auth,async user=>{
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
+// التنقل بين الأقسام
 document.querySelectorAll(".tab").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===button));
+  document.querySelectorAll(".tab").forEach(b=>
+   b.classList.toggle("active",b===button)
+  );
+
   document.querySelectorAll(".panel").forEach(p=>
    p.classList.toggle("active",p.id===button.dataset.tab+"Panel")
   );
@@ -394,24 +526,36 @@ $("refreshProducts").addEventListener("click",loadProducts);
 $("refreshAnnouncements").addEventListener("click",loadAnnouncements);
 $("orderFilter").addEventListener("change",renderOrders);
 
+// =====================================
 // الطلبات
+// =====================================
+
 async function loadOrders(){
  const host=$("ordersList");
  host.textContent="جاري تحميل الطلبات...";
 
  try{
   requireAdmin();
+
   const snap=await getDocs(collection(db,"orders"));
+
   ordersCache=[];
   snap.forEach(d=>ordersCache.push({id:d.id,...d.data()}));
-  ordersCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  ordersCache.sort((a,b)=>
+   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+  );
 
   $("ordersCount").textContent=ordersCache.length;
-  $("newOrdersCount").textContent=ordersCache.filter(o=>o.status==="new").length;
+
+  $("newOrdersCount").textContent=
+   ordersCache.filter(o=>o.status==="new" || o.status==="جديد" || !o.status).length;
+
   renderOrders();
+
  }catch(e){
-  host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore وقواعد الأمان.";
   console.error(e);
+  host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore.";
  }
 }
 
@@ -420,7 +564,15 @@ function renderOrders(){
  host.replaceChildren();
 
  const filter=$("orderFilter").value;
- const list=ordersCache.filter(o=>filter==="all"||o.status===filter);
+
+ const list=ordersCache.filter(o=>
+  filter==="all" ||
+  o.status===filter ||
+  (filter==="new" && (!o.status || o.status==="جديد")) ||
+  (filter==="preparing" && o.status==="قيد التجهيز") ||
+  (filter==="delivered" && o.status==="تم التسليم") ||
+  (filter==="cancelled" && o.status==="ملغي")
+ );
 
  if(!list.length){
   host.textContent="لا توجد طلبات في هذا الاختيار.";
@@ -443,13 +595,20 @@ function renderOrders(){
   const pill=document.createElement("span");
   pill.className="pill";
   pill.textContent=statusLabel(o.status);
+
   head.append(title,pill);
 
   const details=document.createElement("p");
-  const itemText=(o.items||[]).map(i=>`${i.name} × ${i.quantity}`).join("، ");
+
+  const itemText=Array.isArray(o.items)
+   ?o.items.map(i=>{
+     if(typeof i==="string")return i;
+     return `${i.name||i.title||"منتج"} × ${i.quantity||i.qty||1}`;
+    }).join("، ")
+   :"";
 
   details.textContent=
-   `العميل: ${o.customerName||"—"}\n`+
+   `العميل: ${o.customerName||o.name||"—"}\n`+
    `البريد: ${o.email||"—"}\n`+
    `الهاتف: ${o.phone||"—"}\n`+
    `العنوان: ${o.address||"—"}\n`+
@@ -462,14 +621,29 @@ function renderOrders(){
 
   const select=document.createElement("select");
 
-  [["new","جديد"],["preparing","جاري التجهيز"],["ready","جاهز"],["delivered","تم التسليم"],["cancelled","ملغي"]].forEach(([v,t])=>{
+  [
+   ["new","جديد"],
+   ["preparing","جاري التجهيز"],
+   ["ready","جاهز"],
+   ["delivered","تم التسليم"],
+   ["cancelled","ملغي"]
+  ].forEach(([v,t])=>{
    const op=document.createElement("option");
    op.value=v;
    op.textContent=t;
    select.appendChild(op);
   });
 
-  select.value=o.status||"new";
+  const current=o.status||"new";
+
+  const oldStatusMap={
+   "جديد":"new",
+   "قيد التجهيز":"preparing",
+   "تم التسليم":"delivered",
+   "ملغي":"cancelled"
+  };
+
+  select.value=oldStatusMap[current]||current;
 
   const save=document.createElement("button");
   save.className="btn";
@@ -479,14 +653,17 @@ function renderOrders(){
    try{
     requireAdmin();
     save.disabled=true;
+
     await updateDoc(doc(db,"orders",o.id),{
      status:select.value,
      updatedAt:serverTimestamp()
     });
-    o.status=select.value;
+
     message("globalMessage","تم تحديث حالة الطلب.","success");
     await loadOrders();
+
    }catch(e){
+    console.error(e);
     alert("تعذر تحديث الطلب. راجع قواعد Firestore.");
    }finally{
     save.disabled=false;
@@ -498,10 +675,24 @@ function renderOrders(){
  });
 }
 
+// =====================================
 // المنتجات
+// =====================================
+
 function clearProductForm(){
- ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>$(id).value="");
+ ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>{
+  $(id).value="";
+ });
+
  $("productCategory").selectedIndex=0;
+ $("productImage").value="";
+ $("productPreview").style.display="none";
+ $("productPreview").removeAttribute("src");
+
+ productImageUrl="";
+
+ message("productUploadStatus","");
+
  $("productFormTitle").textContent="🛍️ إضافة منتج أو خدمة";
  $("saveProduct").textContent="حفظ المنتج";
  $("cancelProductEdit").classList.add("hidden");
@@ -524,28 +715,42 @@ $("saveProduct").addEventListener("click",async()=>{
    return;
   }
 
-  if(price!==null&&(!Number.isFinite(price)||price<0)){
+  if(price!==null && (!Number.isFinite(price)||price<0)){
    alert("اكتب سعرًا صحيحًا.");
    return;
   }
 
+  $("saveProduct").disabled=true;
+  $("saveProduct").textContent="جاري الحفظ...";
+
+  // لو اختار صورة جديدة نرفعها، وإلا نحتفظ بالصورة القديمة
+  const selectedFile=$("productImage").files[0];
+
+  if(selectedFile){
+   productImageUrl=await uploadImage(
+    selectedFile,
+    "productUploadStatus"
+   );
+  }
+
   const data={
-   name,category,price,
+   name,
+   category,
+   price,
    emoji:$("productEmoji").value.trim()||"📦",
    description:$("productDescription").value.trim(),
+   imageUrl:productImageUrl,
    updatedAt:serverTimestamp(),
    active:true
   };
 
-  $("saveProduct").disabled=true;
-
   if(id){
    await updateDoc(doc(db,"products",id),data);
-   message("globalMessage","تم تعديل المنتج.","success");
+   message("globalMessage","تم تعديل المنتج بنجاح.","success");
   }else{
    data.createdAt=serverTimestamp();
    await addDoc(collection(db,"products"),data);
-   message("globalMessage","تمت إضافة المنتج.","success");
+   message("globalMessage","تمت إضافة المنتج بنجاح.","success");
   }
 
   clearProductForm();
@@ -553,9 +758,10 @@ $("saveProduct").addEventListener("click",async()=>{
 
  }catch(e){
   console.error(e);
-  alert("تعذر حفظ المنتج. تأكد من قواعد Firestore.");
+  alert(e.message||"تعذر حفظ المنتج. راجع اتصال الإنترنت وCloudinary وFirebase.");
  }finally{
   $("saveProduct").disabled=false;
+  $("saveProduct").textContent=$("productId").value?"حفظ التعديلات":"حفظ المنتج";
  }
 });
 
@@ -565,15 +771,23 @@ async function loadProducts(){
 
  try{
   requireAdmin();
+
   const snap=await getDocs(collection(db,"products"));
+
   productsCache=[];
   snap.forEach(d=>productsCache.push({id:d.id,...d.data()}));
-  productsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  productsCache.sort((a,b)=>
+   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+  );
+
   $("productsCount").textContent=productsCache.length;
+
   renderProducts();
+
  }catch(e){
-  host.textContent="تعذر تحميل المنتجات. راجع صلاحيات Firestore.";
   console.error(e);
+  host.textContent="تعذر تحميل المنتجات. راجع صلاحيات Firestore.";
  }
 }
 
@@ -582,7 +796,7 @@ function renderProducts(){
  host.replaceChildren();
 
  if(!productsCache.length){
-  host.textContent="لا توجد منتجات مضافة من لوحة الإدارة حتى الآن.";
+  host.textContent="لا توجد منتجات مضافة حتى الآن.";
   host.className="empty";
   return;
  }
@@ -592,6 +806,15 @@ function renderProducts(){
  productsCache.forEach(p=>{
   const box=document.createElement("article");
   box.className="item";
+
+  if(p.imageUrl){
+   const img=document.createElement("img");
+   img.className="item-image";
+   img.src=p.imageUrl;
+   img.alt=p.name||"صورة المنتج";
+   img.loading="lazy";
+   box.appendChild(img);
+  }
 
   const head=document.createElement("div");
   head.className="item-top";
@@ -623,9 +846,25 @@ function renderProducts(){
    $("productPrice").value=p.price??"";
    $("productEmoji").value=p.emoji||"";
    $("productDescription").value=p.description||"";
+
+   productImageUrl=p.imageUrl||"";
+
+   $("productImage").value="";
+   $("productPreview").style.display="none";
+   $("productPreview").removeAttribute("src");
+
+   if(productImageUrl){
+    $("productPreview").src=productImageUrl;
+    $("productPreview").style.display="block";
+   }
+
+   message("productUploadStatus",productImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
+
    $("productFormTitle").textContent="✏️ تعديل المنتج";
    $("saveProduct").textContent="حفظ التعديلات";
    $("cancelProductEdit").classList.remove("hidden");
+
+   document.querySelector('[data-tab="products"]').click();
    window.scrollTo({top:0,behavior:"smooth"});
   });
 
@@ -635,10 +874,12 @@ function renderProducts(){
 
   del.addEventListener("click",async()=>{
    if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;
+
    try{
     requireAdmin();
     await deleteDoc(doc(db,"products",p.id));
     await loadProducts();
+    message("globalMessage","تم حذف المنتج.","success");
    }catch(e){
     alert("تعذر حذف المنتج. راجع قواعد Firestore.");
    }
@@ -650,9 +891,23 @@ function renderProducts(){
  });
 }
 
+// =====================================
 // الإعلانات
+// =====================================
+
 function clearAnnouncementForm(){
- ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>$(id).value="");
+ ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>{
+  $(id).value="";
+ });
+
+ $("announcementImage").value="";
+ $("announcementPreview").style.display="none";
+ $("announcementPreview").removeAttribute("src");
+
+ announcementImageUrl="";
+
+ message("announcementUploadStatus","");
+
  $("announcementFormTitle").textContent="📢 إضافة إعلان أو خصم";
  $("saveAnnouncement").textContent="نشر الإعلان";
  $("cancelAnnouncementEdit").classList.add("hidden");
@@ -674,30 +929,46 @@ $("saveAnnouncement").addEventListener("click",async()=>{
    return;
   }
 
+  $("saveAnnouncement").disabled=true;
+  $("saveAnnouncement").textContent="جاري الحفظ...";
+
+  // الاحتفاظ بالصورة القديمة إذا لم يتم اختيار صورة جديدة
+  const selectedFile=$("announcementImage").files[0];
+
+  if(selectedFile){
+   announcementImageUrl=await uploadImage(
+    selectedFile,
+    "announcementUploadStatus"
+   );
+  }
+
   const data={
-   title,details,discount,
+   title,
+   details,
+   discount,
+   imageUrl:announcementImageUrl,
    active:true,
    updatedAt:serverTimestamp()
   };
 
-  $("saveAnnouncement").disabled=true;
-
   if(id){
    await updateDoc(doc(db,"announcements",id),data);
+   message("globalMessage","تم تعديل الإعلان بنجاح.","success");
   }else{
    data.createdAt=serverTimestamp();
    await addDoc(collection(db,"announcements"),data);
+   message("globalMessage","تم نشر الإعلان بنجاح.","success");
   }
 
   clearAnnouncementForm();
-  message("globalMessage","تم حفظ الإعلان بنجاح.","success");
   await loadAnnouncements();
 
  }catch(e){
   console.error(e);
-  alert("تعذر حفظ الإعلان. راجع قواعد Firestore.");
+  alert(e.message||"تعذر حفظ الإعلان. راجع Cloudinary وFirebase.");
  }finally{
   $("saveAnnouncement").disabled=false;
+  $("saveAnnouncement").textContent=$("announcementId").value?"حفظ التعديلات":"نشر الإعلان";
  }
 });
 
@@ -707,14 +978,21 @@ async function loadAnnouncements(){
 
  try{
   requireAdmin();
+
   const snap=await getDocs(collection(db,"announcements"));
+
   announcementsCache=[];
   snap.forEach(d=>announcementsCache.push({id:d.id,...d.data()}));
-  announcementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  announcementsCache.sort((a,b)=>
+   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+  );
+
   renderAnnouncements();
+
  }catch(e){
-  host.textContent="تعذر تحميل الإعلانات. راجع صلاحيات Firestore.";
   console.error(e);
+  host.textContent="تعذر تحميل الإعلانات. راجع صلاحيات Firestore.";
  }
 }
 
@@ -733,6 +1011,15 @@ function renderAnnouncements(){
  announcementsCache.forEach(a=>{
   const box=document.createElement("article");
   box.className="item";
+
+  if(a.imageUrl){
+   const img=document.createElement("img");
+   img.className="item-image";
+   img.src=a.imageUrl;
+   img.alt=a.title||"صورة الإعلان";
+   img.loading="lazy";
+   box.appendChild(img);
+  }
 
   const title=document.createElement("b");
   title.textContent=a.title||"إعلان";
@@ -759,9 +1046,25 @@ function renderAnnouncements(){
    $("announcementTitle").value=a.title||"";
    $("announcementDetails").value=a.details||"";
    $("announcementDiscount").value=a.discount||"";
+
+   announcementImageUrl=a.imageUrl||"";
+
+   $("announcementImage").value="";
+   $("announcementPreview").style.display="none";
+   $("announcementPreview").removeAttribute("src");
+
+   if(announcementImageUrl){
+    $("announcementPreview").src=announcementImageUrl;
+    $("announcementPreview").style.display="block";
+   }
+
+   message("announcementUploadStatus",announcementImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
+
    $("announcementFormTitle").textContent="✏️ تعديل الإعلان";
    $("saveAnnouncement").textContent="حفظ التعديلات";
    $("cancelAnnouncementEdit").classList.remove("hidden");
+
+   document.querySelector('[data-tab="announcements"]').click();
    window.scrollTo({top:0,behavior:"smooth"});
   });
 
@@ -772,11 +1075,14 @@ function renderAnnouncements(){
   toggle.addEventListener("click",async()=>{
    try{
     requireAdmin();
+
     await updateDoc(doc(db,"announcements",a.id),{
      active:a.active===false,
      updatedAt:serverTimestamp()
     });
+
     await loadAnnouncements();
+
    }catch(e){
     alert("تعذر تغيير حالة الإعلان.");
    }
@@ -788,10 +1094,12 @@ function renderAnnouncements(){
 
   del.addEventListener("click",async()=>{
    if(!confirm("هل تريد حذف الإعلان نهائيًا؟"))return;
+
    try{
     requireAdmin();
     await deleteDoc(doc(db,"announcements",a.id));
     await loadAnnouncements();
+    message("globalMessage","تم حذف الإعلان.","success");
    }catch(e){
     alert("تعذر حذف الإعلان.");
    }

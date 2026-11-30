@@ -1,132 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة إدارة مكتبة التوأم</title>
+<meta name="theme-color" content="#713cf4">
+<title>إدارة مكتبة التوأم</title>
 <style>
-body{font-family:Tahoma;background:#f7f3ff;margin:0;padding:20px;color:#25213a}
-main{max-width:600px;margin:auto}
-.card{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 4px 15px #0001}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font:inherit}
-button{background:#713cf4;color:white;border:0;padding:12px 18px;border-radius:10px;font:inherit;cursor:pointer;margin:4px}
-.danger{background:#d93656}
-.item{border-bottom:1px solid #eee;padding:12px 0}
+:root{--p:#713cf4;--pink:#f34eaa;--ink:#25213a;--muted:#777187;--line:#eee8fa;--bg:#f7f4fc;--red:#d93656;--green:#168653}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;padding:22px 15px}header .wrap,main{max-width:1000px;margin:auto}header h1{margin:0;font-size:23px}header p{margin:4px 0 0;font-size:12px;opacity:.9}
+main{padding:15px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 4px 14px #24134208}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e4deef;border-radius:10px;background:#fff;margin:5px 0 10px;outline:none;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--p)}textarea{min-height:85px;resize:vertical}
+label{font-size:12px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--p);color:white;font-weight:bold}.btn.secondary{background:#eee8ff;color:var(--p)}.btn.danger{background:var(--red)}.btn.green{background:var(--green)}.btn:disabled{opacity:.55;cursor:wait}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:20px;background:white;color:var(--ink);padding:9px 13px}.tab.active{background:var(--p);color:white;border-color:var(--p)}
+.panel{display:none}.panel.active{display:block}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item p{margin:5px 0;font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.item-actions button{font-size:12px;padding:7px 10px}.pill{display:inline-block;background:#f0eaff;color:var(--p);border-radius:20px;padding:3px 9px;font-size:11px}.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f5ff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--p)}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.error{color:var(--red);font-size:12px}.success{color:var(--green);font-size:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}main{padding:10px}.card{padding:13px}}
 </style>
 </head>
 <body>
+<header><div class="wrap"><h1>📚 لوحة إدارة مكتبة التوأم</h1><p>إدارة الإعلانات والمنتجات والطلبات من مكان واحد</p></div></header>
 <main>
-<h2>📚 إدارة مكتبة التوأم</h2>
+<section class="card" id="loginBox">
+<h2>🔐 دخول المدير</h2>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button class="btn" id="loginBtn" type="button">تسجيل الدخول</button>
+<p id="loginMessage" class="error" aria-live="polite"></p>
+</section>
 
-<div class="card" id="loginBox">
-<h3>🔐 دخول المدير</h3>
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button onclick="login()">تسجيل الدخول</button>
-<p id="message"></p>
-</div>
-
-<div id="adminPanel" hidden>
+<section id="adminPanel" class="hidden">
 <div class="card">
-<h3>📢 إضافة إعلان أو خصم</h3>
-<input id="title" placeholder="عنوان الإعلان">
-<textarea id="details" placeholder="تفاصيل الإعلان"></textarea>
-<input id="discount" placeholder="مثلاً: خصم 20%">
-<button onclick="addAnnouncement()">نشر الإعلان</button>
+<div class="stats">
+<div class="stat"><b id="ordersCount">—</b><span class="muted">كل الطلبات</span></div>
+<div class="stat"><b id="newOrdersCount">—</b><span class="muted">طلبات جديدة</span></div>
+<div class="stat"><b id="productsCount">—</b><span class="muted">المنتجات</span></div>
 </div>
+</div>
+<nav class="tabs" aria-label="أقسام الإدارة">
+<button class="tab active" data-tab="orders">📦 الطلبات</button>
+<button class="tab" data-tab="products">🛍️ المنتجات</button>
+<button class="tab" data-tab="announcements">📢 الإعلانات</button>
+</nav>
 
-<div class="card">
-<h3>📋 الإعلانات المنشورة</h3>
-<div id="announcements">جاري التحميل...</div>
-</div>
+<section class="panel active" id="ordersPanel">
+<div class="card"><div class="item-top"><h2>📦 طلبات العملاء</h2><button class="btn secondary" id="refreshOrders" type="button">تحديث</button></div>
+<label for="orderFilter">تصفية حسب الحالة</label>
+<select id="orderFilter"><option value="all">كل الطلبات</option><option value="new">جديد</option><option value="preparing">جاري التجهيز</option><option value="ready">جاهز</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select>
+<div id="ordersList" class="muted">جاري تحميل الطلبات...</div></div>
+</section>
 
-<button onclick="logout()">تسجيل الخروج</button>
+<section class="panel" id="productsPanel">
+<div class="card"><h2 id="productFormTitle">🛍️ إضافة منتج أو خدمة</h2>
+<input id="productId" type="hidden">
+<div class="grid">
+<div><label for="productName">اسم المنتج أو الخدمة *</label><input id="productName" placeholder="مثلاً: كراسة  copybook"></div>
+<div><label for="productCategory">القسم *</label><select id="productCategory">
+<option>أدوات كتابة</option><option>كشاكيل ودفاتر</option><option>ألوان ورسم</option><option>أدوات هندسية</option><option>مستلزمات مدرسية</option><option>أدوات مكتبية</option><option>كتب تأسيس</option><option>كتب دراسية</option><option>عيد الميلاد</option><option>ديكورات عيد الميلاد</option><option>هدايا</option><option>تصوير مستندات</option><option>خدمات إلكترونية</option><option>إنشاء CV</option><option>صيانة أجهزة</option></select></div>
+<div><label for="productPrice">السعر بالجنيه (اختياري)</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="مثلاً 25"></div>
+<div><label for="productEmoji">رمز تعبيري</label><input id="productEmoji" maxlength="8" placeholder="📚"></div>
 </div>
+<label for="productDescription">وصف المنتج أو الخدمة</label><textarea id="productDescription" placeholder="اكتب وصفًا مختصرًا"></textarea>
+<div class="item-actions"><button class="btn" id="saveProduct" type="button">حفظ المنتج</button><button class="btn secondary hidden" id="cancelProductEdit" type="button">إلغاء التعديل</button></div>
+<p class="muted">تنبيه: المنتجات تُحفظ في مجموعة Firestore باسم products. يلزم ربط صفحة index.html بهذه المجموعة حتى تظهر المنتجات الجديدة تلقائيًا للزوار.</p>
+</div>
+<div class="card"><div class="item-top"><h2>قائمة المنتجات والخدمات</h2><button class="btn secondary" id="refreshProducts" type="button">تحديث</button></div><div id="productsList" class="muted">جاري تحميل المنتجات...</div></div>
+</section>
+
+<section class="panel" id="announcementsPanel">
+<div class="card"><h2 id="announcementFormTitle">📢 إضافة إعلان أو خصم</h2>
+<input id="announcementId" type="hidden">
+<label for="announcementTitle">عنوان الإعلان *</label><input id="announcementTitle" placeholder="مثلاً: عروض العودة للمدارس">
+<label for="announcementDetails">تفاصيل الإعلان *</label><textarea id="announcementDetails" placeholder="اكتب تفاصيل العرض أو الإعلان"></textarea>
+<label for="announcementDiscount">الخصم أو العرض (اختياري)</label><input id="announcementDiscount" placeholder="مثلاً: خصم 20%">
+<div class="item-actions"><button class="btn" id="saveAnnouncement" type="button">نشر الإعلان</button><button class="btn secondary hidden" id="cancelAnnouncementEdit" type="button">إلغاء التعديل</button></div>
+</div>
+<div class="card"><div class="item-top"><h2>الإعلانات المنشورة</h2><button class="btn secondary" id="refreshAnnouncements" type="button">تحديث</button></div><div id="announcementsList" class="muted">جاري تحميل الإعلانات...</div></div>
+</section>
+
+<div class="card"><button class="btn danger" id="logoutBtn" type="button">تسجيل الخروج</button><p id="globalMessage" class="muted" aria-live="polite"></p></div>
+</section>
 </main>
 
 <script type="module">
-import {
-auth,db,signInWithEmailAndPassword,signOut,onAuthStateChanged,
-collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp
-} from "./firebase.js";
+import {auth,db,signInWithEmailAndPassword,signOut,onAuthStateChanged,collection,addDoc,getDocs,deleteDoc,doc,updateDoc,serverTimestamp} from "./firebase.js";
 
-const ADMIN_UID="Ec3sRJoRgAg4jbweijMRhH81rgF3";
-const $=id=>document.getElementById(id);
-let manager=null;
+/* ضع UID الخاص بحساب المدير من Firebase Authentication هنا قبل النشر */
+const ADMIN_UID = "PUT_YOUR_ADMIN_UID_HERE";
 
-window.login=async()=>{
-try{
-const result=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-if(result.user.uid!==ADMIN_UID){
-await signOut(auth);
-$("message").textContent="هذا الحساب ليس حساب المدير.";
+const $ = id => document.getElementById(id);
+let manager = null;
+let ordersCache = [];
+let productsCache = [];
+let announcementsCache = [];
+
+function message(id, text, kind="muted"){const el=$(id);el.textContent=text;el.className=kind;}
+function safeText(value){return value==null?"":String(value);}
+function formatDate(timestamp){try{return timestamp?.seconds?new Date(timestamp.seconds*1000).toLocaleString("ar-EG"):"—";}catch{return "—";}}
+function statusLabel(status){return ({new:"جديد",preparing:"جاري التجهيز",ready:"جاهز",delivered:"تم التسليم",cancelled:"ملغي"})[status]||"قيد المراجعة";}
+function requireAdmin(){if(!manager||manager.uid!==ADMIN_UID)throw new Error("غير مسموح: حساب المدير فقط.");}
+
+$("loginBtn").addEventListener("click", async()=>{
+  message("loginMessage","");
+  const email=$("email").value.trim(), password=$("password").value;
+  if(!email||!password){message("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.","error");return;}
+  $("loginBtn").disabled=true;
+  try{
+    const result=await signInWithEmailAndPassword(auth,email,password);
+    if(result.user.uid!==ADMIN_UID){await signOut(auth);message("loginMessage","هذا الحساب غير مُعرّف كحساب المدير. راجع ADMIN_UID في الملف.","error");}
+  }catch(e){message("loginMessage","تعذر تسجيل الدخول. راجع البيانات واتصال الإنترنت.","error");}
+  finally{$("loginBtn").disabled=false;}
+});
+
+onAuthStateChanged(auth, async user=>{
+  manager=user;
+  const allowed=!!user && user.uid===ADMIN_UID && ADMIN_UID!=="PUT_YOUR_ADMIN_UID_HERE";
+  $("loginBox").classList.toggle("hidden",allowed);
+  $("adminPanel").classList.toggle("hidden",!allowed);
+  if(allowed){await Promise.all([loadOrders(),loadProducts(),loadAnnouncements()]);}
+  else if(user){await signOut(auth);message("loginMessage","الحساب الحالي ليس حساب المدير أو لم يتم ضبط UID المدير.","error");}
+});
+
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===button));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===button.dataset.tab+"Panel"));
+}));
+$("refreshOrders").addEventListener("click",loadOrders);
+$("refreshProducts").addEventListener("click",loadProducts);
+$("refreshAnnouncements").addEventListener("click",loadAnnouncements);
+$("orderFilter").addEventListener("change",renderOrders);
+
+async function loadOrders(){
+  const host=$("ordersList");host.textContent="جاري تحميل الطلبات...";
+  try{
+    requireAdmin();
+    const snap=await getDocs(collection(db,"orders"));
+    ordersCache=[];snap.forEach(d=>ordersCache.push({id:d.id,...d.data()}));
+    ordersCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $("ordersCount").textContent=ordersCache.length;
+    $("newOrdersCount").textContent=ordersCache.filter(o=>o.status==="new").length;
+    renderOrders();
+  }catch(e){host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore وقواعد الأمان.";console.error(e);}
 }
-}catch(e){$("message").textContent="تعذر تسجيل الدخول. راجع البيانات.";}
-};
+function renderOrders(){
+  const host=$("ordersList");host.replaceChildren();
+  const filter=$("orderFilter").value;
+  const list=ordersCache.filter(o=>filter==="all"||o.status===filter);
+  if(!list.length){host.textContent="لا توجد طلبات في هذا الاختيار.";host.className="empty";return;}
+  host.className="";
+  list.forEach(o=>{
+    const box=document.createElement("article");box.className="item";
+    const head=document.createElement("div");head.className="item-top";
+    const title=document.createElement("b");title.textContent="طلب #"+o.id;
+    const pill=document.createElement("span");pill.className="pill";pill.textContent=statusLabel(o.status);
+    head.append(title,pill);
+    const details=document.createElement("p");
+    const itemText=(o.items||[]).map(i=>`${i.name} × ${i.quantity}`).join("، ");
+    details.textContent=`العميل: ${o.customerName||"—"}\nالبريد: ${o.email||"—"}\nالهاتف: ${o.phone||"—"}\nالعنوان: ${o.address||"—"}\nالمنتجات: ${itemText||"—"}\nرسوم التوصيل: ${o.deliveryFee??20} جنيه\nوقت الطلب: ${formatDate(o.createdAt)}`;
+    const label=document.createElement("label");label.textContent="تحديث حالة الطلب";
+    const select=document.createElement("select");
+    [["new","جديد"],["preparing","جاري التجهيز"],["ready","جاهز"],["delivered","تم التسليم"],["cancelled","ملغي"]].forEach(([v,t])=>{const op=document.createElement("option");op.value=v;op.textContent=t;select.appendChild(op);});
+    select.value=o.status||"new";
+    const save=document.createElement("button");save.className="btn";save.textContent="حفظ الحالة";
+    save.addEventListener("click",async()=>{try{requireAdmin();save.disabled=true;await updateDoc(doc(db,"orders",o.id),{status:select.value,updatedAt:serverTimestamp()});o.status=select.value;message("globalMessage","تم تحديث حالة الطلب.","success");await loadOrders();}catch(e){alert("تعذر تحديث الطلب. راجع قواعد Firestore.");}finally{save.disabled=false;}});
+    box.append(head,details,label,select,save);host.appendChild(box);
+  });
+}
 
-onAuthStateChanged(auth,user=>{
-manager=user;
-const allowed=!!user&&user.uid===ADMIN_UID;
-$("loginBox").hidden=allowed;
-$("adminPanel").hidden=!allowed;
-if(allowed)loadAnnouncements();
+function clearProductForm(){
+  ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>$(id).value="");
+  $("productCategory").selectedIndex=0;$("productFormTitle").textContent="🛍️ إضافة منتج أو خدمة";
+  $("saveProduct").textContent="حفظ المنتج";$("cancelProductEdit").classList.add("hidden");
+}
+$("cancelProductEdit").addEventListener("click",clearProductForm);
+$("saveProduct").addEventListener("click",async()=>{
+  try{
+    requireAdmin();
+    const id=$("productId").value,name=$("productName").value.trim(),category=$("productCategory").value;
+    const priceText=$("productPrice").value.trim(),price=priceText===""?null:Number(priceText);
+    if(!name){alert("اكتب اسم المنتج أو الخدمة.");return;}
+    if(price!==null&&(!Number.isFinite(price)||price<0)){alert("اكتب سعرًا صحيحًا.");return;}
+    const data={name,category,price,emoji:$("productEmoji").value.trim()||"📦",description:$("productDescription").value.trim(),updatedAt:serverTimestamp(),active:true};
+    $("saveProduct").disabled=true;
+    if(id){await updateDoc(doc(db,"products",id),data);message("globalMessage","تم تعديل المنتج.","success");}
+    else{data.createdAt=serverTimestamp();await addDoc(collection(db,"products"),data);message("globalMessage","تمت إضافة المنتج.","success");}
+    clearProductForm();await loadProducts();
+  }catch(e){console.error(e);alert("تعذر حفظ المنتج. تأكد من قواعد Firestore.");}
+  finally{$("saveProduct").disabled=false;}
 });
+async function loadProducts(){
+  const host=$("productsList");host.textContent="جاري تحميل المنتجات...";
+  try{requireAdmin();const snap=await getDocs(collection(db,"products"));productsCache=[];snap.forEach(d=>productsCache.push({id:d.id,...d.data()}));productsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("productsCount").textContent=productsCache.length;renderProducts();}
+  catch(e){host.textContent="تعذر تحميل المنتجات. راجع صلاحيات Firestore.";console.error(e);}
+}
+function renderProducts(){
+  const host=$("productsList");host.replaceChildren();
+  if(!productsCache.length){host.textContent="لا توجد منتجات مضافة من لوحة الإدارة حتى الآن.";host.className="empty";return;}
+  host.className="";
+  productsCache.forEach(p=>{
+    const box=document.createElement("article");box.className="item";
+    const head=document.createElement("div");head.className="item-top";
+    const title=document.createElement("b");title.textContent=(p.emoji||"📦")+" "+p.name;
+    const pill=document.createElement("span");pill.className="pill";pill.textContent=p.category||"بدون قسم";head.append(title,pill);
+    const desc=document.createElement("p");desc.textContent=(p.description||"بدون وصف")+"\nالسعر: "+(p.price==null?"اسأل عن السعر":p.price+" جنيه");
+    const actions=document.createElement("div");actions.className="item-actions";
+    const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="تعديل";
+    edit.addEventListener("click",()=>{$("productId").value=p.id;$("productName").value=p.name||"";$("productCategory").value=p.category||"أدوات كتابة";$("productPrice").value=p.price??"";$("productEmoji").value=p.emoji||"";$("productDescription").value=p.description||"";$("productFormTitle").textContent="✏️ تعديل المنتج";$("saveProduct").textContent="حفظ التعديلات";$("cancelProductEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+    const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";
+    del.addEventListener("click",async()=>{if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;try{requireAdmin();await deleteDoc(doc(db,"products",p.id));await loadProducts();}catch(e){alert("تعذر حذف المنتج. راجع قواعد Firestore.");}});
+    actions.append(edit,del);box.append(head,desc,actions);host.appendChild(box);
+  });
+}
 
-window.logout=()=>signOut(auth);
-
-window.addAnnouncement=async()=>{
-if(!manager||manager.uid!==ADMIN_UID)return alert("غير مسموح.");
-const title=$("title").value.trim();
-const details=$("details").value.trim();
-const discount=$("discount").value.trim();
-if(!title||!details)return alert("اكتب عنوان الإعلان والتفاصيل.");
-try{
-await addDoc(collection(db,"announcements"),{
-title,details,discount,active:true,createdAt:serverTimestamp()
+function clearAnnouncementForm(){["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>$(id).value="");$("announcementFormTitle").textContent="📢 إضافة إعلان أو خصم";$("saveAnnouncement").textContent="نشر الإعلان";$("cancelAnnouncementEdit").classList.add("hidden");}
+$("cancelAnnouncementEdit").addEventListener("click",clearAnnouncementForm);
+$("saveAnnouncement").addEventListener("click",async()=>{
+  try{
+    requireAdmin();
+    const id=$("announcementId").value,title=$("announcementTitle").value.trim(),details=$("announcementDetails").value.trim(),discount=$("announcementDiscount").value.trim();
+    if(!title||!details){alert("اكتب عنوان الإعلان والتفاصيل.");return;}
+    const data={title,details,discount,active:true,updatedAt:serverTimestamp()};
+    $("saveAnnouncement").disabled=true;
+    if(id){await updateDoc(doc(db,"announcements",id),data);}
+    else{data.createdAt=serverTimestamp();await addDoc(collection(db,"announcements"),data);}
+    clearAnnouncementForm();message("globalMessage","تم حفظ الإعلان بنجاح.","success");await loadAnnouncements();
+  }catch(e){console.error(e);alert("تعذر حفظ الإعلان. راجع قواعد Firestore.");}
+  finally{$("saveAnnouncement").disabled=false;}
 });
-$("title").value="";
-$("details").value="";
-$("discount").value="";
-alert("تم نشر الإعلان ❤️");
-loadAnnouncements();
-}catch(e){alert("تعذر النشر. راجع قواعد Firebase.");}
-};
-
 async function loadAnnouncements(){
-const host=$("announcements");
-host.textContent="جاري التحميل...";
-try{
-const result=await getDocs(collection(db,"announcements"));
-host.replaceChildren();
-result.forEach(item=>{
-const data=item.data();
-const box=document.createElement("div");
-box.className="item";
-const heading=document.createElement("b");
-heading.textContent=data.title||"إعلان";
-const description=document.createElement("p");
-description.textContent=data.details||"";
-const discount=document.createElement("p");
-discount.textContent=data.discount||"";
-const remove=document.createElement("button");
-remove.className="danger";
-remove.textContent="حذف الإعلان";
-remove.onclick=()=>removeAnnouncement(item.id);
-box.append(heading,description,discount,remove);
-host.appendChild(box);
-});
-if(!host.children.length)host.textContent="لا توجد إعلانات حتى الآن.";
-}catch(e){host.textContent="تعذر تحميل الإعلانات.";}
+  const host=$("announcementsList");host.textContent="جاري تحميل الإعلانات...";
+  try{requireAdmin();const snap=await getDocs(collection(db,"announcements"));announcementsCache=[];snap.forEach(d=>announcementsCache.push({id:d.id,...d.data()}));announcementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderAnnouncements();}
+  catch(e){host.textContent="تعذر تحميل الإعلانات. راجع صلاحيات Firestore.";console.error(e);}
 }
-
-async function removeAnnouncement(id){
-if(!manager||manager.uid!==ADMIN_UID)return;
-if(!confirm("هل تريد حذف الإعلان؟"))return;
-try{
-await deleteDoc(doc(db,"announcements",id));
-loadAnnouncements();
-}catch(e){alert("تعذر الحذف.");}
+function renderAnnouncements(){
+  const host=$("announcementsList");host.replaceChildren();
+  if(!announcementsCache.length){host.textContent="لا توجد إعلانات حتى الآن.";host.className="empty";return;}
+  host.className="";
+  announcementsCache.forEach(a=>{
+    const box=document.createElement("article");box.className="item";
+    const title=document.createElement("b");title.textContent=a.title||"إعلان";
+    const details=document.createElement("p");details.textContent=a.details||"";
+    const discount=document.createElement("p");discount.textContent=a.discount||"";
+    const state=document.createElement("span");state.className="pill";state.textContent=a.active===false?"مخفي":"ظاهر على الموقع";
+    const actions=document.createElement("div");actions.className="item-actions";
+    const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="تعديل";
+    edit.addEventListener("click",()=>{$("announcementId").value=a.id;$("announcementTitle").value=a.title||"";$("announcementDetails").value=a.details||"";$("announcementDiscount").value=a.discount||"";$("announcementFormTitle").textContent="✏️ تعديل الإعلان";$("saveAnnouncement").textContent="حفظ التعديلات";$("cancelAnnouncementEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+    const toggle=document.createElement("button");toggle.className="btn secondary";toggle.textContent=a.active===false?"إظهار":"إخفاء";
+    toggle.addEventListener("click",async()=>{try{requireAdmin();await updateDoc(doc(db,"announcements",a.id),{active:a.active===false,updatedAt:serverTimestamp()});await loadAnnouncements();}catch(e){alert("تعذر تغيير حالة الإعلان.");}});
+    const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";
+    del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف الإعلان نهائيًا؟"))return;try{requireAdmin();await deleteDoc(doc(db,"announcements",a.id));await loadAnnouncements();}catch(e){alert("تعذر حذف الإعلان.");}});
+    actions.append(edit,toggle,del);box.append(title,details,discount,state,actions);host.appendChild(box);
+  });
 }
 </script>
 </body>

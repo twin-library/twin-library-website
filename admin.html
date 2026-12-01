@@ -174,7 +174,7 @@ label{font-size:12px;font-weight:bold}
 <option value="delivered">تم التسليم</option>
 <option value="cancelled">ملغي</option>
 </select>
-<div class="note">خصم المخزون التلقائي من الطلبات لم يتم تفعيله بعد. سنفعّله بعد تحديث الموقع وربط الطلبات بمعرّفات المنتجات.</div>
+<div class="note">عند تحويل الطلب إلى «جاري التجهيز» سيتم خصم المنتجات التي تتم متابعة مخزونها تلقائيًا. لا يتم خصم الطلب أكثر من مرة.</div>
 <div id="ordersList" class="muted">جاري تحميل الطلبات...</div>
 </div>
 </section>
@@ -473,7 +473,6 @@ function manualReturnMovementId(orderId,productId){
  return "manualReturn_"+orderId+"_"+productId;
 }
 
-// رفع الصور إلى Cloudinary
 async function uploadImage(file,statusId){
  requireAdmin();
  if(!file)return "";
@@ -765,20 +764,182 @@ function renderOrders(){
   const save=document.createElement("button");
   save.className="btn";
   save.textContent="حفظ الحالة";
+
+  // حفظ حالة الطلب وخصم المخزون مرة واحدة داخل معاملة واحدة
   save.addEventListener("click",async()=>{
    try{
     requireAdmin();
     save.disabled=true;
-    await updateDoc(doc(db,"orders",o.id),{
-     status:select.value,updatedAt:serverTimestamp()
+    save.textContent="جاري الحفظ...";
+
+    const nextStatus=select.value;
+    const orderRef=doc(db,"orders",o.id);
+
+    const result=await runTransaction(db,async transaction=>{
+     const orderSnap=await transaction.get(orderRef);
+
+     if(!orderSnap.exists())throw new Error("الطلب غير موجود.");
+
+     const order=orderSnap.data();
+
+     // لا نخصم إلا عند الانتقال إلى جاري التجهيز
+     if(nextStatus!=="preparing"||order.stockDeducted===true){
+      transaction.update(orderRef,{
+       status:nextStatus,
+       updatedAt:serverTimestamp()
+      });
+      return {deducted:0,skipped:[]};
+     }
+
+     const quantities=new Map();
+     const skipped=[];
+
+     getOrderItems(order).forEach(item=>{
+      if(!item||typeof item!=="object")return;
+
+      if(!item.productId){
+       skipped.push(item.name||item.title||"عنصر بدون معرّف");
+       return;
+      }
+
+      const qty=Number(item.quantity??item.qty??1);
+      if(!Number.isInteger(qty)||qty<=0){
+       throw new Error("توجد كمية غير صحيحة في الطلب.");
+      }
+
+      quantities.set(
+       item.productId,
+       (quantities.get(item.productId)||0)+qty
+      );
+     });
+
+     if(!quantities.size){
+      throw new Error("الطلب لا يحتوي على معرّفات منتجات صالحة. لم يتم خصم أي مخزون.");
+     }
+
+     const entries=[...quantities.entries()].map(([productId,quantity])=>({
+      productId,
+      quantity,
+      productRef:doc(db,"products",productId),
+      movementRef:doc(db,"inventoryMovements","orderDeduct_"+o.id+"_"+productId)
+     }));
+
+     const productSnaps=[];
+     const movementSnaps=[];
+
+     // قراءة جميع المستندات قبل تنفيذ أي كتابة
+     for(const entry of entries){
+      productSnaps.push(await transaction.get(entry.productRef));
+      movementSnaps.push(await transaction.get(entry.movementRef));
+     }
+
+     const deductions=[];
+
+     for(let i=0;i<entries.length;i++){
+      const entry=entries[i];
+      const productSnap=productSnaps[i];
+      const movementSnap=movementSnaps[i];
+
+      if(!productSnap.exists()){
+       throw new Error("أحد منتجات الطلب غير موجود في قائمة المنتجات.");
+      }
+
+      const product=productSnap.data();
+
+      // الخدمات والمنتجات غير المتتبعة لا تخصم من المخزون
+      if(product.trackStock!==true){
+       skipped.push(product.name||entry.productId);
+       continue;
+      }
+
+      if(movementSnap.exists()){
+       throw new Error("تم العثور على حركة خصم سابقة لهذا المنتج في الطلب. راجع سجل المخزون.");
+      }
+
+      const previous=Number(product.stockQuantity);
+
+      if(!Number.isInteger(previous)||previous<0){
+       throw new Error("رصيد المخزون غير صحيح للمنتج: "+(product.name||entry.productId));
+      }
+
+      if(previous<entry.quantity){
+       throw new Error(
+        "الكمية غير كافية للمنتج: "+(product.name||entry.productId)+
+        "\nالمتاح: "+previous+
+        "\nالمطلوب: "+entry.quantity+
+        "\nلم يتم تأكيد الطلب أو خصم أي كمية."
+       );
+      }
+
+      deductions.push({
+       ...entry,
+       productName:product.name||"منتج",
+       previous,
+       next:previous-entry.quantity
+      });
+     }
+
+     // تنفيذ الخصم وتسجيل كل حركة مخزون
+     deductions.forEach(item=>{
+      transaction.update(item.productRef,{
+       stockQuantity:item.next,
+       updatedAt:serverTimestamp()
+      });
+
+      transaction.set(item.movementRef,{
+       productId:item.productId,
+       productName:item.productName,
+       type:"خصم طلب موقع",
+       quantity:item.quantity,
+       previousQuantity:item.previous,
+       newQuantity:item.next,
+       orderId:o.id,
+       reason:"تأكيد وتجهيز طلب الموقع",
+       createdAt:serverTimestamp(),
+       createdBy:manager.uid
+      });
+     });
+
+     transaction.update(orderRef,{
+      status:nextStatus,
+      stockDeducted:true,
+      stockDeductedAt:serverTimestamp(),
+      stockDeductionSkipped:skipped,
+      updatedAt:serverTimestamp()
+     });
+
+     return {deducted:deductions.length,skipped};
     });
-    message("globalMessage","تم تحديث حالة الطلب.","success");
-    await loadOrders();
+
+    let successText="تم تحديث حالة الطلب بنجاح.";
+
+    if(nextStatus==="preparing"){
+     successText=result.deducted>0
+      ?"تم تأكيد الطلب وخصم المخزون بنجاح ✅"
+      :"تم تأكيد الطلب. لا توجد منتجات متتبعة للمخزون في هذا الطلب.";
+
+     if(result.skipped.length){
+      successText+="\nبعض العناصر لم تخصم لأنها خدمات أو منتجات غير متتبعة للمخزون.";
+     }
+    }
+
+    message("globalMessage",successText,"success");
+
+    await Promise.all([
+     loadOrders(),
+     loadProducts(),
+     loadMovements()
+    ]);
+
    }catch(e){
     console.error(e);
-    alert("تعذر تحديث الطلب. راجع قواعد Firestore.");
-   }finally{save.disabled=false;}
+    alert(e.message||"تعذر تحديث الطلب.");
+   }finally{
+    save.disabled=false;
+    save.textContent="حفظ الحالة";
+   }
   });
+
   box.append(head,details,label,select,save);
   host.appendChild(box);
  });

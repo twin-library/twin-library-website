@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,6 +56,25 @@ label{font-size:12px;font-weight:bold}
 .item-image{display:block;width:100%;max-height:220px;object-fit:contain;background:#faf8ff;border-radius:10px;margin:8px 0}
 .upload-help{font-size:11px;color:var(--muted);margin:0 0 12px}
 .upload-status{font-size:12px;margin:5px 0 10px;min-height:18px}
+
+/* لوحة المدير الرئيسية */
+.welcome{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;border:0}
+.welcome h2{font-size:22px;margin-bottom:3px}
+.welcome p{margin:0;font-size:13px;opacity:.9}
+.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.dashboard-stat .number{font-size:27px;font-weight:bold;color:var(--p);display:block;line-height:1.5}
+.dashboard-stat .caption{font-size:12px;color:var(--muted)}
+.dashboard-stat .symbol{font-size:21px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-button{border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px;text-align:right;color:var(--ink);font-weight:bold}
+.quick-button span{display:block;font-size:22px}
+.quick-button small{display:block;color:var(--muted);font-weight:normal;font-size:11px}
+.dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(min-width:650px){
+ .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:10px}.card{padding:13px}}
 </style>
 </head>
@@ -63,7 +83,7 @@ label{font-size:12px;font-weight:bold}
 <header>
 <div class="wrap">
 <h1>📚 لوحة إدارة مكتبة التوأم</h1>
-<p>إدارة الإعلانات والمنتجات والطلبات من مكان واحد</p>
+<p>إدارة المكتبة والمنتجات والطلبات من مكان واحد</p>
 </div>
 </header>
 
@@ -86,6 +106,79 @@ label{font-size:12px;font-weight:bold}
 
 <section id="adminPanel" class="hidden">
 
+<!-- الصفحة الرئيسية الجديدة -->
+<section class="panel active" id="dashboardPanel">
+
+<div class="card welcome">
+<h2>أهلاً بك في مكتبة التوأم 👋</h2>
+<p>إدارة ومتابعة أعمال المكتبة من مكان واحد.</p>
+</div>
+
+<div class="dashboard-stats">
+<div class="dashboard-stat">
+<span class="symbol">📦</span>
+<span class="number" id="dashOrders">—</span>
+<span class="caption">إجمالي الطلبات</span>
+</div>
+<div class="dashboard-stat">
+<span class="symbol">🔔</span>
+<span class="number" id="dashNewOrders">—</span>
+<span class="caption">الطلبات الجديدة</span>
+</div>
+<div class="dashboard-stat">
+<span class="symbol">🛍️</span>
+<span class="number" id="dashProducts">—</span>
+<span class="caption">المنتجات</span>
+</div>
+<div class="dashboard-stat">
+<span class="symbol">📢</span>
+<span class="number" id="dashAnnouncements">—</span>
+<span class="caption">الإعلانات</span>
+</div>
+</div>
+
+<div class="card">
+<h2>⚡ الوصول السريع</h2>
+<div class="quick-grid">
+<button class="quick-button" data-go="orders">
+<span>📦</span> الطلبات
+<small>متابعة طلبات العملاء</small>
+</button>
+<button class="quick-button" data-go="products">
+<span>🛍️</span> المنتجات
+<small>إضافة وتعديل المنتجات</small>
+</button>
+<button class="quick-button" data-go="announcements">
+<span>📢</span> الإعلانات
+<small>العروض والخصومات</small>
+</button>
+<button class="quick-button" data-go="products">
+<span>📚</span> إدارة الأقسام
+<small>إدارة منتجات الأقسام</small>
+</button>
+</div>
+</div>
+
+<div class="card">
+<div class="dashboard-section-title">
+<h2>🕒 أحدث الطلبات</h2>
+<button class="btn secondary" id="dashboardRefresh" type="button">تحديث</button>
+</div>
+<div id="latestOrders" class="muted">جاري تحميل الطلبات...</div>
+</div>
+
+<div class="card">
+<h2>🚀 تطويرات قادمة</h2>
+<div class="quick-grid">
+<div class="quick-button"><span>📊</span> التقارير<small>قريباً</small></div>
+<div class="quick-button"><span>📦</span> المخزون<small>قريباً</small></div>
+<div class="quick-button"><span>🧾</span> الكاشير<small>قريباً</small></div>
+<div class="quick-button"><span>👥</span> العملاء<small>قريباً</small></div>
+</div>
+</div>
+</section>
+
+<!-- إحصائيات مختصرة -->
 <div class="card">
 <div class="stats">
 <div class="stat"><b id="ordersCount">—</b><span class="muted">كل الطلبات</span></div>
@@ -95,12 +188,13 @@ label{font-size:12px;font-weight:bold}
 </div>
 
 <nav class="tabs" aria-label="أقسام الإدارة">
-<button class="tab active" data-tab="orders">📦 الطلبات</button>
+<button class="tab active" data-tab="dashboard">🏠 الرئيسية</button>
+<button class="tab" data-tab="orders">📦 الطلبات</button>
 <button class="tab" data-tab="products">🛍️ المنتجات</button>
 <button class="tab" data-tab="announcements">📢 الإعلانات</button>
 </nav>
 
-<section class="panel active" id="ordersPanel">
+<section class="panel" id="ordersPanel">
 <div class="card">
 <div class="item-top">
 <h2>📦 طلبات العملاء</h2>
@@ -252,7 +346,6 @@ import {
 
 const ADMIN_UID = "Ec3sRJoRgAg4jbweijMRhH81rgF3";
 
-// إعدادات Cloudinary الخاصة بالمكتبة
 const CLOUDINARY_CLOUD_NAME = "wgesw25u";
 const CLOUDINARY_UPLOAD_PRESET = "twin_library_upload";
 
@@ -299,10 +392,7 @@ function statusLabel(status){
  })[status]||"قيد المراجعة";
 }
 
-// =====================================
 // رفع الصور إلى Cloudinary
-// =====================================
-
 async function uploadImage(file,statusId){
  requireAdmin();
  if(!file) return "";
@@ -339,7 +429,6 @@ async function uploadImage(file,statusId){
  return result.secure_url;
 }
 
-// معاينة الصورة قبل رفعها
 function setupImagePreview(inputId,previewId,statusId){
  $(inputId).addEventListener("change",()=>{
   const file=$(inputId).files[0];
@@ -372,10 +461,30 @@ function setupImagePreview(inputId,previewId,statusId){
 setupImagePreview("productImage","productPreview","productUploadStatus");
 setupImagePreview("announcementImage","announcementPreview","announcementUploadStatus");
 
-// =====================================
-// تسجيل الدخول
-// =====================================
+// التنقل بين الأقسام
+function openTab(tabName){
+ document.querySelectorAll(".tab").forEach(b=>
+  b.classList.toggle("active",b.dataset.tab===tabName)
+ );
+ document.querySelectorAll(".panel").forEach(p=>
+  p.classList.toggle("active",p.id===tabName+"Panel")
+ );
+}
 
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  openTab(button.dataset.tab);
+ });
+});
+
+document.querySelectorAll("[data-go]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  openTab(button.dataset.go);
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+
+// تسجيل الدخول
 $("loginBtn").addEventListener("click",async()=>{
  message("loginMessage","");
  const email=$("email").value.trim();
@@ -403,7 +512,6 @@ $("loginBtn").addEventListener("click",async()=>{
  }
 });
 
-// تسجيل الدخول بجوجل
 $("googleLoginBtn").addEventListener("click",async()=>{
  message("loginMessage","");
  $("googleLoginBtn").disabled=true;
@@ -430,7 +538,6 @@ $("googleLoginBtn").addEventListener("click",async()=>{
  }
 });
 
-// ربط Google بالحساب الأصلي
 $("linkGoogleBtn").addEventListener("click",async()=>{
  message("linkMessage","");
 
@@ -467,6 +574,7 @@ onAuthStateChanged(auth,async user=>{
  $("adminPanel").classList.toggle("hidden",!allowed);
 
  if(allowed){
+  openTab("dashboard");
   await Promise.all([loadOrders(),loadProducts(),loadAnnouncements()]);
  }else if(user){
   await signOut(auth);
@@ -476,27 +584,68 @@ onAuthStateChanged(auth,async user=>{
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-// التنقل بين الأقسام
-document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(b=>
-   b.classList.toggle("active",b===button)
-  );
-  document.querySelectorAll(".panel").forEach(p=>
-   p.classList.toggle("active",p.id===button.dataset.tab+"Panel")
-  );
- });
-});
-
 $("refreshOrders").addEventListener("click",loadOrders);
 $("refreshProducts").addEventListener("click",loadProducts);
 $("refreshAnnouncements").addEventListener("click",loadAnnouncements);
-$("orderFilter").addEventListener("change",renderOrders);
+$("dashboardRefresh").addEventListener("click",async()=>{
+ await Promise.all([loadOrders(),loadProducts(),loadAnnouncements()]);
+});
 
-// =====================================
+// تحديث إحصائيات لوحة المدير
+function renderDashboard(){
+ $("dashOrders").textContent=ordersCache.length;
+ $("dashNewOrders").textContent=ordersCache.filter(o=>
+  o.status==="new" || o.status==="جديد" || !o.status
+ ).length;
+ $("dashProducts").textContent=productsCache.length;
+ $("dashAnnouncements").textContent=announcementsCache.length;
+
+ const host=$("latestOrders");
+ host.replaceChildren();
+
+ const latest=ordersCache.slice(0,5);
+
+ if(!latest.length){
+  host.textContent="لا توجد طلبات حتى الآن.";
+  host.className="empty";
+  return;
+ }
+
+ host.className="";
+
+ latest.forEach(o=>{
+  const box=document.createElement("article");
+  box.className="item";
+
+  const head=document.createElement("div");
+  head.className="item-top";
+
+  const title=document.createElement("b");
+  title.textContent="طلب #"+o.id;
+
+  const pill=document.createElement("span");
+  pill.className="pill";
+  pill.textContent=statusLabel(o.status);
+
+  head.append(title,pill);
+
+  const details=document.createElement("p");
+  details.textContent=
+   "العميل: "+(o.customerName||o.name||"—")+
+   "\nالإجمالي: "+(o.total??o.totalPrice??"غير محدد")+
+   "\nالتاريخ: "+formatDate(o.createdAt);
+
+  const button=document.createElement("button");
+  button.className="btn secondary";
+  button.textContent="عرض الطلبات";
+  button.addEventListener("click",()=>openTab("orders"));
+
+  box.append(head,details,button);
+  host.appendChild(box);
+ });
+}
+
 // الطلبات
-// =====================================
-
 async function loadOrders(){
  const host=$("ordersList");
  host.textContent="جاري تحميل الطلبات...";
@@ -517,11 +666,14 @@ async function loadOrders(){
    ordersCache.filter(o=>o.status==="new" || o.status==="جديد" || !o.status).length;
 
   renderOrders();
+  renderDashboard();
  }catch(e){
   console.error(e);
   host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore.";
  }
 }
+
+$("orderFilter").addEventListener("change",renderOrders);
 
 function renderOrders(){
  const host=$("ordersList");
@@ -634,10 +786,7 @@ function renderOrders(){
  });
 }
 
-// =====================================
 // المنتجات
-// =====================================
-
 function clearProductForm(){
  ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>{
   $(id).value="";
@@ -732,6 +881,7 @@ async function loadProducts(){
 
   $("productsCount").textContent=productsCache.length;
   renderProducts();
+  renderDashboard();
  }catch(e){
   console.error(e);
   host.textContent="تعذر تحميل المنتجات. راجع صلاحيات Firestore.";
@@ -809,7 +959,7 @@ function renderProducts(){
    $("saveProduct").textContent="حفظ التعديلات";
    $("cancelProductEdit").classList.remove("hidden");
 
-   document.querySelector('[data-tab="products"]').click();
+   openTab("products");
    window.scrollTo({top:0,behavior:"smooth"});
   });
 
@@ -837,10 +987,7 @@ function renderProducts(){
  });
 }
 
-// =====================================
 // الإعلانات
-// =====================================
-
 function clearAnnouncementForm(){
  ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>{
   $(id).value="";
@@ -925,6 +1072,7 @@ async function loadAnnouncements(){
   );
 
   renderAnnouncements();
+  renderDashboard();
  }catch(e){
   console.error(e);
   host.textContent="تعذر تحميل الإعلانات. راجع صلاحيات Firestore.";
@@ -998,7 +1146,7 @@ function renderAnnouncements(){
    $("saveAnnouncement").textContent="حفظ التعديلات";
    $("cancelAnnouncementEdit").classList.remove("hidden");
 
-   document.querySelector('[data-tab="announcements"]').click();
+   openTab("announcements");
    window.scrollTo({top:0,behavior:"smooth"});
   });
 

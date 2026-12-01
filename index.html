@@ -14,6 +14,7 @@
 body{margin:0;padding:0 0 85px;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
 button,input{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .top{background:#211b36;color:white;text-align:center;padding:7px;font-size:12px}
 header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0000000b}
 .header-inner{max-width:850px;margin:auto;padding:10px 15px;display:flex;align-items:center;justify-content:space-between}
@@ -349,7 +350,9 @@ import {
  RecaptchaVerifier,signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-const WHATSAPP="201229278210",DELIVERY_FEE=20,cart={};
+const WHATSAPP="201229278210";
+const DELIVERY_FEE=20;
+const cart={};
 
 let currentUser=null;
 let activeCategory="الكل";
@@ -377,9 +380,11 @@ window.showPage=id=>{
 
 window.openCategory=category=>{
  activeCategory=normalizeCategory(category);
+
  document.querySelectorAll(".category").forEach(b=>{
   b.classList.toggle("active",normalizeCategory(b.dataset.category)===activeCategory);
  });
+
  $("search").value="";
  filterProducts();
  showPage("productsPage");
@@ -416,6 +421,7 @@ function authError(e){
   "auth/missing-verification-code":"اكتب كود التحقق الذي وصلك.",
   "auth/credential-already-in-use":"رقم الموبايل مرتبط بحساب آخر بالفعل."
  };
+
  return m[e.code]||"حصل خطأ: "+(e.message||"حاول مرة أخرى.");
 }
 
@@ -614,6 +620,7 @@ onAuthStateChanged(auth,user=>{
  }
 });
 
+/* عرض طلبات العميل */
 window.trackOrders=async()=>{
  if(!currentUser){
   alert("سجل الدخول أولًا علشان تقدر تشوف طلباتك.");
@@ -689,24 +696,43 @@ function statusText(s){
  })[s]||"قيد المراجعة";
 }
 
-window.addToCart=name=>{
- cart[name]=(cart[name]||0)+1;
+/* =====================================================
+   السلة الجديدة: كل منتج مستقل باستخدام productId
+   ===================================================== */
+
+window.addToCart=productId=>{
+ const product=storeProducts.find(p=>p.id===productId);
+
+ if(!product){
+  alert("المنتج غير موجود حاليًا. حدّث الصفحة وحاول مرة أخرى.");
+  return;
+ }
+
+ cart[productId]=(cart[productId]||0)+1;
+
  updateCart();
- alert('اتضاف "'+name+'" للسلة ❤️');
+
+ alert('اتضاف "'+(product.name||"منتج من المكتبة")+'" للسلة ❤️');
 };
 
-window.changeQty=(name,delta)=>{
- cart[name]=(cart[name]||0)+delta;
- if(cart[name]<=0)delete cart[name];
+window.changeQty=(productId,delta)=>{
+ if(!cart[productId])return;
+
+ cart[productId]+=delta;
+
+ if(cart[productId]<=0){
+  delete cart[productId];
+ }
+
  updateCart();
 };
 
 function makeCartRows(host){
  host.replaceChildren();
 
- const names=Object.keys(cart);
+ const productIds=Object.keys(cart);
 
- if(!names.length){
+ if(!productIds.length){
   const p=document.createElement("p");
   p.className="empty";
   p.textContent="السلة فارغة حاليًا. اختار منتجاتك أو خدماتك الأول 💜";
@@ -714,7 +740,11 @@ function makeCartRows(host){
   return;
  }
 
- names.forEach(name=>{
+ productIds.forEach(productId=>{
+  const product=storeProducts.find(p=>p.id===productId);
+
+  if(!product)return;
+
   const row=document.createElement("div");
   row.className="cart-row";
 
@@ -722,7 +752,7 @@ function makeCartRows(host){
   const title=document.createElement("b");
   const small=document.createElement("small");
 
-  title.textContent=name;
+  title.textContent=product.name||"منتج من المكتبة";
   small.textContent="السعر والتفاصيل يتم تأكيدهما من المكتبة";
 
   info.append(title,small);
@@ -735,14 +765,15 @@ function makeCartRows(host){
   const plus=document.createElement("button");
 
   minus.textContent="−";
-  qty.textContent=cart[name];
+  qty.textContent=cart[productId];
   plus.textContent="+";
 
-  minus.onclick=()=>window.changeQty(name,-1);
-  plus.onclick=()=>window.changeQty(name,1);
+  minus.onclick=()=>window.changeQty(productId,-1);
+  plus.onclick=()=>window.changeQty(productId,1);
 
   controls.append(minus,qty,plus);
   row.append(info,controls);
+
   host.appendChild(row);
  });
 }
@@ -765,10 +796,15 @@ window.overlayClick=e=>{
  if(e.target.id==="cartOverlay")window.closeCart();
 };
 
-window.sendOrder=async()=>{
- const names=Object.keys(cart);
+/* =====================================================
+   حفظ الطلب: productId + الاسم + الكمية + السعر
+   لا يتم خصم المخزون من صفحة الزوار
+   ===================================================== */
 
- if(!names.length){
+window.sendOrder=async()=>{
+ const productIds=Object.keys(cart);
+
+ if(!productIds.length){
   return alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");
  }
 
@@ -787,7 +823,26 @@ window.sendOrder=async()=>{
   return alert("من فضلك اكتب اسمك وعنوان التوصيل.");
  }
 
- const items=names.map(name=>({name,quantity:cart[name]}));
+ const items=productIds.map(productId=>{
+  const product=storeProducts.find(p=>p.id===productId);
+
+  if(!product)return null;
+
+  return{
+   productId:product.id,
+   name:product.name||"منتج من المكتبة",
+   quantity:cart[productId],
+   price:product.price??null
+  };
+ }).filter(Boolean);
+
+ if(!items.length){
+  return alert("تعذر العثور على المنتجات الموجودة في السلة. حدّث الصفحة وحاول مرة أخرى.");
+ }
+
+ if(items.length!==productIds.length){
+  return alert("بعض المنتجات لم تعد متاحة. حدّث الصفحة وراجع السلة.");
+ }
 
  const button=document.querySelector(".checkout .btn");
  button.disabled=true;
@@ -914,7 +969,7 @@ function renderProducts(products){
   add.textContent="أضف +";
 
   add.addEventListener("click",()=>{
-   window.addToCart(product.name||"منتج من المكتبة");
+   window.addToCart(product.id);
   });
 
   bottom.append(price,add);

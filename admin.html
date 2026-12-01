@@ -7,165 +7,267 @@
 <title>إدارة مكتبة التوأم</title>
 
 <style>
-:root{--p:#713cf4;--ink:#25213a;--muted:#777187;--line:#eee8fa;--bg:#f7f4fc;--red:#d93656;--green:#168653}
+:root{
+ --p:#713cf4;--ink:#25213a;--muted:#777187;
+ --line:#eee8fa;--bg:#f7f4fc;--red:#d93656;
+ --green:#168653;--orange:#e99424;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;padding:22px 15px}
-header .wrap,main{max-width:1000px;margin:auto}
+header .wrap,main{max-width:1100px;margin:auto}
 header h1{margin:0;font-size:23px}
-header p{margin:4px 0 0;font-size:12px;opacity:.9}
+header p{margin:4px 0 0;font-size:12px}
 main{padding:15px}
 .card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 4px 14px #24134208}
 h2{font-size:18px;margin:0 0 12px}
-input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e4deef;border-radius:10px;background:#fff;margin:5px 0 10px;outline:none;color:var(--ink)}
+h3{font-size:15px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e4deef;border-radius:10px;background:white;margin:5px 0 10px;outline:none;color:var(--ink)}
 input:focus,textarea:focus,select:focus{border-color:var(--p)}
-textarea{min-height:85px;resize:vertical}
+textarea{min-height:75px;resize:vertical}
 label{font-size:12px;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{border:0;border-radius:10px;padding:10px 14px;background:var(--p);color:white;font-weight:bold}
 .btn.secondary{background:#eee8ff;color:var(--p)}
 .btn.danger{background:var(--red)}
-.btn.google{background:white;color:#333;border:1px solid #ddd;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
-.google-icon{font-size:20px;font-weight:bold;color:#4285f4}
-.btn:disabled{opacity:.55;cursor:wait}
-.login-divider{display:flex;align-items:center;gap:10px;color:#999;font-size:12px;margin:13px 0}
-.login-divider:before,.login-divider:after{content:"";height:1px;background:var(--line);flex:1}
-.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}
+.btn.green{background:var(--green)}
+.btn.orange{background:var(--orange)}
+.btn:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 10px}
 .tab{white-space:nowrap;border:1px solid var(--line);border-radius:20px;background:white;color:var(--ink);padding:9px 13px}
-.tab.active{background:var(--p);color:white;border-color:var(--p)}
+.tab.active{background:var(--p);color:white}
 .panel{display:none}
 .panel.active{display:block}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:12px}
+.error{color:var(--red);font-size:12px}
+.success{color:var(--green);font-size:12px}
+.pill{display:inline-block;background:#f0eaff;color:var(--p);border-radius:20px;padding:3px 9px;font-size:11px}
 .item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
-.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .item p{margin:5px 0;font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .item-actions button{font-size:12px;padding:7px 10px}
-.pill{display:inline-block;background:#f0eaff;color:var(--p);border-radius:20px;padding:3px 9px;font-size:11px}
-.muted{color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .stat{background:#f8f5ff;border-radius:12px;padding:12px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--p)}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
-.hidden{display:none!important}
-.error{color:var(--red);font-size:12px}
-.success{color:var(--green);font-size:12px}
-.image-preview{display:none;width:100%;max-height:230px;object-fit:contain;background:#faf8ff;border:1px dashed #d9ccef;border-radius:12px;padding:6px;margin:8px 0 12px}
-.item-image{display:block;width:100%;max-height:220px;object-fit:contain;background:#faf8ff;border-radius:10px;margin:8px 0}
-.upload-help{font-size:11px;color:var(--muted);margin:0 0 12px}
-.upload-status{font-size:12px;margin:5px 0 10px;min-height:18px}
-.welcome{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;border:0}
+.stat b{display:block;font-size:23px;color:var(--p)}
+.welcome{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white}
 .welcome h2{font-size:22px;margin-bottom:3px}
-.welcome p{margin:0;font-size:13px;opacity:.9}
-.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.dashboard-stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
-.dashboard-stat .number{font-size:27px;font-weight:bold;color:var(--p);display:block;line-height:1.5}
-.dashboard-stat .caption{font-size:12px;color:var(--muted)}
-.dashboard-stat .symbol{font-size:21px}
+.welcome p{margin:0;font-size:13px}
 .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.quick-button{border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px;text-align:right;color:var(--ink);font-weight:bold}
+.quick-button{border:1px solid var(--line);border-radius:13px;background:white;padding:13px;text-align:right;color:var(--ink);font-weight:bold}
 .quick-button span{display:block;font-size:22px}
-.quick-button small{display:block;color:var(--muted);font-weight:normal;font-size:11px}
-.dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quick-button small{display:block;color:var(--muted);font-weight:normal}
+.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dashboard-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}
+.dashboard-stat b{font-size:23px;color:var(--p);display:block}
 .stock-box{background:#f8f5ff;border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0}
-.stock-number{font-size:23px;font-weight:bold;color:var(--p)}
-.stock-low{color:var(--red);font-weight:bold}
-.stock-good{color:var(--green);font-weight:bold}
-.check-row{display:flex;align-items:center;gap:9px;margin:12px 0;padding:10px;background:#f8f5ff;border-radius:10px}
+.check-row{display:flex;align-items:center;gap:9px;margin:10px 0;padding:10px;background:#f8f5ff;border-radius:10px}
 .check-row input{width:20px;height:20px;margin:0}
 .check-row label{font-size:13px}
 .note{background:#fff8e8;border:1px solid #f2dfb5;border-radius:10px;padding:11px;font-size:12px;color:#75551a;margin:10px 0}
-.note-danger{background:#fff0f2;border-color:#f2c8d0;color:#92253b}
+.image-preview{display:none;width:100%;max-height:200px;object-fit:contain;background:#faf8ff;border-radius:10px;margin:8px 0}
+.item-image{width:100%;max-height:200px;object-fit:contain;border-radius:10px;margin:8px 0}
+.cash-total{background:#f8f5ff;border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}
+.cash-total div{display:flex;justify-content:space-between;padding:4px 0}
+.cash-total .grand{font-size:21px;color:var(--p);font-weight:bold;border-top:1px solid var(--line);margin-top:7px;padding-top:10px}
+.cart-row{display:grid;grid-template-columns:1fr 75px 85px 35px;gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.cart-row input{margin:0;padding:7px}
+.cart-row b{font-size:12px}
+.product-pick{display:grid;grid-template-columns:1fr 85px;gap:8px;align-items:center}
+.product-pick button{padding:9px}
+.invoice{border:1px dashed #c9b9e8;border-radius:12px;padding:15px;margin:10px 0;background:#fff}
 @media(min-width:650px){
- .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
- .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dashboard-stats{grid-template-columns:repeat(4,1fr)}
+ .quick-grid{grid-template-columns:repeat(4,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:10px}.card{padding:13px}}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}
+ main{padding:9px}
+ .card{padding:12px}
+ .cart-row{grid-template-columns:1fr 60px 75px 30px;gap:4px}
+ .cart-row input{font-size:12px}
+}
+@media print{
+ header,.tabs,#loginBox,.no-print,.item-actions,button{display:none!important}
+ body{background:white}
+ .card{box-shadow:none;border:0}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <div class="wrap">
 <h1>📚 لوحة إدارة مكتبة التوأم</h1>
-<p>إدارة المكتبة والمنتجات والطلبات والمخزون من مكان واحد</p>
+<p>نظام الإدارة والكاشير والمبيعات والمخزون</p>
 </div>
 </header>
 
 <main>
+
 <section class="card" id="loginBox">
 <h2>🔐 دخول المدير</h2>
-<label for="email">البريد الإلكتروني</label>
-<input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
-<label for="password">كلمة المرور</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
-<button class="btn" id="loginBtn" type="button">تسجيل الدخول</button>
-<div class="login-divider">أو</div>
-<button class="btn google" id="googleLoginBtn" type="button">
-<span class="google-icon">G</span> الدخول باستخدام Google
-</button>
-<p id="loginMessage" class="error" aria-live="polite"></p>
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" autocomplete="username">
+<label>كلمة المرور</label>
+<input id="password" type="password" autocomplete="current-password">
+<button class="btn" id="loginBtn">تسجيل الدخول</button>
+<hr>
+<button class="btn secondary" id="googleLoginBtn">G الدخول باستخدام Google</button>
+<p id="loginMessage" class="error"></p>
 </section>
 
 <section id="adminPanel" class="hidden">
 
-<section class="panel active" id="dashboardPanel">
-<div class="card welcome">
-<h2>أهلاً بك في مكتبة التوأم 👋</h2>
-<p>إدارة ومتابعة أعمال المكتبة من مكان واحد.</p>
-</div>
-
-<div class="dashboard-stats">
-<div class="dashboard-stat"><span class="symbol">📦</span><span class="number" id="dashOrders">—</span><span class="caption">إجمالي الطلبات</span></div>
-<div class="dashboard-stat"><span class="symbol">🔔</span><span class="number" id="dashNewOrders">—</span><span class="caption">الطلبات الجديدة</span></div>
-<div class="dashboard-stat"><span class="symbol">🛍️</span><span class="number" id="dashProducts">—</span><span class="caption">المنتجات</span></div>
-<div class="dashboard-stat"><span class="symbol">📢</span><span class="number" id="dashAnnouncements">—</span><span class="caption">الإعلانات</span></div>
-<div class="dashboard-stat"><span class="symbol">📦</span><span class="number" id="dashLowStock">—</span><span class="caption">منتجات قاربت على النفاد</span></div>
-</div>
-
-<div class="card">
-<h2>⚡ الوصول السريع</h2>
-<div class="quick-grid">
-<button class="quick-button" data-go="orders"><span>📦</span> الطلبات<small>متابعة طلبات العملاء</small></button>
-<button class="quick-button" data-go="products"><span>🛍️</span> المنتجات<small>إضافة وتعديل المنتجات</small></button>
-<button class="quick-button" data-go="inventory"><span>📊</span> المخزون<small>الكميات والتوريد والتنبيهات</small></button>
-<button class="quick-button" data-go="announcements"><span>📢</span> الإعلانات<small>العروض والخصومات</small></button>
-</div>
-</div>
-
-<div class="card">
-<div class="dashboard-section-title">
-<h2>🕒 أحدث الطلبات</h2>
-<button class="btn secondary" id="dashboardRefresh" type="button">تحديث</button>
-</div>
-<div id="latestOrders" class="muted">جاري تحميل الطلبات...</div>
-</div>
-</section>
-
-<div class="card">
-<div class="stats">
-<div class="stat"><b id="ordersCount">—</b><span class="muted">كل الطلبات</span></div>
-<div class="stat"><b id="newOrdersCount">—</b><span class="muted">طلبات جديدة</span></div>
-<div class="stat"><b id="productsCount">—</b><span class="muted">المنتجات</span></div>
-</div>
-</div>
-
-<nav class="tabs" aria-label="أقسام الإدارة">
+<nav class="tabs no-print">
 <button class="tab active" data-tab="dashboard">🏠 الرئيسية</button>
+<button class="tab" data-tab="cashier">🧾 الكاشير</button>
+<button class="tab" data-tab="sales">💰 المبيعات</button>
 <button class="tab" data-tab="orders">📦 الطلبات</button>
 <button class="tab" data-tab="products">🛍️ المنتجات</button>
 <button class="tab" data-tab="inventory">📊 المخزون</button>
 <button class="tab" data-tab="announcements">📢 الإعلانات</button>
 </nav>
 
+<!-- الرئيسية -->
+<section class="panel active" id="dashboardPanel">
+<div class="card welcome">
+<h2>أهلاً بك في مكتبة التوأم 👋</h2>
+<p>كل إدارة المكتبة في مكان واحد.</p>
+</div>
+
+<div class="dashboard-stats">
+<div class="dashboard-stat">📦 <b id="dashOrders">0</b><span class="muted">طلبات الموقع</span></div>
+<div class="dashboard-stat">🛍️ <b id="dashProducts">0</b><span class="muted">المنتجات</span></div>
+<div class="dashboard-stat">🧾 <b id="dashSales">0</b><span class="muted">فواتير المحل</span></div>
+<div class="dashboard-stat">💰 <b id="dashRevenue">0</b><span class="muted">مبيعات المحل بالجنيه</span></div>
+<div class="dashboard-stat">🔔 <b id="dashNewOrders">0</b><span class="muted">طلبات جديدة</span></div>
+<div class="dashboard-stat">⚠️ <b id="dashLowStock">0</b><span class="muted">مخزون منخفض</span></div>
+<div class="dashboard-stat">📒 <b id="dashDebt">0</b><span class="muted">مبالغ آجلة متبقية</span></div>
+</div>
+
+<div class="card">
+<h2>⚡ الوصول السريع</h2>
+<div class="quick-grid">
+<button class="quick-button" data-go="cashier"><span>🧾</span> الكاشير<small>بيع جديد</small></button>
+<button class="quick-button" data-go="sales"><span>💰</span> المبيعات<small>الفواتير والحسابات</small></button>
+<button class="quick-button" data-go="orders"><span>📦</span> الطلبات<small>طلبات الموقع</small></button>
+<button class="quick-button" data-go="inventory"><span>📊</span> المخزون<small>الكميات والتوريد</small></button>
+</div>
+</div>
+
+<div class="card">
+<h2>🕒 أحدث طلبات الموقع</h2>
+<div id="latestOrders" class="muted">جاري التحميل...</div>
+</div>
+</section>
+
+<!-- الكاشير -->
+<section class="panel" id="cashierPanel">
+
+<div class="card">
+<h2>🧾 كاشير مكتبة التوأم</h2>
+<p class="muted">فاتورة بيع جديدة من داخل المحل.</p>
+
+<label>ابحث عن منتج</label>
+<input id="cashSearch" placeholder="اكتب اسم المنتج للبحث...">
+
+<label>اختر المنتج</label>
+<div class="product-pick">
+<select id="cashProduct">
+<option value="">اختر المنتج</option>
+</select>
+<button class="btn" id="addCart">إضافة +</button>
+</div>
+
+<div class="note">يتم خصم الكميات من نفس مخزون الموقع. المنتجات غير المفعّل لها تتبع مخزون لا يتم خصمها تلقائيًا.</div>
+</div>
+
+<div class="card">
+<h2>🛒 المنتجات في الفاتورة</h2>
+<div id="cartList" class="muted">لم تتم إضافة منتجات بعد.</div>
+
+<div class="cash-total">
+<div><span>إجمالي المنتجات</span><b id="cartSubtotal">0.00</b></div>
+<div><span>الخصم بالجنيه</span><b id="cartDiscountText">0.00</b></div>
+<div class="grand"><span>الإجمالي النهائي</span><span id="cartTotal">0.00 جنيه</span></div>
+</div>
+
+<label>الخصم على الفاتورة بالجنيه</label>
+<input id="saleDiscount" type="number" min="0" step="0.01" value="0">
+
+<label>طريقة الدفع</label>
+<select id="paymentMethod">
+<option value="cash">نقدي</option>
+<option value="electronic">إلكتروني</option>
+<option value="credit">آجل</option>
+</select>
+
+<div class="grid">
+<div>
+<label>المبلغ المدفوع بالجنيه</label>
+<input id="salePaid" type="number" min="0" step="0.01" value="0">
+</div>
+<div>
+<label>اسم العميل</label>
+<input id="saleCustomer" placeholder="اسم العميل">
+</div>
+</div>
+
+<label>رقم هاتف العميل</label>
+<input id="salePhone" type="tel" placeholder="رقم الهاتف">
+
+<label>ملاحظات الفاتورة</label>
+<textarea id="saleNotes" placeholder="ملاحظات اختيارية"></textarea>
+
+<div class="cash-total">
+<div><span>الإجمالي</span><b id="finalTotal">0.00</b></div>
+<div><span>المدفوع</span><b id="paidPreview">0.00</b></div>
+<div class="grand"><span>المتبقي</span><span id="remainingPreview">0.00</span></div>
+</div>
+
+<button class="btn green" id="completeSale">✅ إتمام البيع وحفظ الفاتورة</button>
+<button class="btn secondary" id="clearCart">تفريغ الفاتورة</button>
+<p id="saleMessage" class="muted"></p>
+</div>
+
+<div class="card hidden" id="lastInvoiceBox">
+<h2>آخر فاتورة</h2>
+<div id="lastInvoice"></div>
+<button class="btn secondary no-print" id="printLastInvoice">🖨️ طباعة الفاتورة</button>
+</div>
+
+</section>
+
+<!-- سجل المبيعات -->
+<section class="panel" id="salesPanel">
+<div class="card">
+<h2>💰 سجل المبيعات والفواتير</h2>
+<button class="btn secondary" id="refreshSales">تحديث المبيعات</button>
+<div class="dashboard-stats">
+<div class="dashboard-stat">عدد الفواتير<b id="salesCount">0</b></div>
+<div class="dashboard-stat">إجمالي المبيعات<b id="salesTotal">0</b></div>
+<div class="dashboard-stat">المبالغ المحصلة<b id="salesPaid">0</b></div>
+<div class="dashboard-stat">المبالغ المتبقية<b id="salesDebt">0</b></div>
+</div>
+<label>بحث برقم الفاتورة أو اسم العميل أو الهاتف</label>
+<input id="salesSearch" placeholder="بحث...">
+<div id="salesList">جاري التحميل...</div>
+</div>
+</section>
+
+<!-- الطلبات -->
 <section class="panel" id="ordersPanel">
 <div class="card">
-<div class="item-top">
-<h2>📦 طلبات العملاء</h2>
-<button class="btn secondary" id="refreshOrders" type="button">تحديث</button>
-</div>
-<label for="orderFilter">تصفية حسب الحالة</label>
+<h2>📦 طلبات العملاء من الموقع</h2>
+<button class="btn secondary" id="refreshOrders">تحديث الطلبات</button>
+<label>تصفية الحالة</label>
 <select id="orderFilter">
 <option value="all">كل الطلبات</option>
 <option value="new">جديد</option>
@@ -174,23 +276,21 @@ label{font-size:12px;font-weight:bold}
 <option value="delivered">تم التسليم</option>
 <option value="cancelled">ملغي</option>
 </select>
-<div class="note">عند تحويل الطلب إلى «جاري التجهيز» سيتم خصم المنتجات التي تتم متابعة مخزونها تلقائيًا. لا يتم خصم الطلب أكثر من مرة.</div>
-<div id="ordersList" class="muted">جاري تحميل الطلبات...</div>
+<div class="note">عند تحويل الطلب إلى جاري التجهيز يتم خصم المخزون للمنتجات التي لها productId وتتم متابعة مخزونها، مرة واحدة فقط.</div>
+<div id="ordersList">جاري التحميل...</div>
 </div>
 </section>
 
+<!-- المنتجات -->
 <section class="panel" id="productsPanel">
 <div class="card">
 <h2 id="productFormTitle">🛍️ إضافة منتج أو خدمة</h2>
 <input id="productId" type="hidden">
 
-<div class="grid">
-<div>
-<label for="productName">اسم المنتج أو الخدمة *</label>
+<label>اسم المنتج أو الخدمة</label>
 <input id="productName" placeholder="مثلاً: كراسة">
-</div>
-<div>
-<label for="productCategory">القسم *</label>
+
+<label>القسم</label>
 <select id="productCategory">
 <option>أدوات كتابة</option>
 <option>كشاكيل ودفاتر</option>
@@ -209,177 +309,126 @@ label{font-size:12px;font-weight:bold}
 <option>صيانة أجهزة الكمبيوتر والمحمول</option>
 <option>الألعاب</option>
 </select>
-</div>
-<div>
-<label for="productPrice">السعر بالجنيه (اختياري)</label>
-<input id="productPrice" type="number" min="0" step="0.01" placeholder="مثلاً 25">
-</div>
-<div>
-<label for="productEmoji">رمز تعبيري</label>
-<input id="productEmoji" maxlength="8" placeholder="📚">
-</div>
-</div>
 
-<label for="productDescription">وصف المنتج أو الخدمة</label>
-<textarea id="productDescription" placeholder="اكتب وصفًا مختصرًا"></textarea>
-
-<div class="stock-box">
-<h3 style="margin:0 0 8px;font-size:15px">📦 إعدادات المخزون</h3>
-<div class="check-row">
-<input id="productTrackStock" type="checkbox">
-<label for="productTrackStock">متابعة كمية هذا المنتج في المخزون</label>
-</div>
-<div id="stockProductFields" class="hidden">
 <div class="grid">
 <div>
-<label for="productStockQuantity">الكمية الافتتاحية</label>
-<input id="productStockQuantity" type="number" min="0" step="1" value="0">
+<label>السعر بالجنيه</label>
+<input id="productPrice" type="number" min="0" step="0.01">
 </div>
 <div>
-<label for="productLowThreshold">حد التنبيه عند قرب النفاد</label>
-<input id="productLowThreshold" type="number" min="0" step="1" value="5">
+<label>الرمز التعبيري</label>
+<input id="productEmoji" placeholder="📚">
 </div>
-</div>
-<p id="stockEditHint" class="muted">أدخل الكمية الافتتاحية للمنتج عند تفعيل متابعة المخزون لأول مرة.</p>
-</div>
-<p class="muted">الخدمات مثل التصوير والصيانة لا تحتاج متابعة مخزون. فعّل الاختيار للمنتجات المادية فقط.</p>
 </div>
 
-<hr>
-<label for="productImage">📸 صورة المنتج من معرض الموبايل</label>
+<label>الوصف</label>
+<textarea id="productDescription"></textarea>
+
+<div class="stock-box">
+<div class="check-row">
+<input id="productTrackStock" type="checkbox">
+<label for="productTrackStock">متابعة كمية المنتج في المخزون</label>
+</div>
+<div id="stockProductFields" class="hidden">
+<label>الكمية الافتتاحية</label>
+<input id="productStockQuantity" type="number" min="0" value="0">
+<label>حد التنبيه</label>
+<input id="productLowThreshold" type="number" min="0" value="5">
+<p class="muted" id="stockEditHint">الكمية الافتتاحية عند إضافة المنتج.</p>
+</div>
+</div>
+
+<label>صورة المنتج (اختياري)</label>
 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
-<img id="productPreview" class="image-preview" alt="معاينة صورة المنتج">
-<p class="upload-help">اختار صورة JPG أو PNG أو WEBP. الحد الأقصى 5 ميجابايت. الصورة اختيارية.</p>
-<p id="productUploadStatus" class="upload-status muted"></p>
+<img id="productPreview" class="image-preview" alt="معاينة">
+<p id="productUploadStatus" class="muted"></p>
 
-<div class="item-actions">
-<button class="btn" id="saveProduct" type="button">حفظ المنتج</button>
-<button class="btn secondary hidden" id="cancelProductEdit" type="button">إلغاء التعديل</button>
-</div>
-<p class="muted">المنتجات تُحفظ في Firestore باسم products.</p>
+<button class="btn" id="saveProduct">حفظ المنتج</button>
+<button class="btn secondary hidden" id="cancelProductEdit">إلغاء التعديل</button>
 </div>
 
 <div class="card">
-<div class="item-top">
 <h2>قائمة المنتجات والخدمات</h2>
-<button class="btn secondary" id="refreshProducts" type="button">تحديث</button>
-</div>
-<div id="productsList" class="muted">جاري تحميل المنتجات...</div>
+<button class="btn secondary" id="refreshProducts">تحديث</button>
+<div id="productsList">جاري التحميل...</div>
 </div>
 </section>
 
+<!-- المخزون -->
 <section class="panel" id="inventoryPanel">
 <div class="card">
 <h2>📊 إدارة المخزون</h2>
-<p class="muted">تابع الكميات وأضف التوريدات وسجل المرتجعات اليدوية.</p>
 <div class="dashboard-stats">
-<div class="dashboard-stat"><span class="number" id="inventoryTracked">—</span><span class="caption">منتجات تتم متابعة مخزونها</span></div>
-<div class="dashboard-stat"><span class="number" id="inventoryLow">—</span><span class="caption">منتجات قاربت على النفاد</span></div>
-<div class="dashboard-stat"><span class="number" id="inventoryOut">—</span><span class="caption">منتجات نفدت</span></div>
+<div class="dashboard-stat">المنتجات المتتبعة<b id="inventoryTracked">0</b></div>
+<div class="dashboard-stat">قرب النفاد<b id="inventoryLow">0</b></div>
+<div class="dashboard-stat">نفد المخزون<b id="inventoryOut">0</b></div>
 </div>
 </div>
 
 <div class="card">
-<h2>➕ توريد كمية أو إرجاع يدوي</h2>
-<p class="muted">التوريد يضيف كمية جديدة. الإرجاع اليدوي لا يتم إلا لطلب ملغي تم خصم مخزونه بالفعل.</p>
-
-<label for="movementType">نوع الحركة</label>
-<select id="movementType">
-<option value="توريد">توريد كمية جديدة</option>
-<option value="إرجاع يدوي">إرجاع كمية يدويًا من طلب ملغي</option>
-</select>
-
-<div id="supplyFields">
-<label for="movementProduct">المنتج</label>
-<select id="movementProduct">
-<option value="">اختر منتجًا</option>
-</select>
-</div>
-
-<div id="returnFields" class="hidden">
-<div class="note note-danger">تنبيه: لا يمكن إرجاع كمية إلا من طلب حالته «ملغي» وتم تسجيل خصم المخزون له بالفعل. كل منتج من الطلب يمكن إرجاعه مرة واحدة فقط.</div>
-<label for="returnOrder">اختر الطلب الملغي</label>
-<select id="returnOrder">
-<option value="">اختر طلبًا ملغيًا</option>
-</select>
-
-<label for="returnProduct">المنتج المطلوب إرجاعه</label>
-<select id="returnProduct">
-<option value="">اختر الطلب أولاً</option>
-</select>
-<p id="returnInfo" class="muted"></p>
-</div>
-
-<label for="movementQuantity">الكمية</label>
-<input id="movementQuantity" type="number" min="1" step="1" placeholder="اكتب الكمية">
-
-<label for="movementReason">السبب أو الملاحظات</label>
-<textarea id="movementReason" placeholder="مثلاً: توريد بضاعة جديدة أو حالة المنتج المرتجع"></textarea>
-
-<button class="btn" id="saveMovement" type="button">حفظ حركة المخزون</button>
-<p id="movementMessage" class="muted" aria-live="polite"></p>
+<h2>➕ توريد كمية جديدة</h2>
+<label>المنتج</label>
+<select id="movementProduct"></select>
+<label>الكمية</label>
+<input id="movementQuantity" type="number" min="1" step="1">
+<label>السبب</label>
+<textarea id="movementReason" placeholder="مثلاً: توريد بضاعة جديدة"></textarea>
+<button class="btn" id="saveMovement">حفظ التوريد</button>
+<p id="movementMessage"></p>
 </div>
 
 <div class="card">
-<div class="item-top">
-<h2>⚠️ المنتجات التي تحتاج متابعة</h2>
-<button class="btn secondary" id="refreshInventory" type="button">تحديث</button>
-</div>
-<div id="inventoryList" class="muted">جاري تحميل المخزون...</div>
+<h2>⚠️ متابعة المخزون</h2>
+<button class="btn secondary" id="refreshInventory">تحديث</button>
+<div id="inventoryList"></div>
 </div>
 
 <div class="card">
 <h2>📜 سجل حركات المخزون</h2>
-<p class="muted">آخر 50 حركة مسجلة، مع التاريخ والكمية والسبب والطلب المرتبط إن وجد.</p>
-<div id="movementsList" class="muted">جاري تحميل سجل الحركات...</div>
+<div id="movementsList"></div>
 </div>
 </section>
 
+<!-- الإعلانات -->
 <section class="panel" id="announcementsPanel">
 <div class="card">
 <h2 id="announcementFormTitle">📢 إضافة إعلان أو خصم</h2>
 <input id="announcementId" type="hidden">
 
-<label for="announcementTitle">عنوان الإعلان *</label>
-<input id="announcementTitle" placeholder="مثلاً: عروض العودة للمدارس">
+<label>عنوان الإعلان</label>
+<input id="announcementTitle">
 
-<label for="announcementDetails">تفاصيل الإعلان *</label>
-<textarea id="announcementDetails" placeholder="اكتب تفاصيل العرض أو الإعلان"></textarea>
+<label>التفاصيل</label>
+<textarea id="announcementDetails"></textarea>
 
-<label for="announcementDiscount">الخصم أو العرض (اختياري)</label>
-<input id="announcementDiscount" placeholder="مثلاً: خصم 20%">
+<label>الخصم أو العرض</label>
+<input id="announcementDiscount" placeholder="مثلاً خصم 20%">
 
-<hr>
-<label for="announcementImage">📸 صورة الإعلان من معرض الموبايل</label>
+<label>صورة الإعلان (اختياري)</label>
 <input id="announcementImage" type="file" accept="image/jpeg,image/png,image/webp">
-<img id="announcementPreview" class="image-preview" alt="معاينة صورة الإعلان">
-<p class="upload-help">اختار صورة JPG أو PNG أو WEBP. الحد الأقصى 5 ميجابايت. الصورة اختيارية.</p>
-<p id="announcementUploadStatus" class="upload-status muted"></p>
+<img id="announcementPreview" class="image-preview" alt="معاينة">
+<p id="announcementUploadStatus" class="muted"></p>
 
-<div class="item-actions">
-<button class="btn" id="saveAnnouncement" type="button">نشر الإعلان</button>
-<button class="btn secondary hidden" id="cancelAnnouncementEdit" type="button">إلغاء التعديل</button>
-</div>
+<button class="btn" id="saveAnnouncement">نشر الإعلان</button>
+<button class="btn secondary hidden" id="cancelAnnouncementEdit">إلغاء التعديل</button>
 </div>
 
 <div class="card">
-<div class="item-top">
 <h2>الإعلانات المنشورة</h2>
-<button class="btn secondary" id="refreshAnnouncements" type="button">تحديث</button>
-</div>
-<div id="announcementsList" class="muted">جاري تحميل الإعلانات...</div>
+<button class="btn secondary" id="refreshAnnouncements">تحديث</button>
+<div id="announcementsList"></div>
 </div>
 </section>
 
-<div class="card">
-<h2>🔗 ربط حساب Google</h2>
-<p class="muted">بعد تسجيل الدخول بالإيميل لأول مرة، اضغط هنا لربط حساب Google بحساب المدير الحالي.</p>
-<button class="btn secondary" id="linkGoogleBtn" type="button">ربط حساب Google بحساب المدير</button>
-<p id="linkMessage" class="muted"></p>
-<hr style="border:0;border-top:1px solid #eee8fa;margin:15px 0">
-<button class="btn danger" id="logoutBtn" type="button">تسجيل الخروج</button>
-<p id="globalMessage" class="muted" aria-live="polite"></p>
+<div class="card no-print">
+<h2>🔗 ربط Google</h2>
+<button class="btn secondary" id="linkGoogleBtn">ربط حساب Google بحساب المدير</button>
+<p id="linkMessage"></p>
+<hr>
+<button class="btn danger" id="logoutBtn">تسجيل الخروج</button>
+<p id="globalMessage"></p>
 </div>
+
 </section>
 </main>
 
@@ -397,6 +446,7 @@ import {
  collection,addDoc,getDocs,deleteDoc,doc,updateDoc,serverTimestamp
 } from "./firebase.js";
 
+/* إعدادات المشروع */
 const ADMIN_UID="Ec3sRJoRgAg4jbweijMRhH81rgF3";
 const CLOUDINARY_CLOUD_NAME="wgesw25u";
 const CLOUDINARY_UPLOAD_PRESET="twin_library_upload";
@@ -410,19 +460,24 @@ let ordersCache=[];
 let productsCache=[];
 let announcementsCache=[];
 let movementsCache=[];
+let salesCache=[];
+let cart=[];
 let productImageUrl="";
 let announcementImageUrl="";
+let lastInvoiceId=null;
 
-function message(id,text,kind="muted"){
- const el=$(id);
- el.textContent=text;
- el.className=kind;
+function msg(id,text,kind="muted"){
+ $(id).textContent=text;
+ $(id).className=kind;
 }
 
 function requireAdmin(){
- if(!manager||manager.uid!==ADMIN_UID){
+ if(!manager||manager.uid!==ADMIN_UID)
   throw new Error("غير مسموح: حساب المدير فقط.");
- }
+}
+
+function money(value){
+ return (Number(value)||0).toFixed(2);
 }
 
 function formatDate(timestamp){
@@ -433,19 +488,6 @@ function formatDate(timestamp){
  }catch{return "—";}
 }
 
-function statusLabel(status){
- return ({
-  new:"جديد",preparing:"جاري التجهيز",ready:"جاهز",
-  delivered:"تم التسليم",cancelled:"ملغي",
-  "جديد":"جديد","قيد التجهيز":"جاري التجهيز",
-  "تم التسليم":"تم التسليم","ملغي":"ملغي"
- })[status]||"قيد المراجعة";
-}
-
-function isCancelledOrder(order){
- return order.status==="cancelled"||order.status==="ملغي";
-}
-
 function isTracked(p){
  return p.trackStock===true&&Number.isFinite(Number(p.stockQuantity));
 }
@@ -454,162 +496,85 @@ function isLowStock(p){
  return isTracked(p)&&Number(p.stockQuantity)<=Number(p.lowStockThreshold??5);
 }
 
-function getOrderItems(order){
- return Array.isArray(order.items)?order.items:[];
+function isCancelled(o){
+ return o.status==="cancelled"||o.status==="ملغي";
 }
 
-function getOrderProductQuantities(order){
- const totals=new Map();
- getOrderItems(order).forEach(item=>{
-  if(!item||typeof item!=="object"||!item.productId)return;
-  const qty=Number(item.quantity??item.qty??1);
-  if(!Number.isInteger(qty)||qty<=0)return;
-  totals.set(item.productId,(totals.get(item.productId)||0)+qty);
- });
- return totals;
+function statusLabel(s){
+ return ({
+  new:"جديد",preparing:"جاري التجهيز",ready:"جاهز",
+  delivered:"تم التسليم",cancelled:"ملغي",
+  "جديد":"جديد","قيد التجهيز":"جاري التجهيز",
+  "تم التسليم":"تم التسليم","ملغي":"ملغي"
+ })[s]||"قيد المراجعة";
 }
 
-function manualReturnMovementId(orderId,productId){
- return "manualReturn_"+orderId+"_"+productId;
-}
-
-async function uploadImage(file,statusId){
- requireAdmin();
- if(!file)return "";
- const allowedTypes=["image/jpeg","image/png","image/webp"];
- if(!allowedTypes.includes(file.type))throw new Error("اختار صورة JPG أو PNG أو WEBP فقط.");
- if(file.size>5*1024*1024)throw new Error("حجم الصورة أكبر من 5 ميجابايت.");
- message(statusId,"جاري رفع الصورة... انتظر حتى يكتمل الرفع.","muted");
-
- const formData=new FormData();
- formData.append("file",file);
- formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
- const response=await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-  {method:"POST",body:formData}
- );
- const result=await response.json();
-
- if(!response.ok||!result.secure_url){
-  console.error("Cloudinary upload error:",result);
-  throw new Error(result.error?.message||"فشل رفع الصورة. راجع إعدادات Cloudinary.");
- }
- message(statusId,"تم رفع الصورة بنجاح ✅","success");
- return result.secure_url;
-}
-
-function setupImagePreview(inputId,previewId,statusId){
- $(inputId).addEventListener("change",()=>{
-  const file=$(inputId).files[0];
-  const preview=$(previewId);
-  preview.style.display="none";
-  preview.removeAttribute("src");
-  message(statusId,"");
-  if(!file)return;
-
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-   alert("اختار صورة JPG أو PNG أو WEBP فقط.");
-   $(inputId).value="";
-   return;
-  }
-  if(file.size>5*1024*1024){
-   alert("حجم الصورة أكبر من 5 ميجابايت.");
-   $(inputId).value="";
-   return;
-  }
-  preview.src=URL.createObjectURL(file);
-  preview.style.display="block";
- });
-}
-
-setupImagePreview("productImage","productPreview","productUploadStatus");
-setupImagePreview("announcementImage","announcementPreview","announcementUploadStatus");
-
-function openTab(tabName){
+function openTab(name){
  document.querySelectorAll(".tab").forEach(b=>
-  b.classList.toggle("active",b.dataset.tab===tabName)
+  b.classList.toggle("active",b.dataset.tab===name)
  );
  document.querySelectorAll(".panel").forEach(p=>
-  p.classList.toggle("active",p.id===tabName+"Panel")
+  p.classList.toggle("active",p.id===name+"Panel")
  );
 }
 
-document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>openTab(button.dataset.tab));
-});
-
-document.querySelectorAll("[data-go]").forEach(button=>{
- button.addEventListener("click",()=>{
-  openTab(button.dataset.go);
+document.querySelectorAll("[data-tab]").forEach(b=>
+ b.addEventListener("click",()=>openTab(b.dataset.tab))
+);
+document.querySelectorAll("[data-go]").forEach(b=>
+ b.addEventListener("click",()=>{
+  openTab(b.dataset.go);
   window.scrollTo({top:0,behavior:"smooth"});
- });
-});
+ })
+);
 
-// تسجيل الدخول
+/* تسجيل الدخول */
 $("loginBtn").addEventListener("click",async()=>{
- message("loginMessage","");
+ msg("loginMessage","");
  const email=$("email").value.trim();
  const password=$("password").value;
  if(!email||!password){
-  message("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.","error");
-  return;
+  msg("loginMessage","اكتب البريد وكلمة المرور.","error");return;
  }
  $("loginBtn").disabled=true;
  try{
   const result=await signInWithEmailAndPassword(auth,email,password);
   if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
-   message("loginMessage","هذا الحساب غير مُعرّف كحساب المدير.","error");
+   msg("loginMessage","هذا الحساب ليس حساب المدير.","error");
   }
  }catch(e){
   console.error(e);
-  message("loginMessage","تعذر تسجيل الدخول. راجع البيانات واتصال الإنترنت.","error");
+  msg("loginMessage","تعذر تسجيل الدخول. راجع البيانات.","error");
  }finally{$("loginBtn").disabled=false;}
 });
 
 $("googleLoginBtn").addEventListener("click",async()=>{
- message("loginMessage","");
  $("googleLoginBtn").disabled=true;
  try{
   const result=await signInWithPopup(auth,googleProvider);
   if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
-   message("loginMessage","حساب Google هذا غير مربوط بحساب المدير. سجل بالإيميل أولاً واربط حساب Google.","error");
+   msg("loginMessage","حساب Google غير مربوط بحساب المدير. سجل بالإيميل واربطه أولاً.","error");
   }
  }catch(e){
   console.error(e);
-  if(e.code==="auth/account-exists-with-different-credential"){
-   message("loginMessage","هذا البريد مرتبط بطريقة دخول أخرى. سجل بالإيميل أولاً ثم اربط Google.","error");
-  }else if(e.code==="auth/popup-closed-by-user"){
-   message("loginMessage","تم إغلاق نافذة Google قبل إتمام الدخول.","error");
-  }else{
-   message("loginMessage","تعذر الدخول باستخدام Google. تأكد من إعداد Firebase.","error");
-  }
+  msg("loginMessage","تعذر الدخول باستخدام Google. راجع إعدادات Firebase.","error");
  }finally{$("googleLoginBtn").disabled=false;}
 });
 
 $("linkGoogleBtn").addEventListener("click",async()=>{
- message("linkMessage","");
  try{
   requireAdmin();
-  $("linkGoogleBtn").disabled=true;
   const result=await linkWithPopup(auth.currentUser,googleProvider);
-  message("linkMessage","تم ربط Google بحساب المدير بنجاح.","success");
-  console.log("Google linked:",result.user.uid);
+  msg("linkMessage","تم ربط Google بنجاح.","success");
  }catch(e){
   console.error(e);
-  if(e.code==="auth/provider-already-linked"){
-   message("linkMessage","حساب Google مربوط بالفعل.","success");
-  }else if(e.code==="auth/credential-already-in-use"||e.code==="auth/email-already-in-use"){
-   message("linkMessage","حساب Google مرتبط بحساب آخر.","error");
-  }else if(e.code==="auth/popup-closed-by-user"){
-   message("linkMessage","تم إغلاق نافذة Google.","error");
-  }else{
-   message("linkMessage","تعذر ربط Google. حاول مرة أخرى.","error");
-  }
- }finally{$("linkGoogleBtn").disabled=false;}
+  msg("linkMessage",e.code==="auth/provider-already-linked"?"Google مربوط بالفعل.":"تعذر ربط Google.","error");
+ }
 });
+
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
 
 onAuthStateChanged(auth,async user=>{
  manager=user;
@@ -618,339 +583,89 @@ onAuthStateChanged(auth,async user=>{
  $("adminPanel").classList.toggle("hidden",!allowed);
  if(allowed){
   openTab("dashboard");
-  await Promise.all([loadOrders(),loadProducts(),loadAnnouncements(),loadMovements()]);
+  await loadAll();
  }else if(user){
   await signOut(auth);
-  message("loginMessage","الحساب الحالي ليس حساب المدير.","error");
+  msg("loginMessage","هذا الحساب غير مصرح له.","error");
  }
 });
 
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-$("refreshOrders").addEventListener("click",loadOrders);
-$("refreshProducts").addEventListener("click",loadProducts);
-$("refreshAnnouncements").addEventListener("click",loadAnnouncements);
-$("refreshInventory").addEventListener("click",async()=>{
- await Promise.all([loadProducts(),loadMovements(),loadOrders()]);
-});
-$("dashboardRefresh").addEventListener("click",async()=>{
- await Promise.all([loadOrders(),loadProducts(),loadAnnouncements(),loadMovements()]);
-});
+async function loadAll(){
+ await Promise.all([
+  loadOrders(),loadProducts(),loadAnnouncements(),
+  loadMovements(),loadSales()
+ ]);
+}
 
-// لوحة المدير
+/* الصور */
+async function uploadImage(file,statusId){
+ requireAdmin();
+ if(!file)return "";
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type))
+  throw new Error("اختار JPG أو PNG أو WEBP.");
+ if(file.size>5*1024*1024)
+  throw new Error("حجم الصورة أكبر من 5 ميجابايت.");
+
+ msg(statusId,"جاري رفع الصورة...");
+ const form=new FormData();
+ form.append("file",file);
+ form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+
+ const response=await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+  {method:"POST",body:form}
+ );
+ const result=await response.json();
+ if(!response.ok||!result.secure_url)
+  throw new Error(result.error?.message||"فشل رفع الصورة.");
+
+ msg(statusId,"تم رفع الصورة بنجاح.","success");
+ return result.secure_url;
+}
+
+function preview(inputId,previewId){
+ $(inputId).addEventListener("change",()=>{
+  const file=$(inputId).files[0];
+  const img=$(previewId);
+  img.style.display="none";
+  img.removeAttribute("src");
+  if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
+   alert("الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 5 ميجابايت.");
+   $(inputId).value="";return;
+  }
+  img.src=URL.createObjectURL(file);
+  img.style.display="block";
+ });
+}
+preview("productImage","productPreview");
+preview("announcementImage","announcementPreview");
+
+/* الرئيسية */
 function renderDashboard(){
  $("dashOrders").textContent=ordersCache.length;
- $("dashNewOrders").textContent=ordersCache.filter(o=>
-  o.status==="new"||o.status==="جديد"||!o.status
- ).length;
  $("dashProducts").textContent=productsCache.length;
- $("dashAnnouncements").textContent=announcementsCache.length;
+ $("dashSales").textContent=salesCache.length;
+ $("dashRevenue").textContent=money(salesCache.reduce((s,x)=>s+Number(x.total||0),0));
+ $("dashNewOrders").textContent=ordersCache.filter(o=>!o.status||o.status==="new"||o.status==="جديد").length;
  $("dashLowStock").textContent=productsCache.filter(isLowStock).length;
+ $("dashDebt").textContent=money(salesCache.reduce((s,x)=>s+Math.max(0,Number(x.total||0)-Number(x.paid||0)),0));
 
  const host=$("latestOrders");
  host.replaceChildren();
- const latest=ordersCache.slice(0,5);
- if(!latest.length){
-  host.textContent="لا توجد طلبات حتى الآن.";
-  host.className="empty";
-  return;
- }
- host.className="";
- latest.forEach(o=>{
-  const box=document.createElement("article");
-  box.className="item";
-  const head=document.createElement("div");
-  head.className="item-top";
-  const title=document.createElement("b");
-  title.textContent="طلب #"+o.id;
-  const pill=document.createElement("span");
-  pill.className="pill";
-  pill.textContent=statusLabel(o.status);
-  head.append(title,pill);
-  const details=document.createElement("p");
-  details.textContent=
-   "العميل: "+(o.customerName||o.name||"—")+
-   "\nالإجمالي: "+(o.total??o.totalPrice??"غير محدد")+
-   "\nالتاريخ: "+formatDate(o.createdAt);
-  const button=document.createElement("button");
-  button.className="btn secondary";
-  button.textContent="عرض الطلبات";
-  button.addEventListener("click",()=>openTab("orders"));
-  box.append(head,details,button);
-  host.appendChild(box);
+ ordersCache.slice(0,5).forEach(o=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent="طلب #"+o.id+" — "+(o.customerName||o.name||"عميل")+" — "+statusLabel(o.status);
+  host.appendChild(div);
  });
+ if(!ordersCache.length)host.textContent="لا توجد طلبات حتى الآن.";
 }
 
-// الطلبات
-async function loadOrders(){
- const host=$("ordersList");
- host.textContent="جاري تحميل الطلبات...";
- try{
-  requireAdmin();
-  const snap=await getDocs(collection(db,"orders"));
-  ordersCache=[];
-  snap.forEach(d=>ordersCache.push({id:d.id,...d.data()}));
-  ordersCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("ordersCount").textContent=ordersCache.length;
-  $("newOrdersCount").textContent=ordersCache.filter(o=>
-   o.status==="new"||o.status==="جديد"||!o.status
-  ).length;
-  renderOrders();
-  renderDashboard();
-  renderReturnOrderOptions();
- }catch(e){
-  console.error(e);
-  host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore.";
- }
-}
-
-$("orderFilter").addEventListener("change",renderOrders);
-
-function renderOrders(){
- const host=$("ordersList");
- host.replaceChildren();
- const filter=$("orderFilter").value;
- const list=ordersCache.filter(o=>
-  filter==="all"||
-  o.status===filter||
-  (filter==="new"&&(!o.status||o.status==="جديد"))||
-  (filter==="preparing"&&o.status==="قيد التجهيز")||
-  (filter==="delivered"&&o.status==="تم التسليم")||
-  (filter==="cancelled"&&o.status==="ملغي")
- );
- if(!list.length){
-  host.textContent="لا توجد طلبات في هذا الاختيار.";
-  host.className="empty";
-  return;
- }
- host.className="";
- list.forEach(o=>{
-  const box=document.createElement("article");
-  box.className="item";
-  const head=document.createElement("div");
-  head.className="item-top";
-  const title=document.createElement("b");
-  title.textContent="طلب #"+o.id;
-  const pill=document.createElement("span");
-  pill.className="pill";
-  pill.textContent=statusLabel(o.status);
-  head.append(title,pill);
-
-  const details=document.createElement("p");
-  const itemText=Array.isArray(o.items)?o.items.map(i=>{
-   if(typeof i==="string")return i;
-   return `${i.name||i.title||"منتج"} × ${i.quantity||i.qty||1}`;
-  }).join("، "):"";
-  details.textContent=
-   `العميل: ${o.customerName||o.name||"—"}\n`+
-   `البريد: ${o.email||"—"}\n`+
-   `الهاتف: ${o.phone||"—"}\n`+
-   `العنوان: ${o.address||"—"}\n`+
-   `المنتجات: ${itemText||"—"}\n`+
-   `رسوم التوصيل: ${o.deliveryFee??20} جنيه\n`+
-   `وقت الطلب: ${formatDate(o.createdAt)}\n`+
-   `حالة خصم المخزون: ${o.stockDeducted===true?"تم الخصم":"لم يتم الخصم"}`;
-
-  const label=document.createElement("label");
-  label.textContent="تحديث حالة الطلب";
-  const select=document.createElement("select");
-  [["new","جديد"],["preparing","جاري التجهيز"],["ready","جاهز"],["delivered","تم التسليم"],["cancelled","ملغي"]].forEach(([v,t])=>{
-   const op=document.createElement("option");
-   op.value=v;op.textContent=t;select.appendChild(op);
-  });
-  const current=o.status||"new";
-  const oldStatusMap={"جديد":"new","قيد التجهيز":"preparing","تم التسليم":"delivered","ملغي":"cancelled"};
-  select.value=oldStatusMap[current]||current;
-
-  const save=document.createElement("button");
-  save.className="btn";
-  save.textContent="حفظ الحالة";
-
-  // حفظ حالة الطلب وخصم المخزون مرة واحدة داخل معاملة واحدة
-  save.addEventListener("click",async()=>{
-   try{
-    requireAdmin();
-    save.disabled=true;
-    save.textContent="جاري الحفظ...";
-
-    const nextStatus=select.value;
-    const orderRef=doc(db,"orders",o.id);
-
-    const result=await runTransaction(db,async transaction=>{
-     const orderSnap=await transaction.get(orderRef);
-
-     if(!orderSnap.exists())throw new Error("الطلب غير موجود.");
-
-     const order=orderSnap.data();
-
-     if(nextStatus!=="preparing"||order.stockDeducted===true){
-      transaction.update(orderRef,{
-       status:nextStatus,
-       updatedAt:serverTimestamp()
-      });
-      return {deducted:0,skipped:[]};
-     }
-
-     const quantities=new Map();
-     const skipped=[];
-
-     getOrderItems(order).forEach(item=>{
-      if(!item||typeof item!=="object")return;
-
-      if(!item.productId){
-       skipped.push(item.name||item.title||"عنصر بدون معرّف");
-       return;
-      }
-
-      const qty=Number(item.quantity??item.qty??1);
-      if(!Number.isInteger(qty)||qty<=0){
-       throw new Error("توجد كمية غير صحيحة في الطلب.");
-      }
-
-      quantities.set(
-       item.productId,
-       (quantities.get(item.productId)||0)+qty
-      );
-     });
-
-     if(!quantities.size){
-      throw new Error("الطلب لا يحتوي على معرّفات منتجات صالحة. لم يتم خصم أي مخزون.");
-     }
-
-     if(skipped.length){
-      throw new Error("بعض عناصر الطلب لا تحتوي على معرّف منتج. لم يتم خصم المخزون: "+skipped.join("، "));
-     }
-
-     const entries=[...quantities.entries()].map(([productId,quantity])=>({
-      productId,
-      quantity,
-      productRef:doc(db,"products",productId),
-      movementRef:doc(db,"inventoryMovements","orderDeduct_"+o.id+"_"+productId)
-     }));
-
-     const productSnaps=[];
-     const movementSnaps=[];
-
-     for(const entry of entries){
-      productSnaps.push(await transaction.get(entry.productRef));
-      movementSnaps.push(await transaction.get(entry.movementRef));
-     }
-
-     const deductions=[];
-
-     for(let i=0;i<entries.length;i++){
-      const entry=entries[i];
-      const productSnap=productSnaps[i];
-      const movementSnap=movementSnaps[i];
-
-      if(!productSnap.exists()){
-       throw new Error("أحد منتجات الطلب غير موجود في قائمة المنتجات.");
-      }
-
-      const product=productSnap.data();
-
-      if(product.trackStock!==true){
-       skipped.push(product.name||entry.productId);
-       continue;
-      }
-
-      if(movementSnap.exists()){
-       throw new Error("تم العثور على حركة خصم سابقة لهذا المنتج في الطلب. راجع سجل المخزون.");
-      }
-
-      const previous=Number(product.stockQuantity);
-
-      if(!Number.isInteger(previous)||previous<0){
-       throw new Error("رصيد المخزون غير صحيح للمنتج: "+(product.name||entry.productId));
-      }
-
-      if(previous<entry.quantity){
-       throw new Error(
-        "الكمية غير كافية للمنتج: "+(product.name||entry.productId)+
-        "\nالمتاح: "+previous+
-        "\nالمطلوب: "+entry.quantity+
-        "\nلم يتم تأكيد الطلب أو خصم أي كمية."
-       );
-      }
-
-      deductions.push({
-       ...entry,
-       productName:product.name||"منتج",
-       previous,
-       next:previous-entry.quantity
-      });
-     }
-
-     deductions.forEach(item=>{
-      transaction.update(item.productRef,{
-       stockQuantity:item.next,
-       updatedAt:serverTimestamp()
-      });
-
-      transaction.set(item.movementRef,{
-       productId:item.productId,
-       productName:item.productName,
-       type:"خصم طلب موقع",
-       quantity:item.quantity,
-       previousQuantity:item.previous,
-       newQuantity:item.next,
-       orderId:o.id,
-       reason:"تأكيد وتجهيز طلب الموقع",
-       createdAt:serverTimestamp(),
-       createdBy:manager.uid
-      });
-     });
-
-     transaction.update(orderRef,{
-      status:nextStatus,
-      stockDeducted:true,
-      stockDeductedAt:serverTimestamp(),
-      stockDeductionSkipped:skipped,
-      updatedAt:serverTimestamp()
-     });
-
-     return {deducted:deductions.length,skipped};
-    });
-
-    let successText="تم تحديث حالة الطلب بنجاح.";
-
-    if(nextStatus==="preparing"){
-     successText=result.deducted>0
-      ?"تم تأكيد الطلب وخصم المخزون بنجاح ✅"
-      :"تم تأكيد الطلب. لا توجد منتجات متتبعة للمخزون في هذا الطلب.";
-
-     if(result.skipped.length){
-      successText+="\nبعض العناصر لم تخصم لأنها خدمات أو منتجات غير متتبعة للمخزون.";
-     }
-    }
-
-    message("globalMessage",successText,"success");
-
-    await Promise.all([
-     loadOrders(),
-     loadProducts(),
-     loadMovements()
-    ]);
-
-   }catch(e){
-    console.error(e);
-    alert(e.message||"تعذر تحديث الطلب.");
-   }finally{
-    save.disabled=false;
-    save.textContent="حفظ الحالة";
-   }
-  });
-
-  box.append(head,details,label,select,save);
-  host.appendChild(box);
- });
-}
-
-// المنتجات وإعدادات المخزون
+/* المنتجات */
 function updateStockFields(){
- const enabled=$("productTrackStock").checked;
- $("stockProductFields").classList.toggle("hidden",!enabled);
+ $("stockProductFields").classList.toggle("hidden",!$("productTrackStock").checked);
 }
-
 $("productTrackStock").addEventListener("change",updateStockFields);
 
 function clearProductForm(){
@@ -958,18 +673,15 @@ function clearProductForm(){
  $("productCategory").selectedIndex=0;
  $("productImage").value="";
  $("productPreview").style.display="none";
- $("productPreview").removeAttribute("src");
  $("productTrackStock").checked=false;
- $("productStockQuantity").value="0";
- $("productLowThreshold").value="5";
+ $("productStockQuantity").value=0;
+ $("productLowThreshold").value=5;
  $("productStockQuantity").disabled=false;
- $("stockEditHint").textContent="أدخل الكمية الافتتاحية للمنتج عند تفعيل متابعة المخزون لأول مرة.";
- updateStockFields();
  productImageUrl="";
- message("productUploadStatus","");
  $("productFormTitle").textContent="🛍️ إضافة منتج أو خدمة";
  $("saveProduct").textContent="حفظ المنتج";
  $("cancelProductEdit").classList.add("hidden");
+ updateStockFields();
 }
 
 $("cancelProductEdit").addEventListener("click",clearProductForm);
@@ -979,173 +691,115 @@ $("saveProduct").addEventListener("click",async()=>{
   requireAdmin();
   const id=$("productId").value;
   const name=$("productName").value.trim();
-  const category=$("productCategory").value;
   const priceText=$("productPrice").value.trim();
   const price=priceText===""?null:Number(priceText);
-  const trackStock=$("productTrackStock").checked;
-  const openingQty=Number($("productStockQuantity").value);
+  const track=$("productTrackStock").checked;
+  const qty=Number($("productStockQuantity").value);
   const threshold=Number($("productLowThreshold").value);
-
-  if(!name){alert("اكتب اسم المنتج أو الخدمة.");return;}
-  if(price!==null&&(!Number.isFinite(price)||price<0)){alert("اكتب سعرًا صحيحًا.");return;}
-  if(trackStock&&(!Number.isInteger(threshold)||threshold<0)){alert("اكتب حد تنبيه صحيحًا.");return;}
-  if(trackStock&&!id&&(!Number.isInteger(openingQty)||openingQty<0)){alert("اكتب كمية افتتاحية صحيحة.");return;}
+  if(!name)throw new Error("اكتب اسم المنتج.");
+  if(price!==null&&(!Number.isFinite(price)||price<0))throw new Error("السعر غير صحيح.");
+  if(track&&(!Number.isInteger(threshold)||threshold<0))throw new Error("حد التنبيه غير صحيح.");
 
   const existing=id?productsCache.find(p=>p.id===id):null;
-  if(id&&!existing)throw new Error("لم يتم العثور على المنتج. حدّث القائمة وحاول مرة أخرى.");
-
-  if(id&&existing.trackStock===true&&!trackStock&&Number(existing.stockQuantity||0)>0){
-   alert("لا يمكن إيقاف متابعة المخزون لأن المنتج لديه كمية متبقية. سجّل حركة المخزون أولاً.");
-   return;
-  }
-
-  if(id&&!existing.trackStock&&trackStock&&(!Number.isInteger(openingQty)||openingQty<0)){
-   alert("اكتب الكمية الافتتاحية بشكل صحيح.");
-   return;
-  }
+  if(id&&!existing)throw new Error("المنتج غير موجود.");
+  if(track&&!id&&(!Number.isInteger(qty)||qty<0))throw new Error("الكمية الافتتاحية غير صحيحة.");
+  if(id&&existing.trackStock&& !track && Number(existing.stockQuantity)>0)
+   throw new Error("لا يمكن إيقاف المخزون مع وجود كمية متبقية.");
 
   $("saveProduct").disabled=true;
-  $("saveProduct").textContent="جاري الحفظ...";
-
-  const selectedFile=$("productImage").files[0];
-  if(selectedFile)productImageUrl=await uploadImage(selectedFile,"productUploadStatus");
+  const file=$("productImage").files[0];
+  if(file)productImageUrl=await uploadImage(file,"productUploadStatus");
 
   const data={
-   name,category,price,
+   name,
+   category:$("productCategory").value,
+   price,
    emoji:$("productEmoji").value.trim()||"📦",
    description:$("productDescription").value.trim(),
    imageUrl:productImageUrl,
-   updatedAt:serverTimestamp(),
-   active:true
+   active:true,
+   updatedAt:serverTimestamp()
   };
 
   if(!id){
-   data.trackStock=trackStock;
-   if(trackStock){
-    data.stockQuantity=openingQty;
-    data.lowStockThreshold=threshold;
-   }
-   const productRef=doc(collection(db,"products"));
-   await runTransaction(db,async transaction=>{
-    transaction.set(productRef,{...data,createdAt:serverTimestamp()});
-    if(trackStock){
-     const movementRef=doc(collection(db,"inventoryMovements"));
-     transaction.set(movementRef,{
-      productId:productRef.id,
-      productName:name,
-      type:"رصيد افتتاحي",
-      quantity:openingQty,
-      previousQuantity:0,
-      newQuantity:openingQty,
-      reason:"إضافة المنتج لأول مرة",
-      createdAt:serverTimestamp(),
-      createdBy:manager.uid
+   data.trackStock=track;
+   if(track){data.stockQuantity=qty;data.lowStockThreshold=threshold;}
+   const ref=doc(collection(db,"products"));
+   await runTransaction(db,async tx=>{
+    tx.set(ref,{...data,createdAt:serverTimestamp()});
+    if(track){
+     const movement=doc(collection(db,"inventoryMovements"));
+     tx.set(movement,{
+      productId:ref.id,productName:name,type:"رصيد افتتاحي",
+      quantity:qty,previousQuantity:0,newQuantity:qty,
+      reason:"إضافة منتج",createdAt:serverTimestamp(),createdBy:manager.uid
      });
     }
    });
-   message("globalMessage","تمت إضافة المنتج بنجاح.","success");
-  }else if(existing.trackStock===true){
-   data.trackStock=true;
-   data.stockQuantity=Number(existing.stockQuantity||0);
-   data.lowStockThreshold=trackStock?threshold:Number(existing.lowStockThreshold||5);
-   await updateDoc(doc(db,"products",id),data);
-   message("globalMessage","تم تعديل المنتج مع الحفاظ على كميته الحالية.","success");
-  }else if(trackStock){
-   data.trackStock=true;
-   data.stockQuantity=openingQty;
-   data.lowStockThreshold=threshold;
-   await runTransaction(db,async transaction=>{
-    const productRef=doc(db,"products",id);
-    const snap=await transaction.get(productRef);
-    if(!snap.exists())throw new Error("المنتج غير موجود.");
-    if(snap.data().trackStock===true)throw new Error("تم تفعيل متابعة المخزون لهذا المنتج بالفعل. حدّث الصفحة.");
-    transaction.update(productRef,data);
-    const movementRef=doc(collection(db,"inventoryMovements"));
-    transaction.set(movementRef,{
-     productId:id,
-     productName:name,
-     type:"رصيد افتتاحي",
-     quantity:openingQty,
-     previousQuantity:0,
-     newQuantity:openingQty,
-     reason:"تفعيل متابعة المخزون لأول مرة",
-     createdAt:serverTimestamp(),
-     createdBy:manager.uid
-    });
-   });
-   message("globalMessage","تم تعديل المنتج وتفعيل متابعة المخزون.","success");
   }else{
-   data.trackStock=false;
-   await updateDoc(doc(db,"products",id),data);
-   message("globalMessage","تم تعديل المنتج بنجاح.","success");
+   const ref=doc(db,"products",id);
+   if(existing.trackStock){
+    data.trackStock=true;
+    data.stockQuantity=Number(existing.stockQuantity||0);
+    data.lowStockThreshold=track?threshold:Number(existing.lowStockThreshold||5);
+    await updateDoc(ref,data);
+   }else if(track){
+    if(!Number.isInteger(qty)||qty<0)throw new Error("الكمية غير صحيحة.");
+    await runTransaction(db,async tx=>{
+     const snap=await tx.get(ref);
+     if(!snap.exists())throw new Error("المنتج غير موجود.");
+     if(snap.data().trackStock===true)throw new Error("المخزون مفعّل بالفعل.");
+     tx.update(ref,{...data,trackStock:true,stockQuantity:qty,lowStockThreshold:threshold});
+     const movement=doc(collection(db,"inventoryMovements"));
+     tx.set(movement,{
+      productId:id,productName:name,type:"رصيد افتتاحي",
+      quantity:qty,previousQuantity:0,newQuantity:qty,
+      reason:"تفعيل متابعة المخزون",createdAt:serverTimestamp(),createdBy:manager.uid
+     });
+    });
+   }else{
+    data.trackStock=false;
+    await updateDoc(ref,data);
+   }
   }
-
   clearProductForm();
+  msg("globalMessage","تم حفظ المنتج بنجاح.","success");
   await Promise.all([loadProducts(),loadMovements()]);
  }catch(e){
-  console.error(e);
-  alert(e.message||"تعذر حفظ المنتج. راجع اتصال الإنترنت وFirebase.");
- }finally{
-  $("saveProduct").disabled=false;
-  $("saveProduct").textContent=$("productId").value?"حفظ التعديلات":"حفظ المنتج";
- }
+  console.error(e);alert(e.message||"تعذر حفظ المنتج.");
+ }finally{$("saveProduct").disabled=false;}
 });
 
 async function loadProducts(){
- const host=$("productsList");
- host.textContent="جاري تحميل المنتجات...";
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"products"));
   productsCache=[];
   snap.forEach(d=>productsCache.push({id:d.id,...d.data()}));
   productsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("productsCount").textContent=productsCache.length;
-  renderProducts();
-  renderInventory();
-  renderDashboard();
- }catch(e){
-  console.error(e);
-  host.textContent="تعذر تحميل المنتجات. راجع صلاحيات Firestore.";
- }
+  renderProducts();renderInventory();renderCashProducts();renderDashboard();
+ }catch(e){console.error(e);$("productsList").textContent="تعذر تحميل المنتجات.";}
 }
 
 function renderProducts(){
- const host=$("productsList");
- host.replaceChildren();
- if(!productsCache.length){
-  host.textContent="لا توجد منتجات مضافة حتى الآن.";
-  host.className="empty";
-  return;
- }
- host.className="";
+ const host=$("productsList");host.replaceChildren();
+ if(!productsCache.length){host.textContent="لا توجد منتجات.";return;}
  productsCache.forEach(p=>{
-  const box=document.createElement("article");
-  box.className="item";
+  const box=document.createElement("div");box.className="item";
   if(p.imageUrl){
    const img=document.createElement("img");
-   img.className="item-image";
-   img.src=p.imageUrl;img.alt=p.name||"صورة المنتج";img.loading="lazy";
+   img.className="item-image";img.src=p.imageUrl;img.alt=p.name||"منتج";
    box.appendChild(img);
   }
-  const head=document.createElement("div");
-  head.className="item-top";
   const title=document.createElement("b");
   title.textContent=(p.emoji||"📦")+" "+p.name;
-  const pill=document.createElement("span");
-  pill.className="pill";
-  pill.textContent=p.category||"بدون قسم";
-  head.append(title,pill);
-  const desc=document.createElement("p");
-  desc.textContent=(p.description||"بدون وصف")+
+  const details=document.createElement("p");
+  details.textContent=(p.category||"")+
    "\nالسعر: "+(p.price==null?"اسأل عن السعر":p.price+" جنيه")+
-   (isTracked(p)?"\nالمخزون: "+p.stockQuantity+" قطعة":"\nالمخزون: غير محدد / لا تتم متابعته");
-  const actions=document.createElement("div");
-  actions.className="item-actions";
-  const edit=document.createElement("button");
-  edit.className="btn secondary";
-  edit.textContent="تعديل";
-  edit.addEventListener("click",()=>{
+   "\nالمخزون: "+(isTracked(p)?p.stockQuantity+" قطعة":"غير متتبع");
+  const actions=document.createElement("div");actions.className="item-actions";
+  const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="تعديل";
+  edit.onclick=()=>{
    $("productId").value=p.id;
    $("productName").value=p.name||"";
    $("productCategory").value=p.category||"أدوات كتابة";
@@ -1156,432 +810,596 @@ function renderProducts(){
    $("productStockQuantity").value=p.stockQuantity??0;
    $("productLowThreshold").value=p.lowStockThreshold??5;
    $("productStockQuantity").disabled=p.trackStock===true;
-   $("stockEditHint").textContent=p.trackStock===true
-    ?"الكمية الحالية لا تتغير من هنا. استخدم شاشة المخزون لإضافة الكميات وتسجيل الحركات."
-    :"أدخل الكمية الافتتاحية عند تفعيل متابعة المخزون.";
-   updateStockFields();
+   $("stockEditHint").textContent=p.trackStock?"غيّر الكمية من شاشة المخزون.":"الكمية الافتتاحية عند تفعيل المخزون.";
    productImageUrl=p.imageUrl||"";
-   $("productImage").value="";
-   $("productPreview").style.display="none";
-   $("productPreview").removeAttribute("src");
-   if(productImageUrl){
-    $("productPreview").src=productImageUrl;
-    $("productPreview").style.display="block";
-   }
-   message("productUploadStatus",productImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
+   if(productImageUrl){$("productPreview").src=productImageUrl;$("productPreview").style.display="block";}
    $("productFormTitle").textContent="✏️ تعديل المنتج";
    $("saveProduct").textContent="حفظ التعديلات";
    $("cancelProductEdit").classList.remove("hidden");
-   openTab("products");
-   window.scrollTo({top:0,behavior:"smooth"});
-  });
-
-  const del=document.createElement("button");
-  del.className="btn danger";
-  del.textContent="حذف";
-  del.addEventListener("click",async()=>{
-   if(isTracked(p)&&Number(p.stockQuantity||0)>0){
-    alert("لا يمكن حذف منتج لديه مخزون متبقٍ. راجع الكمية أولاً.");
-    return;
-   }
-   if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;
-   try{
-    requireAdmin();
-    await deleteDoc(doc(db,"products",p.id));
-    await loadProducts();
-    message("globalMessage","تم حذف المنتج.","success");
-   }catch(e){
-    console.error(e);
-    alert("تعذر حذف المنتج. راجع قواعد Firestore.");
-   }
-  });
-  actions.append(edit,del);
-  box.append(head,desc,actions);
-  host.appendChild(box);
+   updateStockFields();openTab("products");window.scrollTo(0,0);
+  };
+  const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";
+  del.onclick=async()=>{
+   if(isTracked(p)&&Number(p.stockQuantity)>0){alert("لا يمكن حذف منتج لديه مخزون متبقٍ.");return;}
+   if(!confirm("حذف المنتج؟"))return;
+   try{requireAdmin();await deleteDoc(doc(db,"products",p.id));await loadProducts();}
+   catch(e){alert("تعذر حذف المنتج.");}
+  };
+  actions.append(edit,del);box.append(title,details,actions);host.appendChild(box);
  });
 }
 
-// شاشة المخزون
+/* الكاشير */
+function renderCashProducts(){
+ const select=$("cashProduct");
+ const old=select.value;
+ const search=$("cashSearch").value.trim().toLowerCase();
+ select.replaceChildren();
+ const first=document.createElement("option");first.value="";first.textContent="اختر المنتج";
+ select.appendChild(first);
+ productsCache.filter(p=>p.active!==false&&(!search||String(p.name||"").toLowerCase().includes(search))).forEach(p=>{
+  const op=document.createElement("option");
+  op.value=p.id;
+  op.textContent=p.name+" — "+(p.price==null?"السعر غير محدد":money(p.price)+" جنيه")+
+   (isTracked(p)?" — المتاح "+p.stockQuantity:"");
+  select.appendChild(op);
+ });
+ if(productsCache.some(p=>p.id===old))select.value=old;
+}
+$("cashSearch").addEventListener("input",renderCashProducts);
+
+$("addCart").addEventListener("click",()=>{
+ const id=$("cashProduct").value;
+ const p=productsCache.find(x=>x.id===id);
+ if(!p){alert("اختر منتجًا أولاً.");return;}
+ if(p.price==null){alert("أدخل سعر المنتج أولاً من قسم المنتجات.");return;}
+ const found=cart.find(x=>x.productId===id);
+ if(found)found.quantity++;
+ else cart.push({
+  productId:p.id,name:p.name,price:Number(p.price),
+  quantity:1,trackStock:isTracked(p)
+ });
+ renderCart();
+});
+
+function getCartSubtotal(){
+ return cart.reduce((s,x)=>s+x.quantity*x.price,0);
+}
+function getSaleTotal(){
+ return Math.max(0,getCartSubtotal()-Math.max(0,Number($("saleDiscount").value)||0));
+}
+function renderCart(){
+ const host=$("cartList");host.replaceChildren();
+ if(!cart.length){host.textContent="لم تتم إضافة منتجات بعد.";host.className="empty";}
+ else{
+  host.className="";
+  cart.forEach((x,index)=>{
+   const row=document.createElement("div");row.className="cart-row";
+   const name=document.createElement("b");name.textContent=x.name;
+   const qty=document.createElement("input");qty.type="number";qty.min="1";qty.step="1";qty.value=x.quantity;
+   qty.title="الكمية";
+   qty.onchange=()=>{
+    const n=Number(qty.value);
+    if(!Number.isInteger(n)||n<1){qty.value=x.quantity;return;}
+    x.quantity=n;renderCart();
+   };
+   const price=document.createElement("input");price.type="number";price.min="0";price.step="0.01";price.value=x.price;
+   price.title="سعر الوحدة";
+   price.onchange=()=>{
+    const n=Number(price.value);
+    if(!Number.isFinite(n)||n<0){price.value=x.price;return;}
+    x.price=n;renderCart();
+   };
+   const remove=document.createElement("button");remove.className="btn danger";remove.textContent="×";
+   remove.onclick=()=>{cart.splice(index,1);renderCart();};
+   row.append(name,qty,price,remove);host.appendChild(row);
+  });
+ }
+ const subtotal=getCartSubtotal();
+ const discount=Math.max(0,Number($("saleDiscount").value)||0);
+ const total=getSaleTotal();
+ $("cartSubtotal").textContent=money(subtotal)+" جنيه";
+ $("cartDiscountText").textContent=money(discount)+" جنيه";
+ $("cartTotal").textContent=money(total)+" جنيه";
+ $("finalTotal").textContent=money(total)+" جنيه";
+ updatePaymentPreview();
+}
+function updatePaymentPreview(){
+ const total=getSaleTotal();
+ const paid=Math.max(0,Number($("salePaid").value)||0);
+ $("paidPreview").textContent=money(paid)+" جنيه";
+ $("remainingPreview").textContent=money(Math.max(0,total-paid))+" جنيه";
+}
+["saleDiscount","salePaid"].forEach(id=>$(id).addEventListener("input",()=>{
+ if(id==="saleDiscount"){
+  renderCart();
+ }else updatePaymentPreview();
+}));
+$("paymentMethod").addEventListener("change",()=>{
+ if($("paymentMethod").value!=="credit"){
+  $("salePaid").value=money(getSaleTotal());
+ }else{
+  $("salePaid").value="0";
+ }
+ updatePaymentPreview();
+});
+$("clearCart").addEventListener("click",()=>{
+ if(cart.length&&!confirm("تفريغ الفاتورة؟"))return;
+ cart=[];$("saleDiscount").value=0;$("salePaid").value=0;
+ $("saleCustomer").value="";$("salePhone").value="";$("saleNotes").value="";
+ renderCart();msg("saleMessage","");
+});
+
+/* حفظ فاتورة الكاشير */
+$("completeSale").addEventListener("click",async()=>{
+ const button=$("completeSale");
+ try{
+  requireAdmin();
+  if(!cart.length)throw new Error("أضف منتجًا واحدًا على الأقل.");
+  const total=getSaleTotal();
+  const paid=Number($("salePaid").value);
+  const method=$("paymentMethod").value;
+  const customer=$("saleCustomer").value.trim();
+  const phone=$("salePhone").value.trim();
+  const discount=Number($("saleDiscount").value)||0;
+
+  if(!Number.isFinite(discount)||discount<0||discount>getCartSubtotal())
+   throw new Error("قيمة الخصم غير صحيحة.");
+  if(!Number.isFinite(paid)||paid<0||paid>total)
+   throw new Error("المبلغ المدفوع غير صحيح.");
+  if(paid<total&&!customer)
+   throw new Error("اكتب اسم العميل عند وجود مبلغ آجل.");
+  if(method==="cash"&&paid<total)
+   throw new Error("في حالة الدفع النقدي يجب تسجيل كامل المبلغ المدفوع، اختر آجل إذا كان هناك متبقي.");
+  if(method==="electronic"&&paid<total)
+   throw new Error("في حالة الدفع الإلكتروني يجب تسجيل كامل المبلغ المدفوع.");
+
+  const remaining=total-paid;
+  const items=cart.map(x=>({...x,lineTotal:x.price*x.quantity}));
+  const saleRef=doc(collection(db,"sales"));
+  const movementRefs=items.map(x=>doc(db,"inventoryMovements","sale_"+saleRef.id+"_"+x.productId));
+  const productRefs=items.map(x=>doc(db,"products",x.productId));
+
+  button.disabled=true;button.textContent="جاري حفظ الفاتورة...";
+
+  await runTransaction(db,async tx=>{
+   const snaps=[];
+   for(const ref of productRefs)snaps.push(await tx.get(ref));
+
+   const movementSnaps=[];
+   for(const ref of movementRefs)movementSnaps.push(await tx.get(ref));
+
+   const deductions=[];
+   for(let i=0;i<items.length;i++){
+    const item=items[i];
+    const snap=snaps[i];
+    if(!snap.exists())throw new Error("المنتج "+item.name+" لم يعد موجودًا.");
+    const p=snap.data();
+    if(p.trackStock===true){
+     const available=Number(p.stockQuantity);
+     if(!Number.isInteger(available)||available<item.quantity)
+      throw new Error("الكمية غير كافية للمنتج: "+item.name+" — المتاح "+available+" والمطلوب "+item.quantity);
+     if(movementSnaps[i].exists())
+      throw new Error("حركة خصم مكررة. راجع سجل المخزون.");
+     deductions.push({
+      ref:productRefs[i],movementRef:movementRefs[i],
+      productId:item.productId,name:p.name||item.name,
+      quantity:item.quantity,previous:available,next:available-item.quantity
+     });
+    }
+   }
+
+   deductions.forEach(d=>{
+    tx.update(d.ref,{stockQuantity:d.next,updatedAt:serverTimestamp()});
+    tx.set(d.movementRef,{
+     productId:d.productId,productName:d.name,
+     type:"بيع كاشير",quantity:d.quantity,
+     previousQuantity:d.previous,newQuantity:d.next,
+     saleId:saleRef.id,reason:"بيع داخل المكتبة",
+     createdAt:serverTimestamp(),createdBy:manager.uid
+    });
+   });
+
+   tx.set(saleRef,{
+    invoiceNumber:saleRef.id,
+    source:"store",
+    customerName:customer||"عميل نقدي",
+    phone,
+    items,
+    subtotal:getCartSubtotal(),
+    discount,
+    total,
+    paid,
+    remaining,
+    paymentMethod:method,
+    paymentStatus:remaining>0?"جزئي / آجل":"مدفوع",
+    notes:$("saleNotes").value.trim(),
+    stockDeducted:true,
+    createdAt:serverTimestamp(),
+    createdBy:manager.uid
+   });
+  });
+
+  lastInvoiceId=saleRef.id;
+  msg("saleMessage","تم حفظ الفاتورة وخصم المخزون بنجاح ✅","success");
+  showInvoice({
+   id:saleRef.id,customerName:customer||"عميل نقدي",phone,
+   items,subtotal:getCartSubtotal(),discount,total,paid,remaining,
+   paymentMethod:method,notes:$("saleNotes").value.trim()
+  });
+
+  cart=[];$("saleDiscount").value=0;$("salePaid").value=0;
+  $("saleCustomer").value="";$("salePhone").value="";$("saleNotes").value="";
+  $("paymentMethod").value="cash";
+  renderCart();
+  await Promise.all([loadProducts(),loadMovements(),loadSales()]);
+ }catch(e){
+  console.error(e);
+  msg("saleMessage",e.message||"تعذر حفظ الفاتورة.","error");
+ }finally{
+  button.disabled=false;button.textContent="✅ إتمام البيع وحفظ الفاتورة";
+ }
+});
+
+function paymentLabel(method){
+ return ({cash:"نقدي",electronic:"إلكتروني",credit:"آجل"})[method]||method||"—";
+}
+
+function showInvoice(s){
+ $("lastInvoiceBox").classList.remove("hidden");
+ const host=$("lastInvoice");host.replaceChildren();
+ const box=document.createElement("div");box.className="invoice";
+ const title=document.createElement("h2");title.textContent="📚 مكتبة التوأم";
+ const sub=document.createElement("p");sub.textContent="فاتورة بيع";
+ const number=document.createElement("p");number.textContent="رقم الفاتورة: "+s.id;
+ const customer=document.createElement("p");customer.textContent="العميل: "+s.customerName+" — "+(s.phone||"بدون هاتف");
+ box.append(title,sub,number,customer);
+ s.items.forEach(i=>{
+  const p=document.createElement("p");
+  p.textContent=i.name+" × "+i.quantity+" = "+money(i.quantity*i.price)+" جنيه";
+  box.appendChild(p);
+ });
+ const totals=document.createElement("p");
+ totals.textContent=
+  "الإجمالي قبل الخصم: "+money(s.subtotal)+" جنيه"+
+  "\nالخصم: "+money(s.discount)+" جنيه"+
+  "\nالإجمالي: "+money(s.total)+" جنيه"+
+  "\nالمدفوع: "+money(s.paid)+" جنيه"+
+  "\nالمتبقي: "+money(s.remaining)+" جنيه"+
+  "\nطريقة الدفع: "+paymentLabel(s.paymentMethod);
+ box.appendChild(totals);
+ if(s.notes){const n=document.createElement("p");n.textContent="ملاحظات: "+s.notes;box.appendChild(n);}
+ const thanks=document.createElement("p");thanks.textContent="شكرًا لزيارتكم مكتبة التوأم ❤️";
+ box.appendChild(thanks);
+ host.appendChild(box);
+}
+$("printLastInvoice").addEventListener("click",()=>window.print());
+
+/* سجل المبيعات */
+async function loadSales(){
+ try{
+  requireAdmin();
+  const snap=await getDocs(collection(db,"sales"));
+  salesCache=[];
+  snap.forEach(d=>salesCache.push({id:d.id,...d.data()}));
+  salesCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderSales();renderDashboard();
+ }catch(e){
+  console.error(e);$("salesList").textContent="تعذر تحميل المبيعات.";
+ }
+}
+$("refreshSales").addEventListener("click",loadSales);
+$("salesSearch").addEventListener("input",renderSales);
+
+function renderSales(){
+ const host=$("salesList");host.replaceChildren();
+ const total=salesCache.reduce((s,x)=>s+Number(x.total||0),0);
+ const paid=salesCache.reduce((s,x)=>s+Number(x.paid||0),0);
+ const debt=salesCache.reduce((s,x)=>s+Number(x.remaining??(Number(x.total||0)-Number(x.paid||0))),0);
+ $("salesCount").textContent=salesCache.length;
+ $("salesTotal").textContent=money(total);
+ $("salesPaid").textContent=money(paid);
+ $("salesDebt").textContent=money(debt);
+
+ const q=$("salesSearch").value.trim().toLowerCase();
+ const list=salesCache.filter(s=>
+  [s.id,s.customerName,s.phone].some(v=>String(v||"").toLowerCase().includes(q))
+ );
+ if(!list.length){host.textContent="لا توجد فواتير مطابقة.";return;}
+
+ list.forEach(s=>{
+  const box=document.createElement("div");box.className="item";
+  const title=document.createElement("b");title.textContent="فاتورة #"+s.id;
+  const details=document.createElement("p");
+  details.textContent=
+   "العميل: "+(s.customerName||"عميل")+
+   "\nالهاتف: "+(s.phone||"—")+
+   "\nالإجمالي: "+money(s.total)+" جنيه"+
+   "\nالمدفوع: "+money(s.paid)+" جنيه"+
+   "\nالمتبقي: "+money(s.remaining??(Number(s.total||0)-Number(s.paid||0)))+" جنيه"+
+   "\nالدفع: "+paymentLabel(s.paymentMethod)+
+   "\nالتاريخ: "+formatDate(s.createdAt);
+
+  const actions=document.createElement("div");actions.className="item-actions";
+  const view=document.createElement("button");view.className="btn secondary";view.textContent="عرض الفاتورة";
+  view.onclick=()=>{
+   showInvoice({
+    ...s,
+    items:Array.isArray(s.items)?s.items:[],
+    subtotal:s.subtotal??s.total,
+    discount:s.discount||0,
+    remaining:s.remaining??(Number(s.total||0)-Number(s.paid||0))
+   });
+   openTab("cashier");
+   window.scrollTo(0,0);
+  };
+  actions.appendChild(view);
+
+  if(Number(s.remaining||0)>0){
+   const pay=document.createElement("button");pay.className="btn green";pay.textContent="تسجيل تحصيل";
+   pay.onclick=async()=>{
+    const value=prompt("المبلغ الذي تم تحصيله؟");
+    if(value===null)return;
+    const amount=Number(value);
+    if(!Number.isFinite(amount)||amount<=0||amount>Number(s.remaining))
+     {alert("المبلغ غير صحيح.");return;}
+    try{
+     const ref=doc(db,"sales",s.id);
+     await runTransaction(db,async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists())throw new Error("الفاتورة غير موجودة.");
+      const data=snap.data();
+      const oldRemaining=Number(data.remaining??(data.total-data.paid));
+      if(amount>oldRemaining)throw new Error("المبلغ أكبر من المتبقي.");
+      const newPaid=Number(data.paid||0)+amount;
+      const newRemaining=Number(data.total)-newPaid;
+      tx.update(ref,{
+       paid:newPaid,remaining:newRemaining,
+       paymentStatus:newRemaining===0?"مدفوع":"جزئي / آجل",
+       updatedAt:serverTimestamp()
+      });
+     });
+     await loadSales();
+     alert("تم تسجيل التحصيل بنجاح.");
+    }catch(e){alert(e.message||"تعذر تسجيل التحصيل.");}
+   };
+   actions.appendChild(pay);
+  }
+
+  box.append(title,details,actions);host.appendChild(box);
+ });
+}
+
+/* الطلبات */
+async function loadOrders(){
+ try{
+  requireAdmin();
+  const snap=await getDocs(collection(db,"orders"));
+  ordersCache=[];
+  snap.forEach(d=>ordersCache.push({id:d.id,...d.data()}));
+  ordersCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderOrders();renderDashboard();
+ }catch(e){console.error(e);$("ordersList").textContent="تعذر تحميل الطلبات.";}
+}
+$("refreshOrders").addEventListener("click",loadOrders);
+$("orderFilter").addEventListener("change",renderOrders);
+
+function renderOrders(){
+ const host=$("ordersList");host.replaceChildren();
+ const filter=$("orderFilter").value;
+ const list=ordersCache.filter(o=>filter==="all"||
+  o.status===filter||
+  (filter==="new"&&(!o.status||o.status==="جديد"))||
+  (filter==="preparing"&&o.status==="قيد التجهيز")||
+  (filter==="delivered"&&o.status==="تم التسليم")||
+  (filter==="cancelled"&&o.status==="ملغي")
+ );
+ if(!list.length){host.textContent="لا توجد طلبات.";return;}
+
+ list.forEach(o=>{
+  const box=document.createElement("div");box.className="item";
+  const title=document.createElement("b");title.textContent="طلب #"+o.id;
+  const details=document.createElement("p");
+  const itemText=Array.isArray(o.items)?o.items.map(i=>
+   typeof i==="string"?i:(i.name||i.title||"منتج")+" × "+(i.quantity||i.qty||1)
+  ).join("، "):"";
+  details.textContent=
+   "العميل: "+(o.customerName||o.name||"—")+
+   "\nالهاتف: "+(o.phone||"—")+
+   "\nالعنوان: "+(o.address||"—")+
+   "\nالمنتجات: "+itemText+
+   "\nالإجمالي: "+(o.total??o.totalPrice??"—")+
+   "\nرسوم التوصيل: "+(o.deliveryFee??20)+" جنيه"+
+   "\nالحالة: "+statusLabel(o.status)+
+   "\nالمخزون: "+(o.stockDeducted?"تم الخصم":"لم يتم الخصم");
+
+  const select=document.createElement("select");
+  [["new","جديد"],["preparing","جاري التجهيز"],["ready","جاهز"],["delivered","تم التسليم"],["cancelled","ملغي"]].forEach(([v,t])=>{
+   const op=document.createElement("option");op.value=v;op.textContent=t;select.appendChild(op);
+  });
+  const map={"جديد":"new","قيد التجهيز":"preparing","تم التسليم":"delivered","ملغي":"cancelled"};
+  select.value=map[o.status]||o.status||"new";
+
+  const save=document.createElement("button");save.className="btn";save.textContent="حفظ الحالة";
+  save.onclick=async()=>{
+   try{
+    requireAdmin();save.disabled=true;
+    const next=select.value;
+    const orderRef=doc(db,"orders",o.id);
+    await runTransaction(db,async tx=>{
+     const orderSnap=await tx.get(orderRef);
+     if(!orderSnap.exists())throw new Error("الطلب غير موجود.");
+     const order=orderSnap.data();
+
+     if(next!=="preparing"||order.stockDeducted===true){
+      tx.update(orderRef,{status:next,updatedAt:serverTimestamp()});
+      return;
+     }
+
+     const quantities=new Map();
+     (Array.isArray(order.items)?order.items:[]).forEach(i=>{
+      if(!i||!i.productId)return;
+      const q=Number(i.quantity??i.qty??1);
+      if(!Number.isInteger(q)||q<=0)throw new Error("كمية غير صحيحة.");
+      quantities.set(i.productId,(quantities.get(i.productId)||0)+q);
+     });
+
+     const entries=[...quantities.entries()];
+     const refs=entries.map(([id])=>doc(db,"products",id));
+     const snaps=[];
+     for(const ref of refs)snaps.push(await tx.get(ref));
+
+     const deductions=[];
+     for(let i=0;i<entries.length;i++){
+      const [id,quantity]=entries[i];
+      const snap=snaps[i];
+      if(!snap.exists())throw new Error("منتج في الطلب غير موجود.");
+      const p=snap.data();
+      if(p.trackStock!==true)continue;
+      const previous=Number(p.stockQuantity);
+      if(!Number.isInteger(previous)||previous<quantity)
+       throw new Error("المخزون غير كافٍ للمنتج "+(p.name||id));
+      const movement=doc(db,"inventoryMovements","orderDeduct_"+o.id+"_"+id);
+      const oldMovement=await tx.get(movement);
+      if(oldMovement.exists())throw new Error("حركة خصم سابقة موجودة. راجع السجل.");
+      deductions.push({ref:refs[i],movement,id,quantity,previous,p});
+     }
+
+     deductions.forEach(d=>{
+      tx.update(d.ref,{stockQuantity:d.previous-d.quantity,updatedAt:serverTimestamp()});
+      tx.set(d.movement,{
+       productId:d.id,productName:d.p.name||"منتج",
+       type:"خصم طلب موقع",quantity:d.quantity,
+       previousQuantity:d.previous,newQuantity:d.previous-d.quantity,
+       orderId:o.id,reason:"تجهيز طلب الموقع",
+       createdAt:serverTimestamp(),createdBy:manager.uid
+      });
+     });
+
+     tx.update(orderRef,{
+      status:next,stockDeducted:true,
+      stockDeductedAt:serverTimestamp(),updatedAt:serverTimestamp()
+     });
+    });
+    await Promise.all([loadOrders(),loadProducts(),loadMovements()]);
+    msg("globalMessage","تم تحديث الطلب بنجاح.","success");
+   }catch(e){alert(e.message||"تعذر تحديث الطلب.");}
+   finally{save.disabled=false;}
+  };
+  box.append(title,details,select,save);host.appendChild(box);
+ });
+}
+
+/* المخزون والتوريد */
 function renderInventory(){
  const tracked=productsCache.filter(isTracked);
  const low=tracked.filter(isLowStock);
  const out=tracked.filter(p=>Number(p.stockQuantity)===0);
-
  $("inventoryTracked").textContent=tracked.length;
  $("inventoryLow").textContent=low.length;
  $("inventoryOut").textContent=out.length;
- $("dashLowStock").textContent=low.length;
 
- // عرض كل المنتجات في قائمة التوريد
- const select=$("movementProduct");
- const previous=select.value;
+ const select=$("movementProduct");const old=select.value;
  select.replaceChildren();
-
- const first=document.createElement("option");
- first.value="";
- first.textContent="اختر منتجًا";
+ const first=document.createElement("option");first.value="";first.textContent="اختر المنتج";
  select.appendChild(first);
-
  productsCache.forEach(p=>{
-  const option=document.createElement("option");
-  option.value=p.id;
-  option.textContent=isTracked(p)
-   ?p.name+" — المتاح: "+p.stockQuantity
-   :p.name+" — لم تتم متابعة مخزونه بعد";
-  select.appendChild(option);
+  const op=document.createElement("option");
+  op.value=p.id;op.textContent=p.name+(isTracked(p)?" — المتاح "+p.stockQuantity:" — غير متتبع");
+  select.appendChild(op);
  });
+ if(productsCache.some(p=>p.id===old))select.value=old;
 
- if(productsCache.some(p=>p.id===previous)){
-  select.value=previous;
- }
-
- const host=$("inventoryList");
- host.replaceChildren();
-
- if(!tracked.length){
-  host.textContent="لا توجد منتجات مفعّل لها متابعة المخزون حتى الآن. يمكنك اختيار أي منتج من قائمة التوريد لإضافة أول كمية.";
-  host.className="empty";
-  return;
- }
-
- host.className="";
+ const host=$("inventoryList");host.replaceChildren();
+ if(!tracked.length){host.textContent="لا توجد منتجات متتبعة للمخزون.";return;}
  tracked.forEach(p=>{
-  const box=document.createElement("article");
-  box.className="item";
-
-  const head=document.createElement("div");
-  head.className="item-top";
-
-  const title=document.createElement("b");
-  title.textContent=(p.emoji||"📦")+" "+p.name;
-
-  const state=document.createElement("span");
-  state.className="pill";
-  state.textContent=Number(p.stockQuantity)===0
-   ?"نفد المخزون"
-   :isLowStock(p)?"قارب على النفاد":"متوفر";
-
-  head.append(title,state);
-
-  const qty=document.createElement("p");
-  qty.textContent=
-   "الكمية الحالية: "+p.stockQuantity+
-   "\nحد التنبيه: "+(p.lowStockThreshold??5)+
-   "\nالقسم: "+(p.category||"—");
-
-  if(Number(p.stockQuantity)===0||isLowStock(p)){
-   qty.className="stock-low";
-  }else{
-   qty.className="stock-good";
-  }
-
-  const button=document.createElement("button");
-  button.className="btn secondary";
-  button.textContent="إضافة كمية";
-
-  button.addEventListener("click",()=>{
-   $("movementType").value="توريد";
-   updateMovementMode();
-   $("movementProduct").value=p.id;
-   $("movementQuantity").focus();
-   openTab("inventory");
-   window.scrollTo({top:0,behavior:"smooth"});
-  });
-
-  box.append(head,qty,button);
-  host.appendChild(box);
+  const box=document.createElement("div");box.className="item";
+  const title=document.createElement("b");title.textContent=p.name;
+  const info=document.createElement("p");
+  info.textContent="الكمية: "+p.stockQuantity+" — حد التنبيه: "+(p.lowStockThreshold??5);
+  const button=document.createElement("button");button.className="btn secondary";button.textContent="توريد كمية";
+  button.onclick=()=>{$("movementProduct").value=p.id;$("movementQuantity").focus();};
+  box.append(title,info,button);host.appendChild(box);
  });
 }
+$("refreshInventory").addEventListener("click",async()=>{
+ await Promise.all([loadProducts(),loadMovements()]);
+});
 
-// تجهيز قائمة الطلبات الملغاة للإرجاع اليدوي
-function renderReturnOrderOptions(){
- const select=$("returnOrder");
- const previous=select.value;
- select.replaceChildren();
-
- const first=document.createElement("option");
- first.value="";
- first.textContent="اختر طلبًا ملغيًا";
- select.appendChild(first);
-
- const cancelled=ordersCache.filter(isCancelledOrder);
- cancelled.forEach(order=>{
-  const option=document.createElement("option");
-  option.value=order.id;
-  option.textContent="طلب #"+order.id+" — "+(order.customerName||order.name||"عميل");
-  select.appendChild(option);
- });
-
- if(cancelled.some(o=>o.id===previous))select.value=previous;
- renderReturnProductOptions();
-}
-
-function renderReturnProductOptions(){
- const orderId=$("returnOrder").value;
- const select=$("returnProduct");
- const info=$("returnInfo");
- select.replaceChildren();
-
- const first=document.createElement("option");
- first.value="";
- first.textContent="اختر المنتج";
- select.appendChild(first);
-
- const order=ordersCache.find(o=>o.id===orderId);
- if(!order){
-  info.textContent="اختر طلبًا ملغيًا أولاً.";
-  return;
- }
-
- if(order.stockDeducted!==true){
-  info.textContent="هذا الطلب لم يتم تسجيل خصم المخزون له، لذلك لا يمكن إرجاع كمية منه.";
-  return;
- }
-
- const quantities=getOrderProductQuantities(order);
- if(!quantities.size){
-  info.textContent="هذا الطلب لا يحتوي على معرّفات منتجات. يلزم تحديث موقع العملاء أولاً.";
-  return;
- }
-
- let availableCount=0;
- quantities.forEach((qty,productId)=>{
-  const product=productsCache.find(p=>p.id===productId);
-  if(!product||!isTracked(product))return;
-
-  const option=document.createElement("option");
-  option.value=productId;
-  option.textContent=(product.name||"منتج")+" — كمية الطلب: "+qty;
-  select.appendChild(option);
-  availableCount++;
- });
-
- if(!availableCount){
-  info.textContent="لا توجد منتجات قابلة للإرجاع في هذا الطلب أو أن متابعة مخزونها غير مفعّلة.";
-  return;
- }
-
- info.textContent="اختر المنتج. يمكن إرجاع كمية الطلب كاملة مرة واحدة فقط لكل منتج.";
-}
-
-function updateMovementMode(){
- const isReturn=$("movementType").value==="إرجاع يدوي";
- $("returnFields").classList.toggle("hidden",!isReturn);
- $("supplyFields").classList.toggle("hidden",isReturn);
- $("movementQuantity").value="";
- $("movementReason").value="";
- message("movementMessage","");
- if(isReturn){
-  renderReturnOrderOptions();
- }else{
-  renderInventory();
- }
-}
-
-$("movementType").addEventListener("change",updateMovementMode);
-$("returnOrder").addEventListener("change",renderReturnProductOptions);
-
-// تسجيل توريد أو إرجاع يدوي
 $("saveMovement").addEventListener("click",async()=>{
  try{
   requireAdmin();
-  const type=$("movementType").value;
+  const id=$("movementProduct").value;
   const quantity=Number($("movementQuantity").value);
   const reason=$("movementReason").value.trim();
-
-  if(!Number.isInteger(quantity)||quantity<=0){
-   alert("اكتب كمية صحيحة أكبر من صفر.");
-   return;
-  }
-  if(!reason){
-   alert("اكتب سبب الحركة أو الملاحظات.");
-   return;
-  }
+  if(!id)throw new Error("اختر المنتج.");
+  if(!Number.isInteger(quantity)||quantity<=0)throw new Error("اكتب كمية صحيحة.");
+  if(!reason)throw new Error("اكتب سبب التوريد.");
 
   $("saveMovement").disabled=true;
-  $("saveMovement").textContent="جاري حفظ الحركة...";
+  const productRef=doc(db,"products",id);
+  const movementRef=doc(collection(db,"inventoryMovements"));
 
-  if(type==="توريد"){
-   const productId=$("movementProduct").value;
-   if(!productId)throw new Error("اختار المنتج أولاً.");
-
-   const product=productsCache.find(p=>p.id===productId);
-   if(!product)throw new Error("المنتج غير موجود.");
-
-   const productRef=doc(db,"products",productId);
-   const movementRef=doc(collection(db,"inventoryMovements"));
-
-   await runTransaction(db,async transaction=>{
-    const snap=await transaction.get(productRef);
-
-    if(!snap.exists())throw new Error("المنتج غير موجود.");
-
-    const data=snap.data();
-    const wasTracked=data.trackStock===true;
-
-    const previous=wasTracked?Number(data.stockQuantity):0;
-
-    if(!Number.isInteger(previous)||previous<0){
-     throw new Error("كمية المخزون الحالية غير صحيحة.");
-    }
-
-    const next=previous+quantity;
-
-    transaction.update(productRef,{
-     trackStock:true,
-     stockQuantity:next,
-     lowStockThreshold:wasTracked
-      ?Number(data.lowStockThreshold??5)
-      :5,
-     updatedAt:serverTimestamp()
-    });
-
-    transaction.set(movementRef,{
-     productId,
-     productName:data.name||product.name,
-     type:"توريد",
-     quantity,
-     previousQuantity:previous,
-     newQuantity:next,
-     reason,
-     createdAt:serverTimestamp(),
-     createdBy:manager.uid
-    });
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(productRef);
+   if(!snap.exists())throw new Error("المنتج غير موجود.");
+   const p=snap.data();
+   const previous=p.trackStock===true?Number(p.stockQuantity):0;
+   if(!Number.isInteger(previous)||previous<0)throw new Error("رصيد المخزون غير صحيح.");
+   const next=previous+quantity;
+   tx.update(productRef,{
+    trackStock:true,stockQuantity:next,
+    lowStockThreshold:p.trackStock===true?Number(p.lowStockThreshold??5):5,
+    updatedAt:serverTimestamp()
    });
-
-  }else if(type==="إرجاع يدوي"){
-   const orderId=$("returnOrder").value;
-   const productId=$("returnProduct").value;
-   if(!orderId)throw new Error("اختر الطلب الملغي أولاً.");
-   if(!productId)throw new Error("اختر المنتج المطلوب إرجاعه.");
-
-   const orderRef=doc(db,"orders",orderId);
-   const productRef=doc(db,"products",productId);
-   const movementId=manualReturnMovementId(orderId,productId);
-   const movementRef=doc(db,"inventoryMovements",movementId);
-
-   await runTransaction(db,async transaction=>{
-    const orderSnap=await transaction.get(orderRef);
-    const productSnap=await transaction.get(productRef);
-    const previousReturnSnap=await transaction.get(movementRef);
-
-    if(!orderSnap.exists())throw new Error("الطلب غير موجود.");
-    if(!productSnap.exists())throw new Error("المنتج غير موجود.");
-
-    const order=orderSnap.data();
-    const product=productSnap.data();
-
-    if(!isCancelledOrder(order))throw new Error("لا يمكن الإرجاع إلا بعد إلغاء الطلب.");
-    if(order.stockDeducted!==true)throw new Error("لم يتم خصم المخزون لهذا الطلب، لذلك لا يمكن إرجاع كمية منه.");
-    if(previousReturnSnap.exists())throw new Error("تم إرجاع هذا المنتج من نفس الطلب من قبل. لا يمكن تكرار الإرجاع.");
-    if(product.trackStock!==true)throw new Error("متابعة مخزون المنتج غير مفعّلة.");
-
-    const orderQuantities=getOrderProductQuantities(order);
-    const orderedQuantity=orderQuantities.get(productId)||0;
-    if(orderedQuantity<=0)throw new Error("هذا المنتج غير موجود بمعرّفه داخل الطلب.");
-
-    if(quantity!==orderedQuantity){
-     throw new Error("يجب إرجاع الكمية المسجلة في الطلب كاملة ("+orderedQuantity+"). الإرجاع الجزئي غير متاح حاليًا.");
-    }
-
-    const previous=Number(product.stockQuantity);
-    if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
-    const next=previous+quantity;
-
-    transaction.update(productRef,{
-     stockQuantity:next,
-     updatedAt:serverTimestamp()
-    });
-
-    transaction.set(movementRef,{
-     productId,
-     productName:product.name||"منتج",
-     type:"إرجاع يدوي",
-     quantity,
-     previousQuantity:previous,
-     newQuantity:next,
-     orderId,
-     reason,
-     createdAt:serverTimestamp(),
-     createdBy:manager.uid
-    });
+   tx.set(movementRef,{
+    productId:id,productName:p.name||"منتج",type:"توريد",
+    quantity,previousQuantity:previous,newQuantity:next,
+    reason,createdAt:serverTimestamp(),createdBy:manager.uid
    });
-  }else{
-   throw new Error("نوع الحركة غير معروف.");
-  }
+  });
 
-  $("movementQuantity").value="";
-  $("movementReason").value="";
-  message("movementMessage","تم تسجيل الحركة وتحديث الكمية بنجاح ✅","success");
-  await Promise.all([loadProducts(),loadMovements(),loadOrders()]);
-  if($("movementType").value==="إرجاع يدوي")renderReturnProductOptions();
- }catch(e){
-  console.error(e);
-  message("movementMessage",e.message||"تعذر تسجيل حركة المخزون.","error");
- }finally{
-  $("saveMovement").disabled=false;
-  $("saveMovement").textContent="حفظ حركة المخزون";
- }
+  $("movementQuantity").value="";$("movementReason").value="";
+  msg("movementMessage","تم تسجيل التوريد بنجاح.","success");
+  await Promise.all([loadProducts(),loadMovements()]);
+ }catch(e){msg("movementMessage",e.message||"تعذر التوريد.","error");}
+ finally{$("saveMovement").disabled=false;}
 });
 
-// سجل الحركات
 async function loadMovements(){
- const host=$("movementsList");
- host.textContent="جاري تحميل سجل الحركات...";
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"inventoryMovements"));
   movementsCache=[];
   snap.forEach(d=>movementsCache.push({id:d.id,...d.data()}));
   movementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  renderMovements();
- }catch(e){
-  console.error(e);
-  host.textContent="تعذر تحميل سجل الحركات. راجع قواعد Firestore.";
- }
+  const host=$("movementsList");host.replaceChildren();
+  movementsCache.slice(0,50).forEach(m=>{
+   const box=document.createElement("div");box.className="item";
+   const title=document.createElement("b");
+   title.textContent=(m.type||"حركة")+" — "+(m.productName||"منتج");
+   const details=document.createElement("p");
+   details.textContent="الكمية: "+m.quantity+
+    "\nقبل: "+m.previousQuantity+
+    "\nبعد: "+m.newQuantity+
+    "\nالسبب: "+(m.reason||"—")+
+    "\nالتاريخ: "+formatDate(m.createdAt);
+   box.append(title,details);host.appendChild(box);
+  });
+  if(!movementsCache.length)host.textContent="لا توجد حركات.";
+ }catch(e){console.error(e);$("movementsList").textContent="تعذر تحميل الحركات.";}
 }
 
-function renderMovements(){
- const host=$("movementsList");
- host.replaceChildren();
- const list=movementsCache.slice(0,50);
- if(!list.length){
-  host.textContent="لا توجد حركات مخزون مسجلة حتى الآن.";
-  host.className="empty";
-  return;
- }
- host.className="";
- list.forEach(m=>{
-  const box=document.createElement("article");
-  box.className="item";
-  const title=document.createElement("b");
-  title.textContent=(m.type||"حركة مخزون")+" — "+(m.productName||"منتج");
-  const details=document.createElement("p");
-  details.textContent=
-   "الكمية: "+(m.quantity??"—")+
-   "\nقبل الحركة: "+(m.previousQuantity??"—")+
-   "\nبعد الحركة: "+(m.newQuantity??"—")+
-   (m.orderId?"\nرقم الطلب: "+m.orderId:"")+
-   "\nالسبب: "+(m.reason||"—")+
-   "\nالتاريخ: "+formatDate(m.createdAt);
-  box.append(title,details);
-  host.appendChild(box);
- });
-}
-
-// الإعلانات
+/* الإعلانات */
 function clearAnnouncementForm(){
  ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>$(id).value="");
  $("announcementImage").value="";
  $("announcementPreview").style.display="none";
- $("announcementPreview").removeAttribute("src");
  announcementImageUrl="";
- message("announcementUploadStatus","");
  $("announcementFormTitle").textContent="📢 إضافة إعلان أو خصم";
  $("saveAnnouncement").textContent="نشر الإعلان";
  $("cancelAnnouncementEdit").classList.add("hidden");
 }
-
 $("cancelAnnouncementEdit").addEventListener("click",clearAnnouncementForm);
 
 $("saveAnnouncement").addEventListener("click",async()=>{
@@ -1590,145 +1408,95 @@ $("saveAnnouncement").addEventListener("click",async()=>{
   const id=$("announcementId").value;
   const title=$("announcementTitle").value.trim();
   const details=$("announcementDetails").value.trim();
-  const discount=$("announcementDiscount").value.trim();
-  if(!title||!details){alert("اكتب عنوان الإعلان والتفاصيل.");return;}
-
+  if(!title||!details)throw new Error("اكتب عنوان الإعلان والتفاصيل.");
   $("saveAnnouncement").disabled=true;
-  $("saveAnnouncement").textContent="جاري الحفظ...";
-  const selectedFile=$("announcementImage").files[0];
-  if(selectedFile)announcementImageUrl=await uploadImage(selectedFile,"announcementUploadStatus");
-
+  const file=$("announcementImage").files[0];
+  if(file)announcementImageUrl=await uploadImage(file,"announcementUploadStatus");
   const data={
-   title,details,discount,imageUrl:announcementImageUrl,
-   active:true,updatedAt:serverTimestamp()
+   title,details,discount:$("announcementDiscount").value.trim(),
+   imageUrl:announcementImageUrl,active:true,updatedAt:serverTimestamp()
   };
-  if(id){
-   await updateDoc(doc(db,"announcements",id),data);
-   message("globalMessage","تم تعديل الإعلان بنجاح.","success");
-  }else{
-   data.createdAt=serverTimestamp();
-   await addDoc(collection(db,"announcements"),data);
-   message("globalMessage","تم نشر الإعلان بنجاح.","success");
-  }
+  if(id)await updateDoc(doc(db,"announcements",id),data);
+  else await addDoc(collection(db,"announcements"),{...data,createdAt:serverTimestamp()});
   clearAnnouncementForm();
   await loadAnnouncements();
- }catch(e){
-  console.error(e);
-  alert(e.message||"تعذر حفظ الإعلان. راجع Cloudinary وFirebase.");
- }finally{
-  $("saveAnnouncement").disabled=false;
-  $("saveAnnouncement").textContent=$("announcementId").value?"حفظ التعديلات":"نشر الإعلان";
- }
+  msg("globalMessage","تم حفظ الإعلان بنجاح.","success");
+ }catch(e){alert(e.message||"تعذر حفظ الإعلان.");}
+ finally{$("saveAnnouncement").disabled=false;}
 });
 
 async function loadAnnouncements(){
- const host=$("announcementsList");
- host.textContent="جاري تحميل الإعلانات...";
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"announcements"));
   announcementsCache=[];
   snap.forEach(d=>announcementsCache.push({id:d.id,...d.data()}));
   announcementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  renderAnnouncements();
-  renderDashboard();
- }catch(e){
-  console.error(e);
-  host.textContent="تعذر تحميل الإعلانات. راجع صلاحيات Firestore.";
- }
+  renderAnnouncements();renderDashboard();
+ }catch(e){console.error(e);$("announcementsList").textContent="تعذر تحميل الإعلانات.";}
 }
+$("refreshAnnouncements").addEventListener("click",loadAnnouncements);
 
 function renderAnnouncements(){
- const host=$("announcementsList");
- host.replaceChildren();
- if(!announcementsCache.length){
-  host.textContent="لا توجد إعلانات حتى الآن.";
-  host.className="empty";
-  return;
- }
- host.className="";
+ const host=$("announcementsList");host.replaceChildren();
+ if(!announcementsCache.length){host.textContent="لا توجد إعلانات.";return;}
  announcementsCache.forEach(a=>{
-  const box=document.createElement("article");
-  box.className="item";
+  const box=document.createElement("div");box.className="item";
   if(a.imageUrl){
-   const img=document.createElement("img");
-   img.className="item-image";
-   img.src=a.imageUrl;img.alt=a.title||"صورة الإعلان";img.loading="lazy";
-   box.appendChild(img);
+   const img=document.createElement("img");img.className="item-image";img.src=a.imageUrl;box.appendChild(img);
   }
-  const title=document.createElement("b");
-  title.textContent=a.title||"إعلان";
-  const details=document.createElement("p");
-  details.textContent=a.details||"";
-  const discount=document.createElement("p");
-  discount.textContent=a.discount||"";
-  const state=document.createElement("span");
-  state.className="pill";
+  const title=document.createElement("b");title.textContent=a.title||"إعلان";
+  const details=document.createElement("p");details.textContent=a.details||"";
+  const discount=document.createElement("p");discount.textContent=a.discount||"";
+  const state=document.createElement("span");state.className="pill";
   state.textContent=a.active===false?"مخفي":"ظاهر على الموقع";
-  const actions=document.createElement("div");
-  actions.className="item-actions";
+  const actions=document.createElement("div");actions.className="item-actions";
 
-  const edit=document.createElement("button");
-  edit.className="btn secondary";
-  edit.textContent="تعديل";
-  edit.addEventListener("click",()=>{
+  const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="تعديل";
+  edit.onclick=()=>{
    $("announcementId").value=a.id;
    $("announcementTitle").value=a.title||"";
    $("announcementDetails").value=a.details||"";
    $("announcementDiscount").value=a.discount||"";
    announcementImageUrl=a.imageUrl||"";
-   $("announcementImage").value="";
-   $("announcementPreview").style.display="none";
-   $("announcementPreview").removeAttribute("src");
    if(announcementImageUrl){
     $("announcementPreview").src=announcementImageUrl;
     $("announcementPreview").style.display="block";
    }
-   message("announcementUploadStatus",announcementImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
    $("announcementFormTitle").textContent="✏️ تعديل الإعلان";
    $("saveAnnouncement").textContent="حفظ التعديلات";
    $("cancelAnnouncementEdit").classList.remove("hidden");
-   openTab("announcements");
-   window.scrollTo({top:0,behavior:"smooth"});
-  });
+   openTab("announcements");window.scrollTo(0,0);
+  };
 
-  const toggle=document.createElement("button");
-  toggle.className="btn secondary";
+  const toggle=document.createElement("button");toggle.className="btn secondary";
   toggle.textContent=a.active===false?"إظهار":"إخفاء";
-  toggle.addEventListener("click",async()=>{
+  toggle.onclick=async()=>{
    try{
-    requireAdmin();
     await updateDoc(doc(db,"announcements",a.id),{
      active:a.active===false,updatedAt:serverTimestamp()
     });
     await loadAnnouncements();
-   }catch(e){
-    console.error(e);
-    alert("تعذر تغيير حالة الإعلان.");
-   }
-  });
+   }catch(e){alert("تعذر تغيير حالة الإعلان.");}
+  };
 
-  const del=document.createElement("button");
-  del.className="btn danger";
-  del.textContent="حذف";
-  del.addEventListener("click",async()=>{
-   if(!confirm("هل تريد حذف الإعلان نهائيًا؟"))return;
-   try{
-    requireAdmin();
-    await deleteDoc(doc(db,"announcements",a.id));
-    await loadAnnouncements();
-    message("globalMessage","تم حذف الإعلان.","success");
-   }catch(e){
-    console.error(e);
-    alert("تعذر حذف الإعلان.");
-   }
-  });
-
+  const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";
+  del.onclick=async()=>{
+   if(!confirm("حذف الإعلان نهائيًا؟"))return;
+   try{await deleteDoc(doc(db,"announcements",a.id));await loadAnnouncements();}
+   catch(e){alert("تعذر الحذف.");}
+  };
   actions.append(edit,toggle,del);
-  box.append(title,details,discount,state,actions);
-  host.appendChild(box);
+  box.append(title,details,discount,state,actions);host.appendChild(box);
  });
 }
+
+/* أزرار التحديث */
+$("refreshProducts").addEventListener("click",loadProducts);
+$("refreshOrders").addEventListener("click",loadOrders);
+$("refreshAnnouncements").addEventListener("click",loadAnnouncements);
+$("dashboardRefresh")?.addEventListener("click",loadAll);
+
 </script>
 </body>
 </html>

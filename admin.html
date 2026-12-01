@@ -76,6 +76,7 @@ label{font-size:12px;font-weight:bold}
 .check-row input{width:20px;height:20px;margin:0}
 .check-row label{font-size:13px}
 .note{background:#fff8e8;border:1px solid #f2dfb5;border-radius:10px;padding:11px;font-size:12px;color:#75551a;margin:10px 0}
+.note-danger{background:#fff0f2;border-color:#f2c8d0;color:#92253b}
 @media(min-width:650px){
  .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
  .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -173,7 +174,7 @@ label{font-size:12px;font-weight:bold}
 <option value="delivered">تم التسليم</option>
 <option value="cancelled">ملغي</option>
 </select>
-<div class="note">تنبيه: خصم المخزون التلقائي من الطلبات لم يتم تفعيله بعد. سنفعّله بعد تحديث الموقع وربط الطلبات بمعرّفات المنتجات.</div>
+<div class="note">خصم المخزون التلقائي من الطلبات لم يتم تفعيله بعد. سنفعّله بعد تحديث الموقع وربط الطلبات بمعرّفات المنتجات.</div>
 <div id="ordersList" class="muted">جاري تحميل الطلبات...</div>
 </div>
 </section>
@@ -270,7 +271,7 @@ label{font-size:12px;font-weight:bold}
 <section class="panel" id="inventoryPanel">
 <div class="card">
 <h2>📊 إدارة المخزون</h2>
-<p class="muted">هنا تتابع الكميات وتضيف التوريدات وتسجل المرتجعات اليدوية.</p>
+<p class="muted">تابع الكميات وأضف التوريدات وسجل المرتجعات اليدوية.</p>
 <div class="dashboard-stats">
 <div class="dashboard-stat"><span class="number" id="inventoryTracked">—</span><span class="caption">منتجات تتم متابعة مخزونها</span></div>
 <div class="dashboard-stat"><span class="number" id="inventoryLow">—</span><span class="caption">منتجات قاربت على النفاد</span></div>
@@ -280,24 +281,40 @@ label{font-size:12px;font-weight:bold}
 
 <div class="card">
 <h2>➕ توريد كمية أو إرجاع يدوي</h2>
-<p class="muted">اختر المنتج واكتب الكمية. الإرجاع اليدوي يزيد المخزون بعد مراجعتك للطلب.</p>
-
-<label for="movementProduct">المنتج</label>
-<select id="movementProduct">
-<option value="">اختر منتجًا</option>
-</select>
+<p class="muted">التوريد يضيف كمية جديدة. الإرجاع اليدوي لا يتم إلا لطلب ملغي تم خصم مخزونه بالفعل.</p>
 
 <label for="movementType">نوع الحركة</label>
 <select id="movementType">
 <option value="توريد">توريد كمية جديدة</option>
-<option value="إرجاع يدوي">إرجاع كمية يدويًا</option>
+<option value="إرجاع يدوي">إرجاع كمية يدويًا من طلب ملغي</option>
 </select>
+
+<div id="supplyFields">
+<label for="movementProduct">المنتج</label>
+<select id="movementProduct">
+<option value="">اختر منتجًا</option>
+</select>
+</div>
+
+<div id="returnFields" class="hidden">
+<div class="note note-danger">تنبيه: لا يمكن إرجاع كمية إلا من طلب حالته «ملغي» وتم تسجيل خصم المخزون له بالفعل. كل منتج من الطلب يمكن إرجاعه مرة واحدة فقط.</div>
+<label for="returnOrder">اختر الطلب الملغي</label>
+<select id="returnOrder">
+<option value="">اختر طلبًا ملغيًا</option>
+</select>
+
+<label for="returnProduct">المنتج المطلوب إرجاعه</label>
+<select id="returnProduct">
+<option value="">اختر الطلب أولاً</option>
+</select>
+<p id="returnInfo" class="muted"></p>
+</div>
 
 <label for="movementQuantity">الكمية</label>
 <input id="movementQuantity" type="number" min="1" step="1" placeholder="اكتب الكمية">
 
 <label for="movementReason">السبب أو الملاحظات</label>
-<textarea id="movementReason" placeholder="مثلاً: توريد بضاعة جديدة أو إرجاع طلب ملغي رقم ..."></textarea>
+<textarea id="movementReason" placeholder="مثلاً: توريد بضاعة جديدة أو حالة المنتج المرتجع"></textarea>
 
 <button class="btn" id="saveMovement" type="button">حفظ حركة المخزون</button>
 <p id="movementMessage" class="muted" aria-live="polite"></p>
@@ -313,7 +330,7 @@ label{font-size:12px;font-weight:bold}
 
 <div class="card">
 <h2>📜 سجل حركات المخزون</h2>
-<p class="muted">آخر 50 حركة مسجلة، مع التاريخ والكمية والسبب.</p>
+<p class="muted">آخر 50 حركة مسجلة، مع التاريخ والكمية والسبب والطلب المرتبط إن وجد.</p>
 <div id="movementsList" class="muted">جاري تحميل سجل الحركات...</div>
 </div>
 </section>
@@ -419,8 +436,14 @@ function formatDate(timestamp){
 function statusLabel(status){
  return ({
   new:"جديد",preparing:"جاري التجهيز",ready:"جاهز",
-  delivered:"تم التسليم",cancelled:"ملغي"
+  delivered:"تم التسليم",cancelled:"ملغي",
+  "جديد":"جديد","قيد التجهيز":"جاري التجهيز",
+  "تم التسليم":"تم التسليم","ملغي":"ملغي"
  })[status]||"قيد المراجعة";
+}
+
+function isCancelledOrder(order){
+ return order.status==="cancelled"||order.status==="ملغي";
 }
 
 function isTracked(p){
@@ -429,6 +452,25 @@ function isTracked(p){
 
 function isLowStock(p){
  return isTracked(p)&&Number(p.stockQuantity)<=Number(p.lowStockThreshold??5);
+}
+
+function getOrderItems(order){
+ return Array.isArray(order.items)?order.items:[];
+}
+
+function getOrderProductQuantities(order){
+ const totals=new Map();
+ getOrderItems(order).forEach(item=>{
+  if(!item||typeof item!=="object"||!item.productId)return;
+  const qty=Number(item.quantity??item.qty??1);
+  if(!Number.isInteger(qty)||qty<=0)return;
+  totals.set(item.productId,(totals.get(item.productId)||0)+qty);
+ });
+ return totals;
+}
+
+function manualReturnMovementId(orderId,productId){
+ return "manualReturn_"+orderId+"_"+productId;
 }
 
 // رفع الصور إلى Cloudinary
@@ -589,7 +631,7 @@ $("refreshOrders").addEventListener("click",loadOrders);
 $("refreshProducts").addEventListener("click",loadProducts);
 $("refreshAnnouncements").addEventListener("click",loadAnnouncements);
 $("refreshInventory").addEventListener("click",async()=>{
- await Promise.all([loadProducts(),loadMovements()]);
+ await Promise.all([loadProducts(),loadMovements(),loadOrders()]);
 });
 $("dashboardRefresh").addEventListener("click",async()=>{
  await Promise.all([loadOrders(),loadProducts(),loadAnnouncements(),loadMovements()]);
@@ -655,6 +697,7 @@ async function loadOrders(){
   ).length;
   renderOrders();
   renderDashboard();
+  renderReturnOrderOptions();
  }catch(e){
   console.error(e);
   host.textContent="تعذر تحميل الطلبات. راجع صلاحيات Firestore.";
@@ -705,7 +748,8 @@ function renderOrders(){
    `العنوان: ${o.address||"—"}\n`+
    `المنتجات: ${itemText||"—"}\n`+
    `رسوم التوصيل: ${o.deliveryFee??20} جنيه\n`+
-   `وقت الطلب: ${formatDate(o.createdAt)}`;
+   `وقت الطلب: ${formatDate(o.createdAt)}\n`+
+   `حالة خصم المخزون: ${o.stockDeducted===true?"تم الخصم":"لم يتم الخصم"}`;
 
   const label=document.createElement("label");
   label.textContent="تحديث حالة الطلب";
@@ -1042,20 +1086,19 @@ function renderInventory(){
   state.textContent=Number(p.stockQuantity)===0?"نفد المخزون":isLowStock(p)?"قارب على النفاد":"متوفر";
   head.append(title,state);
   const qty=document.createElement("p");
-  qty.innerHTML="";
   qty.textContent=
    "الكمية الحالية: "+p.stockQuantity+
    "\nحد التنبيه: "+(p.lowStockThreshold??5)+
    "\nالقسم: "+(p.category||"—");
-  if(Number(p.stockQuantity)===0)qty.className="stock-low";
-  else if(isLowStock(p))qty.className="stock-low";
+  if(Number(p.stockQuantity)===0||isLowStock(p))qty.className="stock-low";
   else qty.className="stock-good";
   const button=document.createElement("button");
   button.className="btn secondary";
   button.textContent="إضافة كمية";
   button.addEventListener("click",()=>{
-   $("movementProduct").value=p.id;
    $("movementType").value="توريد";
+   updateMovementMode();
+   $("movementProduct").value=p.id;
    $("movementQuantity").focus();
    openTab("inventory");
    window.scrollTo({top:0,behavior:"smooth"});
@@ -1065,58 +1108,215 @@ function renderInventory(){
  });
 }
 
+// تجهيز قائمة الطلبات الملغاة للإرجاع اليدوي
+function renderReturnOrderOptions(){
+ const select=$("returnOrder");
+ const previous=select.value;
+ select.replaceChildren();
+
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="اختر طلبًا ملغيًا";
+ select.appendChild(first);
+
+ const cancelled=ordersCache.filter(isCancelledOrder);
+ cancelled.forEach(order=>{
+  const option=document.createElement("option");
+  option.value=order.id;
+  option.textContent="طلب #"+order.id+" — "+(order.customerName||order.name||"عميل");
+  select.appendChild(option);
+ });
+
+ if(cancelled.some(o=>o.id===previous))select.value=previous;
+ renderReturnProductOptions();
+}
+
+function renderReturnProductOptions(){
+ const orderId=$("returnOrder").value;
+ const select=$("returnProduct");
+ const info=$("returnInfo");
+ select.replaceChildren();
+
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="اختر المنتج";
+ select.appendChild(first);
+
+ const order=ordersCache.find(o=>o.id===orderId);
+ if(!order){
+  info.textContent="اختر طلبًا ملغيًا أولاً.";
+  return;
+ }
+
+ if(order.stockDeducted!==true){
+  info.textContent="هذا الطلب لم يتم تسجيل خصم المخزون له، لذلك لا يمكن إرجاع كمية منه.";
+  return;
+ }
+
+ const quantities=getOrderProductQuantities(order);
+ if(!quantities.size){
+  info.textContent="هذا الطلب لا يحتوي على معرّفات منتجات. يلزم تحديث موقع العملاء أولاً.";
+  return;
+ }
+
+ let availableCount=0;
+ quantities.forEach((qty,productId)=>{
+  const product=productsCache.find(p=>p.id===productId);
+  if(!product||!isTracked(product))return;
+
+  const option=document.createElement("option");
+  option.value=productId;
+  option.textContent=(product.name||"منتج")+" — كمية الطلب: "+qty;
+  select.appendChild(option);
+  availableCount++;
+ });
+
+ if(!availableCount){
+  info.textContent="لا توجد منتجات قابلة للإرجاع في هذا الطلب أو أن متابعة مخزونها غير مفعّلة.";
+  return;
+ }
+
+ info.textContent="اختر المنتج. يمكن إرجاع كمية الطلب كاملة مرة واحدة فقط لكل منتج.";
+}
+
+function updateMovementMode(){
+ const isReturn=$("movementType").value==="إرجاع يدوي";
+ $("returnFields").classList.toggle("hidden",!isReturn);
+ $("supplyFields").classList.toggle("hidden",isReturn);
+ $("movementQuantity").value="";
+ $("movementReason").value="";
+ message("movementMessage","");
+ if(isReturn){
+  renderReturnOrderOptions();
+ }else{
+  renderInventory();
+ }
+}
+
+$("movementType").addEventListener("change",updateMovementMode);
+$("returnOrder").addEventListener("change",renderReturnProductOptions);
+
 // تسجيل توريد أو إرجاع يدوي
 $("saveMovement").addEventListener("click",async()=>{
  try{
   requireAdmin();
-  const productId=$("movementProduct").value;
   const type=$("movementType").value;
   const quantity=Number($("movementQuantity").value);
   const reason=$("movementReason").value.trim();
 
-  if(!productId){alert("اختار المنتج أولاً.");return;}
-  if(!Number.isInteger(quantity)||quantity<=0){alert("اكتب كمية صحيحة أكبر من صفر.");return;}
-  if(!reason){alert("اكتب سبب الحركة أو الملاحظات.");return;}
-
-  const product=productsCache.find(p=>p.id===productId);
-  if(!product||!isTracked(product))throw new Error("المنتج غير موجود أو متابعة مخزونه غير مفعّلة.");
+  if(!Number.isInteger(quantity)||quantity<=0){
+   alert("اكتب كمية صحيحة أكبر من صفر.");
+   return;
+  }
+  if(!reason){
+   alert("اكتب سبب الحركة أو الملاحظات.");
+   return;
+  }
 
   $("saveMovement").disabled=true;
   $("saveMovement").textContent="جاري حفظ الحركة...";
 
-  const productRef=doc(db,"products",productId);
-  const movementRef=doc(collection(db,"inventoryMovements"));
+  if(type==="توريد"){
+   const productId=$("movementProduct").value;
+   if(!productId)throw new Error("اختار المنتج أولاً.");
 
-  await runTransaction(db,async transaction=>{
-   const snap=await transaction.get(productRef);
-   if(!snap.exists())throw new Error("المنتج غير موجود.");
-   const data=snap.data();
-   if(data.trackStock!==true)throw new Error("متابعة مخزون هذا المنتج غير مفعّلة.");
-   const previous=Number(data.stockQuantity);
-   if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
-   const next=previous+quantity;
+   const product=productsCache.find(p=>p.id===productId);
+   if(!product||!isTracked(product))throw new Error("المنتج غير موجود أو متابعة مخزونه غير مفعّلة.");
 
-   transaction.update(productRef,{
-    stockQuantity:next,
-    updatedAt:serverTimestamp()
+   const productRef=doc(db,"products",productId);
+   const movementRef=doc(collection(db,"inventoryMovements"));
+
+   await runTransaction(db,async transaction=>{
+    const snap=await transaction.get(productRef);
+    if(!snap.exists())throw new Error("المنتج غير موجود.");
+    const data=snap.data();
+    if(data.trackStock!==true)throw new Error("متابعة مخزون هذا المنتج غير مفعّلة.");
+    const previous=Number(data.stockQuantity);
+    if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
+    const next=previous+quantity;
+
+    transaction.update(productRef,{
+     stockQuantity:next,
+     updatedAt:serverTimestamp()
+    });
+    transaction.set(movementRef,{
+     productId,
+     productName:data.name||product.name,
+     type:"توريد",
+     quantity,
+     previousQuantity:previous,
+     newQuantity:next,
+     reason,
+     createdAt:serverTimestamp(),
+     createdBy:manager.uid
+    });
    });
-   transaction.set(movementRef,{
-    productId,
-    productName:data.name||product.name,
-    type,
-    quantity,
-    previousQuantity:previous,
-    newQuantity:next,
-    reason,
-    createdAt:serverTimestamp(),
-    createdBy:manager.uid
+  }else if(type==="إرجاع يدوي"){
+   const orderId=$("returnOrder").value;
+   const productId=$("returnProduct").value;
+   if(!orderId)throw new Error("اختر الطلب الملغي أولاً.");
+   if(!productId)throw new Error("اختر المنتج المطلوب إرجاعه.");
+
+   const orderRef=doc(db,"orders",orderId);
+   const productRef=doc(db,"products",productId);
+   const movementId=manualReturnMovementId(orderId,productId);
+   const movementRef=doc(db,"inventoryMovements",movementId);
+
+   await runTransaction(db,async transaction=>{
+    const orderSnap=await transaction.get(orderRef);
+    const productSnap=await transaction.get(productRef);
+    const previousReturnSnap=await transaction.get(movementRef);
+
+    if(!orderSnap.exists())throw new Error("الطلب غير موجود.");
+    if(!productSnap.exists())throw new Error("المنتج غير موجود.");
+
+    const order=orderSnap.data();
+    const product=productSnap.data();
+
+    if(!isCancelledOrder(order))throw new Error("لا يمكن الإرجاع إلا بعد إلغاء الطلب.");
+    if(order.stockDeducted!==true)throw new Error("لم يتم خصم المخزون لهذا الطلب، لذلك لا يمكن إرجاع كمية منه.");
+    if(previousReturnSnap.exists())throw new Error("تم إرجاع هذا المنتج من نفس الطلب من قبل. لا يمكن تكرار الإرجاع.");
+    if(product.trackStock!==true)throw new Error("متابعة مخزون المنتج غير مفعّلة.");
+
+    const orderQuantities=getOrderProductQuantities(order);
+    const orderedQuantity=orderQuantities.get(productId)||0;
+    if(orderedQuantity<=0)throw new Error("هذا المنتج غير موجود بمعرّفه داخل الطلب.");
+
+    if(quantity!==orderedQuantity){
+     throw new Error("يجب إرجاع الكمية المسجلة في الطلب كاملة ("+orderedQuantity+"). الإرجاع الجزئي غير متاح حاليًا.");
+    }
+
+    const previous=Number(product.stockQuantity);
+    if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
+    const next=previous+quantity;
+
+    transaction.update(productRef,{
+     stockQuantity:next,
+     updatedAt:serverTimestamp()
+    });
+
+    transaction.set(movementRef,{
+     productId,
+     productName:product.name||"منتج",
+     type:"إرجاع يدوي",
+     quantity,
+     previousQuantity:previous,
+     newQuantity:next,
+     orderId,
+     reason,
+     createdAt:serverTimestamp(),
+     createdBy:manager.uid
+    });
    });
-  });
+  }else{
+   throw new Error("نوع الحركة غير معروف.");
+  }
 
   $("movementQuantity").value="";
   $("movementReason").value="";
   message("movementMessage","تم تسجيل الحركة وتحديث الكمية بنجاح ✅","success");
-  await Promise.all([loadProducts(),loadMovements()]);
+  await Promise.all([loadProducts(),loadMovements(),loadOrders()]);
+  if($("movementType").value==="إرجاع يدوي")renderReturnProductOptions();
  }catch(e){
   console.error(e);
   message("movementMessage",e.message||"تعذر تسجيل حركة المخزون.","error");
@@ -1160,9 +1360,10 @@ function renderMovements(){
   title.textContent=(m.type||"حركة مخزون")+" — "+(m.productName||"منتج");
   const details=document.createElement("p");
   details.textContent=
-   "الكمية المضافة: "+(m.quantity??"—")+
+   "الكمية: "+(m.quantity??"—")+
    "\nقبل الحركة: "+(m.previousQuantity??"—")+
    "\nبعد الحركة: "+(m.newQuantity??"—")+
+   (m.orderId?"\nرقم الطلب: "+m.orderId:"")+
    "\nالسبب: "+(m.reason||"—")+
    "\nالتاريخ: "+formatDate(m.createdAt);
   box.append(title,details);

@@ -24,7 +24,7 @@ header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #
 .info-card,.product,.order-card,.account-card{background:white;border:1px solid var(--line);border-radius:17px;padding:14px}.info-card{margin-top:13px}.info-card h3{margin:0 0 5px;font-size:15px}.info-card p{margin:0;color:var(--muted);font-size:12px}
 .category{border:1px solid var(--line);background:white;border-radius:16px;padding:13px 7px;text-align:center;font-weight:bold;color:var(--ink)}.category span{display:block;font-size:29px}.category.active{border-color:var(--purple);background:#f0eaff;color:var(--purple)}
 .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:white;margin-bottom:13px;outline:none}.search:focus,.account-card input:focus,.checkout input:focus{border-color:var(--purple)}
-.product{padding:11px;min-width:0}.product-image{height:100px;border-radius:13px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#f0eaff,#fff0f7)}.product h3{font-size:14px;margin:9px 0 2px}.product p{font-size:11px;color:var(--muted);margin:0;min-height:37px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px;flex-wrap:wrap}.price{font-size:11px;color:var(--purple);font-weight:bold}.add-btn{border:0;background:#eee8ff;color:var(--purple);border-radius:9px;padding:7px 9px;font-weight:bold;font-size:11px}
+.product{padding:11px;min-width:0}.product-image{height:145px;border-radius:13px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#f0eaff,#fff0f7);overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;display:block}.product h3{font-size:14px;margin:9px 0 2px}.product p{font-size:11px;color:var(--muted);margin:0;min-height:37px;overflow-wrap:anywhere}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px;flex-wrap:wrap}.price{font-size:11px;color:var(--purple);font-weight:bold}.add-btn{border:0;background:#eee8ff;color:var(--purple);border-radius:9px;padding:7px 9px;font-weight:bold;font-size:11px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #0000000a;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px max(7px,env(safe-area-inset-bottom))}
 .nav-item{border:0;background:transparent;color:#8b8499;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;padding:3px 0}.nav-item .nav-icon{font-size:22px;line-height:1.3}.nav-item.active{color:var(--purple);font-weight:bold}.nav-count{display:inline-grid;place-items:center;background:#ffdc52;color:#302344;min-width:16px;height:16px;border-radius:50%;font-size:9px;vertical-align:middle}
 .account-card{padding:17px}.account-card label,.checkout label{font-size:12px;font-weight:bold}.account-card input,.checkout input{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;margin:5px 0 12px;outline:none}.account-buttons{display:flex;gap:7px;flex-wrap:wrap}.account-status{padding:12px;background:#f1ebff;border-radius:12px;margin-bottom:13px;font-size:13px}
@@ -34,7 +34,7 @@ header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #
 .overlay{position:fixed;inset:0;background:#17112699;z-index:50;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.cart-panel{background:white;width:min(100%,560px);max-height:90vh;overflow:auto;border-radius:23px 23px 0 0;padding:18px}.cart-head{display:flex;align-items:center;justify-content:space-between}.cart-head h2{font-size:19px}.close{border:0;background:#f1edfa;border-radius:10px;padding:5px 12px;font-size:22px}
 .cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:11px 0}.cart-row small{display:block;color:var(--muted);font-size:10px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#eee8ff;color:var(--purple);border-radius:8px;width:28px;height:28px;font-weight:bold}.totals{background:#f8f5ff;border-radius:13px;padding:12px;margin:13px 0}.total-line{display:flex;justify-content:space-between;gap:8px;font-size:12px}.checkout .btn{width:100%;margin-top:7px}
 footer{text-align:center;color:white;background:#211b36;padding:20px 10px;margin-top:20px;font-size:12px}footer p{color:#c9c1dc}.float-wa{position:fixed;bottom:78px;left:12px;z-index:20;background:#20bd68;color:white;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:bold;text-decoration:none}
-.announcements{margin:14px 0 18px;border-radius:17px;overflow:hidden;background:linear-gradient(110deg,#ffdf69,#ffd0e9);padding:13px 15px;box-shadow:0 5px 16px #713cf41a}.announcement-label{font-size:11px;font-weight:bold;color:#6c3a9d}.announcement-card h3{margin:3px 0;font-size:16px;color:#302344}.announcement-card p{margin:2px 0;font-size:12px;color:#51415f}.announcement-discount{display:inline-block;margin-top:5px;background:#713cf4;color:white;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold}.announcement-dots{display:flex;gap:5px;margin-top:8px}.announcement-dots i{width:7px;height:7px;border-radius:50%;background:#ffffffa8}.announcement-dots i.active{background:#713cf4}
+.announcements{margin:14px 0 18px;border-radius:17px;overflow:hidden;background:linear-gradient(110deg,#ffdf69,#ffd0e9);padding:13px 15px;box-shadow:0 5px 16px #713cf41a}.announcement-label{font-size:11px;font-weight:bold;color:#6c3a9d}.announcement-card h3{margin:3px 0;font-size:16px;color:#302344}.announcement-card p{margin:2px 0;font-size:12px;color:#51415f}.announcement-image{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:8px;display:block}.announcement-discount{display:inline-block;margin-top:5px;background:#713cf4;color:white;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold}.announcement-dots{display:flex;gap:5px;margin-top:8px}.announcement-dots i{width:7px;height:7px;border-radius:50%;background:#ffffffa8}.announcement-dots i.active{background:#713cf4}
 [hidden]{display:none!important}
 @media(min-width:650px){.quick-grid{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(3,1fr)}.hero{padding:38px}.hero h1{font-size:37px}}
 </style>
@@ -63,23 +63,7 @@ footer{text-align:center;color:white;background:#211b36;padding:20px 10px;margin
 <button class="category" data-category="أدوات كتابة"><span>✏️</span>أدوات كتابة</button><button class="category" data-category="كشاكيل ودفاتر"><span>📒</span>كشاكيل ودفاتر</button><button class="category" data-category="ألوان ورسم"><span>🎨</span>ألوان ورسم</button><button class="category" data-category="أدوات هندسية"><span>📐</span>أدوات هندسية</button><button class="category" data-category="مستلزمات مدرسية"><span>🎒</span>مستلزمات مدرسية</button><button class="category" data-category="أدوات مكتبية"><span>📎</span>أدوات مكتبية</button><button class="category" data-category="كتب تأسيس"><span>🔤</span>كتب تأسيس</button><button class="category" data-category="كتب دراسية"><span>📚</span>كتب دراسية جميع الصفوف</button><button class="category" data-category="عيد الميلاد"><span>🎂</span>مستلزمات عيد الميلاد</button><button class="category" data-category="ديكورات عيد الميلاد"><span>🎈</span>ديكورات عيد الميلاد</button><button class="category" data-category="هدايا"><span>🎁</span>الهدايا</button><button class="category" data-category="تصوير مستندات"><span>🖨️</span>تصوير الأوراق والمستندات</button><button class="category" data-category="خدمات إلكترونية"><span>💻</span>الخدمات الإلكترونية</button><button class="category" data-category="إنشاء CV"><span>📄</span>إنشاء CV</button><button class="category" data-category="صيانة أجهزة"><span>🛠️</span>صيانة الكمبيوتر والمحمول</button>
 </div></section>
 
-<section class="page" id="productsPage"><div class="section-title"><h2>🛍️ منتجات وخدمات المكتبة</h2><p id="productsSubtitle">اختار المنتج أو الخدمة واضفها للسلة</p></div><input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة..."><div class="products" id="productGrid">
-<div class="product" data-name="أقلام وأدوات كتابة أقلام جاف ورصاص" data-category="أدوات كتابة"><div class="product-image">🖊️</div><h3>أقلام وأدوات كتابة</h3><p>أقلام جاف ورصاص وأدوات متنوعة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أقلام وأدوات كتابة')">أضف +</button></div></div>
-<div class="product" data-name="كشاكيل ودفاتر كراسات" data-category="كشاكيل ودفاتر"><div class="product-image">📓</div><h3>كشاكيل ودفاتر</h3><p>دفاتر وكراسات بمقاسات مختلفة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كشاكيل ودفاتر')">أضف +</button></div></div>
-<div class="product" data-name="ألوان وأدوات رسم" data-category="ألوان ورسم"><div class="product-image">🖍️</div><h3>ألوان وأدوات رسم</h3><p>مستلزمات التلوين والرسم</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ألوان وأدوات رسم')">أضف +</button></div></div>
-<div class="product" data-name="أدوات هندسية" data-category="أدوات هندسية"><div class="product-image">📐</div><h3>أدوات هندسية</h3><p>مساطر وأطقم هندسة وغيرها</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات هندسية')">أضف +</button></div></div>
-<div class="product" data-name="شنط ومستلزمات مدارس" data-category="مستلزمات مدرسية"><div class="product-image">🎒</div><h3>شنط ومستلزمات مدارس</h3><p>مستلزمات للمدرسة والدراسة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('شنط ومستلزمات مدارس')">أضف +</button></div></div>
-<div class="product" data-name="أدوات مكتبية متنوعة" data-category="أدوات مكتبية"><div class="product-image">📎</div><h3>أدوات مكتبية متنوعة</h3><p>كل المستلزمات المكتبية اليومية</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('أدوات مكتبية متنوعة')">أضف +</button></div></div>
-<div class="product" data-name="كتب تأسيس حروف وأرقام وقراءة وكتابة وحساب للأطفال" data-category="كتب تأسيس"><div class="product-image">🔤</div><h3>كتب تأسيس للأطفال</h3><p>كتب الحروف والأرقام والقراءة والكتابة والحساب</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب تأسيس للأطفال')">أضف +</button></div></div>
-<div class="product" data-name="كتب دراسية جميع الصفوف والمراحل التعليمية" data-category="كتب دراسية"><div class="product-image">📚</div><h3>كتب دراسية جميع الصفوف</h3><p>كتب ومراجع لمختلف الصفوف والمراحل التعليمية</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('كتب دراسية جميع الصفوف')">أضف +</button></div></div>
-<div class="product" data-name="مستلزمات عيد الميلاد" data-category="عيد الميلاد"><div class="product-image">🎂</div><h3>مستلزمات عيد الميلاد</h3><p>شموع وأدوات وتجهيزات أعياد الميلاد</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('مستلزمات عيد الميلاد')">أضف +</button></div></div>
-<div class="product" data-name="ديكورات عيد الميلاد" data-category="ديكورات عيد الميلاد"><div class="product-image">🎈</div><h3>ديكورات عيد الميلاد</h3><p>بالونات وزينة وديكورات للحفلات</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('ديكورات عيد الميلاد')">أضف +</button></div></div>
-<div class="product" data-name="هدايا" data-category="هدايا"><div class="product-image">🎁</div><h3>قسم الهدايا</h3><p>هدايا ومستلزمات مناسبات متنوعة</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('قسم الهدايا')">أضف +</button></div></div>
-<div class="product" data-name="تصوير الأوراق والمستندات" data-category="تصوير مستندات"><div class="product-image">🖨️</div><h3>تصوير الأوراق والمستندات</h3><p>تصوير ونسخ المستندات والأوراق</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('تصوير الأوراق والمستندات')">اطلب الخدمة</button></div></div>
-<div class="product" data-name="تقديم المدارس والمستشفيات أونلاين" data-category="خدمات إلكترونية"><div class="product-image">🌐</div><h3>الخدمات الإلكترونية</h3><p>مساعدة في تقديم المدارس والمستشفيات عبر الإنترنت</p><div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('خدمات التقديم الإلكتروني للمدارس والمستشفيات')">اطلب الخدمة</button></div></div>
-<div class="product" data-name="إنشاء سيرة ذاتية CV" data-category="إنشاء CV"><div class="product-image">📄</div><h3>إنشاء CV</h3><p>إعداد وتنسيق سيرة ذاتية بشكل منظم</p><div class="product-bottom"><span class="price">اسأل عن السعر</span><button class="add-btn" onclick="addToCart('إنشاء CV')">اطلب الخدمة</button></div></div>
-<div class="product" data-name="صيانة الكمبيوتر والمحمول" data-category="صيانة أجهزة"><div class="product-image">🛠️</div><h3>صيانة الكمبيوتر والمحمول</h3><p>استفسر عن أعطال الأجهزة وخدمات الصيانة</p><div class="product-bottom"><span class="price">اسأل عن التفاصيل</span><button class="add-btn" onclick="addToCart('صيانة أجهزة الكمبيوتر والمحمول')">اطلب الخدمة</button></div></div>
-</div><p class="empty" id="noResults" hidden>مفيش منتجات أو خدمات مطابقة للبحث.</p><p class="hint">الأسعار والتوافر يتم تأكيدهما من المكتبة عبر واتساب.</p></section>
+<section class="page" id="productsPage"><div class="section-title"><h2>🛍️ منتجات وخدمات المكتبة</h2><p id="productsSubtitle">اختار المنتج أو الخدمة واضفها للسلة</p></div><input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة..."><div class="products" id="productGrid"></div><p class="empty" id="noResults" hidden>مفيش منتجات أو خدمات مطابقة للبحث.</p><p class="hint">الأسعار والتوافر يتم تأكيدهما من المكتبة عبر واتساب.</p></section>
 
 <section class="page" id="cartPage"><div class="section-title"><h2>🛒 سلة مشترياتك</h2><p>راجع المنتجات والخدمات قبل إرسال الطلب</p></div><div class="account-card"><div id="cartPageItems"><p class="empty">السلة فارغة حاليًا 💜</p></div><div class="totals"><div class="total-line"><span>عدد المنتجات والخدمات</span><b id="pageItemsTotal">0</b></div><div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div><div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات</strong></div></div><button class="btn" onclick="openCart()">إتمام الطلب 📲</button> <button class="btn" style="background:#eee8ff;color:#713cf4" onclick="showPage('categoriesPage')">العودة للتسوق</button></div></section>
 <section class="page" id="ordersPage"><div class="section-title"><h2>📦 طلباتي</h2><p>تابع طلباتك المسجلة على حسابك</p></div><div class="account-card"><div id="ordersLoginNotice" class="account-status">سجل الدخول أولًا لعرض طلباتك.</div><button class="btn" onclick="trackOrders()">تحديث وعرض طلباتي</button><div id="ordersStatus" aria-live="polite"></div></div></section>
@@ -91,33 +75,216 @@ footer{text-align:center;color:white;background:#211b36;padding:20px 10px;margin
 
 <script type="module">
 import {auth,db,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,collection,addDoc,getDocs,query,where,serverTimestamp} from "./firebase.js";
+
 const WHATSAPP="201229278210",DELIVERY_FEE=20,cart={};
-let currentUser=null,activeCategory="الكل",announcements=[],announcementIndex=0,announcementTimer=null;
+let currentUser=null,activeCategory="الكل",announcements=[],announcementIndex=0,announcementTimer=null,storeProducts=[];
 const $=id=>document.getElementById(id);
+
 window.showPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});};
+
 window.openCategory=category=>{activeCategory=category;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category===category));$("search").value="";filterProducts();showPage("productsPage");};
+
 function showMessage(id,message){$(id).textContent=message;}
 function credentials(){return{email:$("accountEmail").value.trim(),password:$("accountPassword").value};}
 function authError(e){const m={"auth/email-already-in-use":"البريد الإلكتروني مستخدم بالفعل.","auth/invalid-email":"البريد الإلكتروني غير صحيح.","auth/weak-password":"كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.","auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","auth/network-request-failed":"تحقق من اتصال الإنترنت وحاول مرة أخرى."};return m[e.code]||"حصل خطأ: "+e.message;}
+
 window.registerAccount=async()=>{const{email,password}=credentials();if(!email||!password)return alert("اكتب البريد الإلكتروني وكلمة المرور.");if(password.length<6)return alert("كلمة المرور لازم تكون 6 أحرف على الأقل.");try{await createUserWithEmailAndPassword(auth,email,password);alert("تم إنشاء حسابك بنجاح ❤️");}catch(e){alert(authError(e));}};
 window.loginAccount=async()=>{const{email,password}=credentials();if(!email||!password)return alert("اكتب البريد الإلكتروني وكلمة المرور.");try{await signInWithEmailAndPassword(auth,email,password);alert("تم تسجيل الدخول بنجاح ❤️");}catch(e){alert(authError(e));}};
 window.logoutAccount=async()=>{try{await signOut(auth);showMessage("ordersStatus","");alert("تم تسجيل الخروج.");}catch(e){alert("تعذر تسجيل الخروج. حاول مرة أخرى.");}};
+
 onAuthStateChanged(auth,user=>{currentUser=user;if(user){showMessage("accountStatus","أنت مسجل الدخول بالبريد: "+user.email);$("accountForm").hidden=true;$("loggedInControls").hidden=false;showMessage("ordersLoginNotice","أنت مسجل الدخول بالبريد: "+user.email);}else{showMessage("accountStatus","أنت غير مسجل الدخول. سجل حسابك لمتابعة طلباتك.");$("accountForm").hidden=false;$("loggedInControls").hidden=true;showMessage("ordersLoginNotice","سجل الدخول أولًا لعرض طلباتك.");showMessage("ordersStatus","");}});
+
 window.trackOrders=async()=>{if(!currentUser){alert("سجل الدخول أولًا علشان تقدر تشوف طلباتك.");showPage("accountPage");return;}showMessage("ordersStatus","جاري تحميل طلباتك...");try{const result=await getDocs(query(collection(db,"orders"),where("userId","==",currentUser.uid))),orders=[];result.forEach(d=>orders.push({id:d.id,...d.data()}));orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const host=$("ordersStatus");host.replaceChildren();if(!orders.length){showMessage("ordersStatus","لا توجد طلبات مسجلة في حسابك حتى الآن.");return;}const h=document.createElement("h3");h.textContent="📦 طلباتك";host.appendChild(h);orders.forEach(o=>{const card=document.createElement("div");card.className="order-card";const heading=document.createElement("h3");heading.textContent="طلب رقم: "+o.id;const status=document.createElement("p");status.textContent="حالة الطلب: "+statusText(o.status);status.className=o.status==="new"?"status-new":"status-other";const items=document.createElement("p");items.textContent="المنتجات: "+(o.items||[]).map(i=>i.name+" × "+i.quantity).join("، ");const address=document.createElement("p");address.textContent="العنوان: "+(o.address||"");const date=document.createElement("p");date.textContent=o.createdAt?.seconds?"تاريخ الطلب: "+new Date(o.createdAt.seconds*1000).toLocaleString("ar-EG"):"تاريخ الطلب: جاري تسجيله";card.append(heading,status,items,address,date);host.appendChild(card);});}catch(e){console.error(e);showMessage("ordersStatus","تعذر تحميل الطلبات. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.");}};
+
 function statusText(s){return({new:"جديد — تم استلام الطلب",preparing:"جاري تجهيز الطلب",ready:"الطلب جاهز",delivered:"تم تسليم الطلب",cancelled:"تم إلغاء الطلب"})[s]||"قيد المراجعة";}
+
 window.addToCart=name=>{cart[name]=(cart[name]||0)+1;updateCart();alert('اتضاف "'+name+'" للسلة ❤️');};
 window.changeQty=(name,delta)=>{cart[name]=(cart[name]||0)+delta;if(cart[name]<=0)delete cart[name];updateCart();};
+
 function makeCartRows(host){host.replaceChildren();const names=Object.keys(cart);if(!names.length){const p=document.createElement("p");p.className="empty";p.textContent="السلة فارغة حاليًا. اختار منتجاتك أو خدماتك الأول 💜";host.appendChild(p);return;}names.forEach(name=>{const row=document.createElement("div");row.className="cart-row";const info=document.createElement("div"),title=document.createElement("b"),small=document.createElement("small");title.textContent=name;small.textContent="السعر والتفاصيل يتم تأكيدهما من المكتبة";info.append(title,small);const controls=document.createElement("div");controls.className="qty";const minus=document.createElement("button"),qty=document.createElement("b"),plus=document.createElement("button");minus.textContent="−";qty.textContent=cart[name];plus.textContent="+";minus.onclick=()=>window.changeQty(name,-1);plus.onclick=()=>window.changeQty(name,1);controls.append(minus,qty,plus);row.append(info,controls);host.appendChild(row);});}
+
 function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);$("cartCount").textContent=count;$("itemsTotal").textContent=count;$("pageItemsTotal").textContent=count;makeCartRows($("cartItems"));makeCartRows($("cartPageItems"));}
 window.openCart=()=>$("cartOverlay").classList.add("show");window.closeCart=()=>$("cartOverlay").classList.remove("show");window.overlayClick=e=>{if(e.target.id==="cartOverlay")window.closeCart();};
-window.sendOrder=async()=>{const names=Object.keys(cart);if(!names.length)return alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");if(!currentUser){alert("لازم تسجل الدخول أو تنشئ حساب قبل إرسال الطلب.");window.closeCart();showPage("accountPage");return;}const customer=$("customerName").value.trim(),address=$("customerAddress").value.trim(),phone=$("customerPhone").value.trim();if(!customer||!address)return alert("من فضلك اكتب اسمك وعنوان التوصيل.");const items=names.map(name=>({name,quantity:cart[name]})),button=document.querySelector(".checkout .btn");button.disabled=true;button.textContent="جاري حفظ الطلب...";try{const saved=await addDoc(collection(db,"orders"),{userId:currentUser.uid,customerName:customer,email:currentUser.email||"",address,phone,items,deliveryFee:DELIVERY_FEE,status:"new",createdAt:serverTimestamp()});let message=`أهلاً مكتبة التوأم ❤️\nطلب جديد رقم: ${saved.id}\n\n`;items.forEach(i=>message+=`• ${i.name} — الكمية: ${i.quantity}\n`);message+=`\nالاسم: ${customer}\nالعنوان: ${address}\n`;if(phone)message+=`رقم الموبايل: ${phone}\n`;message+=`التوصيل داخل أبيس: ${DELIVERY_FEE} جنيه\nتم تسجيل الطلب على الموقع. من فضلك أكدوا الأسعار والإجمالي النهائي.`;Object.keys(cart).forEach(k=>delete cart[k]);updateCart();$("customerName").value=$("customerAddress").value=$("customerPhone").value="";window.closeCart();alert("تم حفظ طلبك بنجاح ❤️ سيتم فتح واتساب لإرسال التفاصيل للمكتبة.");window.location.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);}catch(e){console.error(e);alert("لم نتمكن من حفظ الطلب. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.\n"+e.message);}finally{button.disabled=false;button.textContent="حفظ الطلب وإرساله على واتساب 📲";}};
-function filterProducts(){const term=$("search").value.trim().toLowerCase();let shown=0;document.querySelectorAll(".product").forEach(p=>{const ok=(activeCategory==="الكل"||p.dataset.category===activeCategory)&&(p.dataset.name.toLowerCase().includes(term)||p.textContent.toLowerCase().includes(term));p.style.display=ok?"":"none";if(ok)shown++;});$("noResults").hidden=shown!==0;$("productsSubtitle").textContent=activeCategory==="الكل"?"اختار المنتج أو الخدمة واضفها للسلة":"القسم المختار: "+activeCategory;}
-$("search").addEventListener("input",filterProducts);document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));filterProducts();showPage("productsPage");}));
 
-async function loadAnnouncements(){const area=$("announcementsArea");try{const snap=await getDocs(collection(db,"announcements"));announcements=[];snap.forEach(d=>{const a=d.data();if(a.active!==false)announcements.push(a);});announcements.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));if(!announcements.length){area.hidden=true;return;}area.hidden=false;announcementIndex=0;renderAnnouncement();if(announcementTimer)clearInterval(announcementTimer);if(announcements.length>1)announcementTimer=setInterval(()=>{announcementIndex=(announcementIndex+1)%announcements.length;renderAnnouncement();},5000);}catch(e){console.warn("تعذر تحميل الإعلانات:",e);area.hidden=true;}}
-function renderAnnouncement(){const a=announcements[announcementIndex];if(!a)return;const content=$("announcementContent"),dots=$("announcementDots");content.replaceChildren();const card=document.createElement("div");card.className="announcement-card";const h=document.createElement("h3");h.textContent=a.title||"إعلان جديد";const p=document.createElement("p");p.textContent=a.details||"";card.append(h,p);if(a.discount){const badge=document.createElement("span");badge.className="announcement-discount";badge.textContent=a.discount;card.appendChild(badge);}content.appendChild(card);dots.replaceChildren();announcements.forEach((_,i)=>{const dot=document.createElement("i");if(i===announcementIndex)dot.className="active";dots.appendChild(dot);});}
-$("year").textContent=new Date().getFullYear();updateCart();loadAnnouncements();
+window.sendOrder=async()=>{const names=Object.keys(cart);if(!names.length)return alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");if(!currentUser){alert("لازم تسجل الدخول أو تنشئ حساب قبل إرسال الطلب.");window.closeCart();showPage("accountPage");return;}const customer=$("customerName").value.trim(),address=$("customerAddress").value.trim(),phone=$("customerPhone").value.trim();if(!customer||!address)return alert("من فضلك اكتب اسمك وعنوان التوصيل.");const items=names.map(name=>({name,quantity:cart[name]})),button=document.querySelector(".checkout .btn");button.disabled=true;button.textContent="جاري حفظ الطلب...";try{const saved=await addDoc(collection(db,"orders"),{userId:currentUser.uid,customerName:customer,email:currentUser.email||"",address,phone,items,deliveryFee:DELIVERY_FEE,status:"new",createdAt:serverTimestamp()});let message=`أهلاً مكتبة التوأم ❤️\nطلب جديد رقم: ${saved.id}\n\n`;items.forEach(i=>message+=`• ${i.name} — الكمية: ${i.quantity}\n`);message+=`\nالاسم: ${customer}\nالعنوان: ${address}\n`;if(phone)message+=`رقم الموبايل: ${phone}\n`;message+=`التوصيل داخل أبيس: ${DELIVERY_FEE} جنيه\nتم تسجيل الطلب على الموقع. من فضلك أكدوا الأسعار والإجمالي النهائي.`;Object.keys(cart).forEach(k=>delete cart[k]);updateCart();$("customerName").value=$("customerAddress").value=$("customerPhone").value="";window.closeCart();alert("تم حفظ طلبك بنجاح ❤️ سيتم فتح واتساب لإرسال التفاصيل للمكتبة.");window.location.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);}catch(e){console.error(e);alert("لم نتمكن من حفظ الطلب. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.\n"+e.message);}finally{button.disabled=false;button.textContent="حفظ الطلب وإرساله على واتساب 📲";}};
+
+/* توحيد أسماء الأقسام بين لوحة الإدارة وصفحة الزوار */
+function normalizeCategory(category){
+const aliases={
+"مستلزمات عيد الميلاد":"عيد الميلاد",
+"عيد الميلاد":"عيد الميلاد",
+"تصوير الأوراق والمستندات":"تصوير مستندات",
+"تصوير مستندات":"تصوير مستندات",
+"صيانة أجهزة الكمبيوتر والمحمول":"صيانة أجهزة",
+"صيانة أجهزة":"صيانة أجهزة"
+};
+return aliases[category]||category||"أدوات مكتبية";
+}
+
+/* عرض المنتجات المحفوظة في Firestore */
+function renderProducts(products){
+const grid=$("productGrid");
+grid.replaceChildren();
+products.forEach(product=>{
+const card=document.createElement("div");
+card.className="product";
+const category=normalizeCategory(product.category);
+card.dataset.category=category;
+card.dataset.name=((product.name||"")+" "+(product.description||"")+" "+category).toLowerCase();
+
+const imageBox=document.createElement("div");
+imageBox.className="product-image";
+if(product.imageUrl){
+const img=document.createElement("img");
+img.src=product.imageUrl;
+img.alt=product.name||"صورة المنتج";
+img.loading="lazy";
+img.onerror=()=>{imageBox.replaceChildren();imageBox.textContent=product.emoji||"📦";};
+imageBox.appendChild(img);
+}else{
+imageBox.textContent=product.emoji||"📦";
+}
+
+const title=document.createElement("h3");
+title.textContent=product.name||"منتج من المكتبة";
+
+const description=document.createElement("p");
+description.textContent=product.description||category;
+
+const bottom=document.createElement("div");
+bottom.className="product-bottom";
+
+const price=document.createElement("span");
+price.className="price";
+price.textContent=product.price!==undefined&&product.price!==null&&String(product.price).trim()!==""
+?String(product.price)+" جنيه"
+:"اسأل عن السعر";
+
+const add=document.createElement("button");
+add.className="add-btn";
+add.textContent="أضف +";
+add.addEventListener("click",()=>window.addToCart(product.name||"منتج من المكتبة"));
+
+bottom.append(price,add);
+card.append(imageBox,title,description,bottom);
+grid.appendChild(card);
+});
+filterProducts();
+}
+
+async function loadProducts(){
+const grid=$("productGrid");
+grid.innerHTML='<p class="empty">جاري تحميل منتجات المكتبة...</p>';
+try{
+const snap=await getDocs(collection(db,"products"));
+storeProducts=[];
+snap.forEach(d=>{
+const p={id:d.id,...d.data()};
+if(p.active!==false)storeProducts.push(p);
+});
+storeProducts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+if(storeProducts.length){
+renderProducts(storeProducts);
+}else{
+grid.innerHTML='<p class="empty">لا توجد منتجات مضافة حاليًا. تابعونا، هنضيف منتجات جديدة قريبًا 💜</p>';
+$("noResults").hidden=true;
+}
+}catch(e){
+console.error("تعذر تحميل المنتجات:",e);
+grid.innerHTML='<p class="empty">تعذر تحميل المنتجات حاليًا. حاول تحديث الصفحة.</p>';
+}
+}
+
+function filterProducts(){
+const term=$("search").value.trim().toLowerCase();
+let shown=0;
+document.querySelectorAll("#productGrid .product").forEach(p=>{
+const ok=(activeCategory==="الكل"||p.dataset.category===activeCategory)&&(p.dataset.name.includes(term)||p.textContent.toLowerCase().includes(term));
+p.style.display=ok?"":"none";
+if(ok)shown++;
+});
+$("noResults").hidden=shown!==0;
+$("productsSubtitle").textContent=activeCategory==="الكل"?"اختار المنتج أو الخدمة واضفها للسلة":"القسم المختار: "+activeCategory;
+}
+
+$("search").addEventListener("input",filterProducts);
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{
+activeCategory=b.dataset.category;
+document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));
+filterProducts();
+showPage("productsPage");
+}));
+
+/* تحميل الإعلانات وصورها من Firestore */
+async function loadAnnouncements(){
+const area=$("announcementsArea");
+try{
+const snap=await getDocs(collection(db,"announcements"));
+announcements=[];
+snap.forEach(d=>{
+const a=d.data();
+if(a.active!==false)announcements.push(a);
+});
+announcements.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+if(!announcements.length){area.hidden=true;return;}
+area.hidden=false;
+announcementIndex=0;
+renderAnnouncement();
+if(announcementTimer)clearInterval(announcementTimer);
+if(announcements.length>1)announcementTimer=setInterval(()=>{
+announcementIndex=(announcementIndex+1)%announcements.length;
+renderAnnouncement();
+},5000);
+}catch(e){console.warn("تعذر تحميل الإعلانات:",e);area.hidden=true;}
+}
+
+function renderAnnouncement(){
+const a=announcements[announcementIndex];
+if(!a)return;
+const content=$("announcementContent"),dots=$("announcementDots");
+content.replaceChildren();
+const card=document.createElement("div");
+card.className="announcement-card";
+const h=document.createElement("h3");
+h.textContent=a.title||"إعلان جديد";
+const p=document.createElement("p");
+p.textContent=a.details||"";
+card.append(h,p);
+if(a.imageUrl){
+const img=document.createElement("img");
+img.className="announcement-image";
+img.src=a.imageUrl;
+img.alt=a.title||"إعلان مكتبة التوأم";
+img.loading="lazy";
+card.appendChild(img);
+}
+if(a.discount){
+const badge=document.createElement("span");
+badge.className="announcement-discount";
+badge.textContent=a.discount;
+card.appendChild(badge);
+}
+content.appendChild(card);
+dots.replaceChildren();
+announcements.forEach((_,i)=>{
+const dot=document.createElement("i");
+if(i===announcementIndex)dot.className="active";
+dots.appendChild(dot);
+});
+}
+
+$("year").textContent=new Date().getFullYear();
+updateCart();
+loadProducts();
+loadAnnouncements();
 </script>
-<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));}</script>
+<script>
+if("serviceWorker"in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+});
+}
+</script>
 </body>
 </html>

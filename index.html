@@ -7,6 +7,7 @@
 <meta name="description" content="مكتبة التوأم - أبيس الإسكندرية">
 <link rel="manifest" href="./manifest.json">
 <title>مكتبة التوأم | الموقع الرسمي</title>
+
 <style>
 :root{--purple:#713cf4;--pink:#f34eaa;--ink:#25213a;--muted:#817b91;--line:#eee8fa;--bg:#f8f6fc}
 *{box-sizing:border-box}
@@ -110,52 +111,111 @@ footer p{color:#c9c1dc}
 #recaptcha-container{margin:10px 0;min-height:10px;overflow:hidden}
 .auth-note{font-size:11px;color:var(--muted);margin:5px 0}
 [hidden]{display:none!important}
-@media(min-width:650px){.quick-grid{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(3,1fr)}.hero{padding:38px}.hero h1{font-size:37px}}
+@media(min-width:650px){
+ .quick-grid{grid-template-columns:repeat(4,1fr)}
+ .categories{grid-template-columns:repeat(4,1fr)}
+ .products{grid-template-columns:repeat(3,1fr)}
+ .hero{padding:38px}
+ .hero h1{font-size:37px}
+}
 </style>
 </head>
+
 <body>
 <div class="top">🚚 توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس</div>
-<header><div class="header-inner"><div class="brand"><span class="logo">📚</span><span>مكتبة التوأم</span></div><a class="header-wa" href="https://wa.me/201229278210" target="_blank" rel="noopener">واتساب 💬</a></div></header>
+
+<header>
+<div class="header-inner">
+ <div class="brand"><span class="logo">📚</span><span>مكتبة التوأم</span></div>
+ <a class="header-wa" href="https://wa.me/201229278210" target="_blank" rel="noopener">واتساب 💬</a>
+</div>
+</header>
 
 <section class="page active" id="homePage">
-<div class="hero"><span class="tag">✨ أهلاً بيك في مكتبة التوأم</span><h1>كل اللي محتاجه...<br>هتلاقيه عندنا 💜</h1><p>أدوات مدرسية ومكتبية وكتب وهدايا وخدمات متنوعة. اختار اللي محتاجه واطلب بسهولة.</p><div class="hero-art">🎒 ✏️ 📚 🎁</div><div class="actions"><button class="btn btn-yellow" onclick="showPage('categoriesPage')">🛍️ ابدأ التسوق</button><a class="btn btn-light" href="https://wa.me/201229278210" target="_blank">كلمنا 💬</a></div></div>
-<div id="announcementsArea" class="announcements" hidden aria-live="polite"><div class="announcement-label">📢 إعلانات وعروض مكتبة التوأم</div><div id="announcementContent"></div><div id="announcementDots" class="announcement-dots"></div></div>
-<div class="section-title" style="margin-top:22px"><h2>🌟 اختار اللي بتدور عليه</h2><p>كل أقسام المكتبة في مكان واحد</p></div>
-<div class="quick-grid">
-<button class="quick" onclick="openCategory('كتب تأسيس')"><span>🔤</span>كتب التأسيس<small>تعليم وقراءة وكتابة</small></button>
-<button class="quick" onclick="openCategory('كتب دراسية')"><span>📚</span>الكتب الدراسية<small>جميع الصفوف</small></button>
-<button class="quick" onclick="openCategory('أدوات كتابة')"><span>✏️</span>أدوات الكتابة<small>أقلام ومستلزمات</small></button>
-<button class="quick" onclick="openCategory('هدايا')"><span>🎁</span>الهدايا<small>مناسبات ومفاجآت</small></button>
+<div class="hero">
+ <span class="tag">✨ أهلاً بيك في مكتبة التوأم</span>
+ <h1>كل اللي محتاجه...<br>هتلاقيه عندنا 💜</h1>
+ <p>أدوات مدرسية ومكتبية وكتب وألعاب وهدايا وخدمات متنوعة. اختار اللي محتاجه واطلب بسهولة.</p>
+ <div class="hero-art">🎒 ✏️ 📚 🎁 🎮</div>
+ <div class="actions">
+  <button class="btn btn-yellow" onclick="showPage('categoriesPage')">🛍️ ابدأ التسوق</button>
+  <a class="btn btn-light" href="https://wa.me/201229278210" target="_blank">كلمنا 💬</a>
+ </div>
 </div>
-<div class="delivery"><h3>🚚 التوصيل لحد باب البيت</h3><p>توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس.</p><button class="btn" onclick="showPage('categoriesPage')">تسوق دلوقتي</button></div>
-<div class="info-card"><h3>📍 عنوان المكتبة</h3><p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p><h3 style="margin-top:12px">📱 تواصل معنا</h3><p>01229278210</p><a class="contact-link" href="https://wa.me/201229278210" target="_blank">افتح محادثة واتساب</a></div>
-<footer><h2>📚 مكتبة التوأم</h2><p>كل اللي محتاجه في مكان واحد 💜</p><p>© <span id="year"></span> مكتبة التوأم — جميع الحقوق محفوظة</p><p><a href="./admin.html" style="color:#fff">دخول الإدارة</a></p></footer>
+
+<div id="announcementsArea" class="announcements" hidden aria-live="polite">
+ <div class="announcement-label">📢 إعلانات وعروض مكتبة التوأم</div>
+ <div id="announcementContent"></div>
+ <div id="announcementDots" class="announcement-dots"></div>
+</div>
+
+<div class="section-title" style="margin-top:22px">
+ <h2>🌟 اختار اللي بتدور عليه</h2>
+ <p>كل أقسام المكتبة في مكان واحد</p>
+</div>
+
+<div class="quick-grid">
+ <button class="quick" onclick="openCategory('كتب تأسيس')"><span>🔤</span>كتب التأسيس<small>تعليم وقراءة وكتابة</small></button>
+ <button class="quick" onclick="openCategory('كتب دراسية')"><span>📚</span>الكتب الدراسية<small>جميع الصفوف</small></button>
+ <button class="quick" onclick="openCategory('أدوات كتابة')"><span>✏️</span>أدوات الكتابة<small>أقلام ومستلزمات</small></button>
+ <button class="quick" onclick="openCategory('هدايا')"><span>🎁</span>الهدايا<small>مناسبات ومفاجآت</small></button>
+ <button class="quick" onclick="openCategory('الألعاب')"><span>🎮</span>الألعاب<small>كل أنواع الألعاب</small></button>
+</div>
+
+<div class="delivery">
+ <h3>🚚 التوصيل لحد باب البيت</h3>
+ <p>توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس.</p>
+ <button class="btn" onclick="showPage('categoriesPage')">تسوق دلوقتي</button>
+</div>
+
+<div class="info-card">
+ <h3>📍 عنوان المكتبة</h3>
+ <p>الإسكندرية، أبيس، القرية الثانية، الميدان، خلف مكتب البريد.</p>
+ <h3 style="margin-top:12px">📱 تواصل معنا</h3>
+ <p>01229278210</p>
+ <a class="contact-link" href="https://wa.me/201229278210" target="_blank">افتح محادثة واتساب</a>
+</div>
+
+<footer>
+ <h2>📚 مكتبة التوأم</h2>
+ <p>كل اللي محتاجه في مكان واحد 💜</p>
+ <p>© <span id="year"></span> مكتبة التوأم — جميع الحقوق محفوظة</p>
+ <p><a href="./admin.html" style="color:#fff">دخول الإدارة</a></p>
+</footer>
 </section>
 
 <section class="page" id="categoriesPage">
-<div class="section-title"><h2>🌟 أقسام المكتبة</h2><p>اختار القسم علشان تشوف المنتجات والخدمات</p></div>
+<div class="section-title">
+ <h2>🌟 أقسام المكتبة</h2>
+ <p>اختار القسم علشان تشوف المنتجات والخدمات</p>
+</div>
+
 <div class="categories" id="categoryGrid">
-<button class="category active" data-category="الكل"><span>🛍️</span>كل المنتجات والخدمات</button>
-<button class="category" data-category="أدوات كتابة"><span>✏️</span>أدوات كتابة</button>
-<button class="category" data-category="كشاكيل ودفاتر"><span>📒</span>كشاكيل ودفاتر</button>
-<button class="category" data-category="ألوان ورسم"><span>🎨</span>ألوان ورسم</button>
-<button class="category" data-category="أدوات هندسية"><span>📐</span>أدوات هندسية</button>
-<button class="category" data-category="مستلزمات مدرسية"><span>🎒</span>مستلزمات مدرسية</button>
-<button class="category" data-category="أدوات مكتبية"><span>📎</span>أدوات مكتبية</button>
-<button class="category" data-category="كتب تأسيس"><span>🔤</span>كتب تأسيس</button>
-<button class="category" data-category="كتب دراسية"><span>📚</span>كتب دراسية جميع الصفوف</button>
-<button class="category" data-category="عيد الميلاد"><span>🎂</span>مستلزمات عيد الميلاد</button>
-<button class="category" data-category="ديكورات عيد الميلاد"><span>🎈</span>ديكورات عيد الميلاد</button>
-<button class="category" data-category="هدايا"><span>🎁</span>الهدايا</button>
-<button class="category" data-category="تصوير مستندات"><span>🖨️</span>تصوير الأوراق والمستندات</button>
-<button class="category" data-category="خدمات إلكترونية"><span>💻</span>الخدمات الإلكترونية</button>
-<button class="category" data-category="إنشاء CV"><span>📄</span>إنشاء CV</button>
-<button class="category" data-category="صيانة أجهزة"><span>🛠️</span>صيانة الكمبيوتر والمحمول</button>
+ <button class="category active" data-category="الكل"><span>🛍️</span>كل المنتجات والخدمات</button>
+ <button class="category" data-category="أدوات كتابة"><span>✏️</span>أدوات كتابة</button>
+ <button class="category" data-category="كشاكيل ودفاتر"><span>📒</span>كشاكيل ودفاتر</button>
+ <button class="category" data-category="ألوان ورسم"><span>🎨</span>ألوان ورسم</button>
+ <button class="category" data-category="أدوات هندسية"><span>📐</span>أدوات هندسية</button>
+ <button class="category" data-category="مستلزمات مدرسية"><span>🎒</span>مستلزمات مدرسية</button>
+ <button class="category" data-category="أدوات مكتبية"><span>📎</span>أدوات مكتبية</button>
+ <button class="category" data-category="كتب تأسيس"><span>🔤</span>كتب تأسيس</button>
+ <button class="category" data-category="كتب دراسية"><span>📚</span>كتب دراسية جميع الصفوف</button>
+ <button class="category" data-category="عيد الميلاد"><span>🎂</span>مستلزمات عيد الميلاد</button>
+ <button class="category" data-category="ديكورات عيد الميلاد"><span>🎈</span>ديكورات عيد الميلاد</button>
+ <button class="category" data-category="هدايا"><span>🎁</span>الهدايا</button>
+ <button class="category" data-category="تصوير مستندات"><span>🖨️</span>تصوير الأوراق والمستندات</button>
+ <button class="category" data-category="خدمات إلكترونية"><span>💻</span>الخدمات الإلكترونية</button>
+ <button class="category" data-category="إنشاء CV"><span>📄</span>إنشاء CV</button>
+ <button class="category" data-category="صيانة أجهزة"><span>🛠️</span>صيانة الكمبيوتر والمحمول</button>
+ <button class="category" data-category="الألعاب"><span>🎮</span>الألعاب</button>
 </div>
 </section>
 
 <section class="page" id="productsPage">
-<div class="section-title"><h2>🛍️ منتجات وخدمات المكتبة</h2><p id="productsSubtitle">اختار المنتج أو الخدمة واضفها للسلة</p></div>
+<div class="section-title">
+ <h2>🛍️ منتجات وخدمات المكتبة</h2>
+ <p id="productsSubtitle">اختار المنتج أو الخدمة واضفها للسلة</p>
+</div>
 <input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة...">
 <div class="products" id="productGrid"></div>
 <p class="empty" id="noResults" hidden>مفيش منتجات أو خدمات مطابقة للبحث.</p>
@@ -163,69 +223,82 @@ footer p{color:#c9c1dc}
 </section>
 
 <section class="page" id="cartPage">
-<div class="section-title"><h2>🛒 سلة مشترياتك</h2><p>راجع المنتجات والخدمات قبل إرسال الطلب</p></div>
-<div class="account-card">
-<div id="cartPageItems"><p class="empty">السلة فارغة حاليًا 💜</p></div>
-<div class="totals">
-<div class="total-line"><span>عدد المنتجات والخدمات</span><b id="pageItemsTotal">0</b></div>
-<div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div>
-<div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات</strong></div>
+<div class="section-title">
+ <h2>🛒 سلة مشترياتك</h2>
+ <p>راجع المنتجات والخدمات قبل إرسال الطلب</p>
 </div>
-<button class="btn" onclick="openCart()">إتمام الطلب 📲</button>
-<button class="btn" style="background:#eee8ff;color:#713cf4" onclick="showPage('categoriesPage')">العودة للتسوق</button>
+<div class="account-card">
+ <div id="cartPageItems"><p class="empty">السلة فارغة حاليًا 💜</p></div>
+ <div class="totals">
+  <div class="total-line"><span>عدد المنتجات والخدمات</span><b id="pageItemsTotal">0</b></div>
+  <div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div>
+  <div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات</strong></div>
+ </div>
+ <button class="btn" onclick="openCart()">إتمام الطلب 📲</button>
+ <button class="btn" style="background:#eee8ff;color:#713cf4" onclick="showPage('categoriesPage')">العودة للتسوق</button>
 </div>
 </section>
 
 <section class="page" id="ordersPage">
-<div class="section-title"><h2>📦 طلباتي</h2><p>تابع طلباتك المسجلة على حسابك</p></div>
+<div class="section-title">
+ <h2>📦 طلباتي</h2>
+ <p>تابع طلباتك المسجلة على حسابك</p>
+</div>
 <div class="account-card">
-<div id="ordersLoginNotice" class="account-status">سجل الدخول أولًا لعرض طلباتك.</div>
-<button class="btn" onclick="trackOrders()">تحديث وعرض طلباتي</button>
-<div id="ordersStatus" aria-live="polite"></div>
+ <div id="ordersLoginNotice" class="account-status">سجل الدخول أولًا لعرض طلباتك.</div>
+ <button class="btn" onclick="trackOrders()">تحديث وعرض طلباتي</button>
+ <div id="ordersStatus" aria-live="polite"></div>
 </div>
 </section>
 
 <section class="page" id="accountPage">
-<div class="section-title"><h2>👤 حسابي</h2><p>سجل الدخول علشان تقدر تحفظ طلباتك وتتابعها</p></div>
+<div class="section-title">
+ <h2>👤 حسابي</h2>
+ <p>سجل الدخول علشان تقدر تحفظ طلباتك وتتابعها</p>
+</div>
+
 <div class="account-card">
-<div class="account-status" id="accountStatus">جاري التحقق من حالة تسجيل الدخول...</div>
+ <div class="account-status" id="accountStatus">جاري التحقق من حالة تسجيل الدخول...</div>
 
-<div id="accountForm">
-<label for="accountEmail">البريد الإلكتروني</label>
-<input id="accountEmail" type="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني">
-<label for="accountPassword">كلمة المرور</label>
-<input id="accountPassword" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
-<div class="account-buttons">
-<button class="btn" onclick="registerAccount()">إنشاء حساب جديد</button>
-<button class="btn" onclick="loginAccount()">تسجيل الدخول</button>
-</div>
+ <div id="accountForm">
+  <label for="accountEmail">البريد الإلكتروني</label>
+  <input id="accountEmail" type="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني">
 
-<div class="auth-divider">أو سجل باستخدام</div>
-<button class="btn google-btn auth-method" id="googleLoginBtn" type="button">🌐 المتابعة باستخدام Google</button>
+  <label for="accountPassword">كلمة المرور</label>
+  <input id="accountPassword" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
 
-<div class="phone-box">
-<strong>📱 الدخول برقم الموبايل</strong>
-<p class="auth-note">اكتب رقم الموبايل المصري، وسنبعتلك كود تحقق في رسالة SMS.</p>
-<label for="phoneNumber">رقم الموبايل</label>
-<input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-<div id="recaptcha-container"></div>
-<button class="btn auth-method" id="sendCodeBtn" type="button">إرسال كود التحقق</button>
-<div id="smsCodeArea" hidden>
-<label for="smsCode">كود التحقق اللي وصلك</label>
-<input id="smsCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="اكتب كود SMS">
-<button class="btn auth-method" id="verifyCodeBtn" type="button">تأكيد الكود وتسجيل الدخول</button>
-<button class="btn auth-method" id="cancelCodeBtn" type="button" style="background:#eee8ff;color:#713cf4">إلغاء</button>
-</div>
-<p id="phoneMessage" class="auth-note" aria-live="polite"></p>
-</div>
-</div>
+  <div class="account-buttons">
+   <button class="btn" onclick="registerAccount()">إنشاء حساب جديد</button>
+   <button class="btn" onclick="loginAccount()">تسجيل الدخول</button>
+  </div>
 
-<div id="loggedInControls" hidden>
-<p class="hint">تقدر دلوقتي تتابع طلباتك وتطلب من المكتبة.</p>
-<button class="btn" onclick="logoutAccount()">تسجيل الخروج</button>
-<button class="btn" style="background:#eee8ff;color:#713cf4" onclick="showPage('ordersPage');trackOrders()">عرض طلباتي</button>
-</div>
-<p class="hint">بيانات حسابك تستخدم لحفظ طلباتك ومتابعتها.</p>
+  <div class="auth-divider">أو سجل باستخدام</div>
+  <button class="btn google-btn auth-method" id="googleLoginBtn" type="button">🌐 المتابعة باستخدام Google</button>
+
+  <div class="phone-box">
+   <strong>📱 الدخول برقم الموبايل</strong>
+   <p class="auth-note">اكتب رقم الموبايل المصري، وسنبعتلك كود تحقق في رسالة SMS.</p>
+   <label for="phoneNumber">رقم الموبايل</label>
+   <input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+   <div id="recaptcha-container"></div>
+   <button class="btn auth-method" id="sendCodeBtn" type="button">إرسال كود التحقق</button>
+
+   <div id="smsCodeArea" hidden>
+    <label for="smsCode">كود التحقق اللي وصلك</label>
+    <input id="smsCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="اكتب كود SMS">
+    <button class="btn auth-method" id="verifyCodeBtn" type="button">تأكيد الكود وتسجيل الدخول</button>
+    <button class="btn auth-method" id="cancelCodeBtn" type="button" style="background:#eee8ff;color:#713cf4">إلغاء</button>
+   </div>
+   <p id="phoneMessage" class="auth-note" aria-live="polite"></p>
+  </div>
+ </div>
+
+ <div id="loggedInControls" hidden>
+  <p class="hint">تقدر دلوقتي تتابع طلباتك وتطلب من المكتبة.</p>
+  <button class="btn" onclick="logoutAccount()">تسجيل الخروج</button>
+  <button class="btn" style="background:#eee8ff;color:#713cf4" onclick="showPage('ordersPage');trackOrders()">عرض طلباتي</button>
+ </div>
+ <p class="hint">بيانات حسابك تستخدم لحفظ طلباتك ومتابعتها.</p>
 </div>
 </section>
 
@@ -236,27 +309,31 @@ footer p{color:#c9c1dc}
 <button class="nav-item" data-page="ordersPage" onclick="showPage('ordersPage')"><span class="nav-icon">📦</span><span>طلباتي</span></button>
 <button class="nav-item" data-page="accountPage" onclick="showPage('accountPage')"><span class="nav-icon">👤</span><span>حسابي</span></button>
 </nav>
+
 <a class="float-wa" href="https://wa.me/201229278210" target="_blank" rel="noopener">💬 واتساب</a>
 
 <div class="overlay" id="cartOverlay" onclick="overlayClick(event)">
 <section class="cart-panel" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
-<div class="cart-head"><h2>🛒 سلة الطلبات</h2><button class="close" onclick="closeCart()">×</button></div>
-<div id="cartItems"><p class="empty">السلة فارغة حاليًا 💜</p></div>
-<div class="totals">
-<div class="total-line"><span>عدد المنتجات والخدمات</span><b id="itemsTotal">0</b></div>
-<div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div>
-<div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات</strong></div>
-</div>
-<div class="checkout">
-<label for="customerName">اسمك</label>
-<input id="customerName" placeholder="اكتب اسمك">
-<label for="customerAddress">عنوان التوصيل</label>
-<input id="customerAddress" placeholder="المنطقة والشارع ورقم البيت">
-<label for="customerPhone">رقم موبايل للتواصل (اختياري)</label>
-<input id="customerPhone" type="tel" placeholder="01xxxxxxxxx">
-<button class="btn" onclick="sendOrder()">حفظ الطلب وإرساله على واتساب 📲</button>
-<p class="hint">يجب تسجيل الدخول قبل إرسال الطلب. الأسعار النهائية تؤكدها المكتبة.</p>
-</div>
+ <div class="cart-head">
+  <h2>🛒 سلة الطلبات</h2>
+  <button class="close" onclick="closeCart()">×</button>
+ </div>
+ <div id="cartItems"><p class="empty">السلة فارغة حاليًا 💜</p></div>
+ <div class="totals">
+  <div class="total-line"><span>عدد المنتجات والخدمات</span><b id="itemsTotal">0</b></div>
+  <div class="total-line"><span>التوصيل داخل أبيس</span><b>20 جنيه</b></div>
+  <div class="total-line"><strong>الإجمالي المبدئي</strong><strong>20 جنيه + أسعار المنتجات</strong></div>
+ </div>
+ <div class="checkout">
+  <label for="customerName">اسمك</label>
+  <input id="customerName" placeholder="اكتب اسمك">
+  <label for="customerAddress">عنوان التوصيل</label>
+  <input id="customerAddress" placeholder="المنطقة والشارع ورقم البيت">
+  <label for="customerPhone">رقم موبايل للتواصل (اختياري)</label>
+  <input id="customerPhone" type="tel" placeholder="01xxxxxxxxx">
+  <button class="btn" onclick="sendOrder()">حفظ الطلب وإرساله على واتساب 📲</button>
+  <p class="hint">يجب تسجيل الدخول قبل إرسال الطلب. الأسعار النهائية تؤكدها المكتبة.</p>
+ </div>
 </section>
 </div>
 
@@ -273,29 +350,51 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const WHATSAPP="201229278210",DELIVERY_FEE=20,cart={};
-let currentUser=null,activeCategory="الكل",announcements=[],announcementIndex=0,announcementTimer=null,storeProducts=[];
-let confirmationResult=null,recaptchaVerifier=null,recaptchaReady=false;
+
+let currentUser=null;
+let activeCategory="الكل";
+let announcements=[];
+let announcementIndex=0;
+let announcementTimer=null;
+let storeProducts=[];
+let confirmationResult=null;
+let recaptchaVerifier=null;
 
 const $=id=>document.getElementById(id);
+
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
 window.showPage=id=>{
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+ document.querySelectorAll(".nav-item").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
  window.scrollTo({top:0,behavior:"smooth"});
 };
 
 window.openCategory=category=>{
- activeCategory=category;
- document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
+ activeCategory=normalizeCategory(category);
+ document.querySelectorAll(".category").forEach(b=>{
+  b.classList.toggle("active",normalizeCategory(b.dataset.category)===activeCategory);
+ });
  $("search").value="";
  filterProducts();
  showPage("productsPage");
 };
 
-function showMessage(id,message){$(id).textContent=message;}
-function credentials(){return{email:$("accountEmail").value.trim(),password:$("accountPassword").value};}
+function showMessage(id,message){
+ $(id).textContent=message;
+}
+
+function credentials(){
+ return{
+  email:$("accountEmail").value.trim(),
+  password:$("accountPassword").value
+ };
+}
 
 function authError(e){
  const m={
@@ -322,21 +421,29 @@ function authError(e){
 
 window.registerAccount=async()=>{
  const{email,password}=credentials();
+
  if(!email||!password)return alert("اكتب البريد الإلكتروني وكلمة المرور.");
  if(password.length<6)return alert("كلمة المرور لازم تكون 6 أحرف على الأقل.");
+
  try{
   await createUserWithEmailAndPassword(auth,email,password);
   alert("تم إنشاء حسابك بنجاح ❤️");
- }catch(e){alert(authError(e));}
+ }catch(e){
+  alert(authError(e));
+ }
 };
 
 window.loginAccount=async()=>{
  const{email,password}=credentials();
+
  if(!email||!password)return alert("اكتب البريد الإلكتروني وكلمة المرور.");
+
  try{
   await signInWithEmailAndPassword(auth,email,password);
   alert("تم تسجيل الدخول بنجاح ❤️");
- }catch(e){alert(authError(e));}
+ }catch(e){
+  alert(authError(e));
+ }
 };
 
 window.logoutAccount=async()=>{
@@ -345,7 +452,9 @@ window.logoutAccount=async()=>{
   showMessage("ordersStatus","");
   resetPhoneLogin();
   alert("تم تسجيل الخروج.");
- }catch(e){alert("تعذر تسجيل الخروج. حاول مرة أخرى.");}
+ }catch(e){
+  alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+ }
 };
 
 /* تسجيل الدخول باستخدام Google */
@@ -353,6 +462,7 @@ $("googleLoginBtn").addEventListener("click",async()=>{
  const button=$("googleLoginBtn");
  button.disabled=true;
  button.textContent="جاري فتح Google...";
+
  try{
   await signInWithPopup(auth,googleProvider);
   alert("تم تسجيل الدخول باستخدام Google بنجاح ❤️");
@@ -368,25 +478,29 @@ $("googleLoginBtn").addEventListener("click",async()=>{
 /* تحويل رقم الموبايل المصري إلى الصيغة الدولية */
 function normalizeEgyptPhone(value){
  let phone=value.replace(/[\s\-()]/g,"");
+
  if(phone.startsWith("+"))return phone;
  if(phone.startsWith("0020"))return "+"+phone.slice(2);
  if(phone.startsWith("20"))return "+"+phone;
  if(/^01[0125]\d{8}$/.test(phone))return "+20"+phone.slice(1);
+
  return phone;
 }
 
 /* تجهيز reCAPTCHA */
 async function setupRecaptcha(){
  if(recaptchaVerifier)return recaptchaVerifier;
+
  $("recaptcha-container").replaceChildren();
+
  recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{
   size:"normal",
-  callback:()=>{recaptchaReady=true;},
+  callback:()=>{},
   "expired-callback":()=>{
-   recaptchaReady=false;
    showMessage("phoneMessage","انتهى التحقق الأمني. اضغط إرسال الكود مرة أخرى.");
   }
  });
+
  await recaptchaVerifier.render();
  return recaptchaVerifier;
 }
@@ -395,6 +509,7 @@ async function setupRecaptcha(){
 $("sendCodeBtn").addEventListener("click",async()=>{
  const raw=$("phoneNumber").value.trim();
  const phone=normalizeEgyptPhone(raw);
+
  if(!/^\+20(10|11|12|15)\d{8}$/.test(phone)){
   showMessage("phoneMessage","اكتب رقم موبايل مصري صحيح مثل 01012345678.");
   return;
@@ -406,18 +521,23 @@ $("sendCodeBtn").addEventListener("click",async()=>{
 
  try{
   const verifier=await setupRecaptcha();
+
   confirmationResult=await signInWithPhoneNumber(auth,phone,verifier);
+
   $("smsCodeArea").hidden=false;
   $("phoneNumber").disabled=true;
+
   showMessage("phoneMessage","تم إرسال كود التحقق إلى "+phone+". اكتب الكود الذي وصلك.");
   $("smsCode").focus();
  }catch(e){
   console.error(e);
   showMessage("phoneMessage",authError(e));
+
   if(recaptchaVerifier){
    try{recaptchaVerifier.clear();}catch(_){}
    recaptchaVerifier=null;
   }
+
   $("recaptcha-container").replaceChildren();
  }finally{
   button.disabled=false;
@@ -427,8 +547,14 @@ $("sendCodeBtn").addEventListener("click",async()=>{
 /* تأكيد كود SMS */
 $("verifyCodeBtn").addEventListener("click",async()=>{
  const code=$("smsCode").value.trim();
- if(!confirmationResult)return showMessage("phoneMessage","اطلب كود التحقق أولًا.");
- if(!/^\d{6}$/.test(code))return showMessage("phoneMessage","اكتب كود التحقق المكوّن من 6 أرقام.");
+
+ if(!confirmationResult){
+  return showMessage("phoneMessage","اطلب كود التحقق أولًا.");
+ }
+
+ if(!/^\d{6}$/.test(code)){
+  return showMessage("phoneMessage","اكتب كود التحقق المكوّن من 6 أرقام.");
+ }
 
  const button=$("verifyCodeBtn");
  button.disabled=true;
@@ -437,6 +563,7 @@ $("verifyCodeBtn").addEventListener("click",async()=>{
  try{
   await confirmationResult.confirm(code);
   confirmationResult=null;
+
   showMessage("phoneMessage","تم تأكيد رقم الموبايل وتسجيل الدخول بنجاح ❤️");
   $("smsCodeArea").hidden=true;
   $("phoneNumber").disabled=false;
@@ -457,10 +584,12 @@ function resetPhoneLogin(){
  $("smsCode").value="";
  $("smsCodeArea").hidden=true;
  showMessage("phoneMessage","");
+
  if(recaptchaVerifier){
   try{recaptchaVerifier.clear();}catch(_){}
   recaptchaVerifier=null;
  }
+
  $("recaptcha-container").replaceChildren();
 }
 
@@ -468,8 +597,10 @@ $("cancelCodeBtn").addEventListener("click",resetPhoneLogin);
 
 onAuthStateChanged(auth,user=>{
  currentUser=user;
+
  if(user){
   const identity=user.email||user.phoneNumber||user.displayName||"حسابك";
+
   showMessage("accountStatus","أنت مسجل الدخول بنجاح: "+identity);
   $("accountForm").hidden=true;
   $("loggedInControls").hidden=false;
@@ -489,35 +620,56 @@ window.trackOrders=async()=>{
   showPage("accountPage");
   return;
  }
+
  showMessage("ordersStatus","جاري تحميل طلباتك...");
+
  try{
-  const result=await getDocs(query(collection(db,"orders"),where("userId","==",currentUser.uid)));
+  const result=await getDocs(
+   query(collection(db,"orders"),where("userId","==",currentUser.uid))
+  );
+
   const orders=[];
-  result.forEach(d=>orders.push({id:d.id,...d.data()}));
+
+  result.forEach(d=>{
+   orders.push({id:d.id,...d.data()});
+  });
+
   orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
   const host=$("ordersStatus");
   host.replaceChildren();
+
   if(!orders.length){
    showMessage("ordersStatus","لا توجد طلبات مسجلة في حسابك حتى الآن.");
    return;
   }
+
   const h=document.createElement("h3");
   h.textContent="📦 طلباتك";
   host.appendChild(h);
+
   orders.forEach(o=>{
    const card=document.createElement("div");
    card.className="order-card";
+
    const heading=document.createElement("h3");
    heading.textContent="طلب رقم: "+o.id;
+
    const status=document.createElement("p");
    status.textContent="حالة الطلب: "+statusText(o.status);
    status.className=o.status==="new"?"status-new":"status-other";
+
    const items=document.createElement("p");
    items.textContent="المنتجات: "+(o.items||[]).map(i=>i.name+" × "+i.quantity).join("، ");
+
    const address=document.createElement("p");
    address.textContent="العنوان: "+(o.address||"");
+
    const date=document.createElement("p");
-   date.textContent=o.createdAt?.seconds?"تاريخ الطلب: "+new Date(o.createdAt.seconds*1000).toLocaleString("ar-EG"):"تاريخ الطلب: جاري تسجيله";
+   date.textContent=o.createdAt?.seconds
+    ?"تاريخ الطلب: "+new Date(o.createdAt.seconds*1000).toLocaleString("ar-EG")
+    :"تاريخ الطلب: جاري تسجيله";
+
    card.append(heading,status,items,address,date);
    host.appendChild(card);
   });
@@ -528,7 +680,13 @@ window.trackOrders=async()=>{
 };
 
 function statusText(s){
- return({new:"جديد — تم استلام الطلب",preparing:"جاري تجهيز الطلب",ready:"الطلب جاهز",delivered:"تم تسليم الطلب",cancelled:"تم إلغاء الطلب"})[s]||"قيد المراجعة";
+ return({
+  new:"جديد — تم استلام الطلب",
+  preparing:"جاري تجهيز الطلب",
+  ready:"الطلب جاهز",
+  delivered:"تم تسليم الطلب",
+  cancelled:"تم إلغاء الطلب"
+ })[s]||"قيد المراجعة";
 }
 
 window.addToCart=name=>{
@@ -545,7 +703,9 @@ window.changeQty=(name,delta)=>{
 
 function makeCartRows(host){
  host.replaceChildren();
+
  const names=Object.keys(cart);
+
  if(!names.length){
   const p=document.createElement("p");
   p.className="empty";
@@ -553,25 +713,34 @@ function makeCartRows(host){
   host.appendChild(p);
   return;
  }
+
  names.forEach(name=>{
   const row=document.createElement("div");
   row.className="cart-row";
+
   const info=document.createElement("div");
   const title=document.createElement("b");
   const small=document.createElement("small");
+
   title.textContent=name;
   small.textContent="السعر والتفاصيل يتم تأكيدهما من المكتبة";
+
   info.append(title,small);
+
   const controls=document.createElement("div");
   controls.className="qty";
+
   const minus=document.createElement("button");
   const qty=document.createElement("b");
   const plus=document.createElement("button");
+
   minus.textContent="−";
   qty.textContent=cart[name];
   plus.textContent="+";
+
   minus.onclick=()=>window.changeQty(name,-1);
   plus.onclick=()=>window.changeQty(name,1);
+
   controls.append(minus,qty,plus);
   row.append(info,controls);
   host.appendChild(row);
@@ -580,32 +749,46 @@ function makeCartRows(host){
 
 function updateCart(){
  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+
  $("cartCount").textContent=count;
  $("itemsTotal").textContent=count;
  $("pageItemsTotal").textContent=count;
+
  makeCartRows($("cartItems"));
  makeCartRows($("cartPageItems"));
 }
 
 window.openCart=()=>$("cartOverlay").classList.add("show");
 window.closeCart=()=>$("cartOverlay").classList.remove("show");
-window.overlayClick=e=>{if(e.target.id==="cartOverlay")window.closeCart();};
+
+window.overlayClick=e=>{
+ if(e.target.id==="cartOverlay")window.closeCart();
+};
 
 window.sendOrder=async()=>{
  const names=Object.keys(cart);
- if(!names.length)return alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");
+
+ if(!names.length){
+  return alert("السلة فارغة. أضف منتجًا أو خدمة الأول.");
+ }
+
  if(!currentUser){
   alert("لازم تسجل الدخول أو تنشئ حساب قبل إرسال الطلب.");
   window.closeCart();
   showPage("accountPage");
   return;
  }
+
  const customer=$("customerName").value.trim();
  const address=$("customerAddress").value.trim();
  const phone=$("customerPhone").value.trim();
- if(!customer||!address)return alert("من فضلك اكتب اسمك وعنوان التوصيل.");
+
+ if(!customer||!address){
+  return alert("من فضلك اكتب اسمك وعنوان التوصيل.");
+ }
 
  const items=names.map(name=>({name,quantity:cart[name]}));
+
  const button=document.querySelector(".checkout .btn");
  button.disabled=true;
  button.textContent="جاري حفظ الطلب...";
@@ -616,24 +799,38 @@ window.sendOrder=async()=>{
    customerName:customer,
    email:currentUser.email||"",
    phone:phone||currentUser.phoneNumber||"",
-   address,items,
+   address,
+   items,
    deliveryFee:DELIVERY_FEE,
    status:"new",
    createdAt:serverTimestamp()
   });
 
   let messageText=`أهلاً مكتبة التوأم ❤️\nطلب جديد رقم: ${saved.id}\n\n`;
-  items.forEach(i=>messageText+=`• ${i.name} — الكمية: ${i.quantity}\n`);
+
+  items.forEach(i=>{
+   messageText+=`• ${i.name} — الكمية: ${i.quantity}\n`;
+  });
+
   messageText+=`\nالاسم: ${customer}\nالعنوان: ${address}\n`;
+
   if(phone)messageText+=`رقم الموبايل: ${phone}\n`;
+
   messageText+=`التوصيل داخل أبيس: ${DELIVERY_FEE} جنيه\nتم تسجيل الطلب على الموقع. من فضلك أكدوا الأسعار والإجمالي النهائي.`;
 
   Object.keys(cart).forEach(k=>delete cart[k]);
   updateCart();
-  $("customerName").value=$("customerAddress").value=$("customerPhone").value="";
+
+  $("customerName").value="";
+  $("customerAddress").value="";
+  $("customerPhone").value="";
+
   window.closeCart();
+
   alert("تم حفظ طلبك بنجاح ❤️ سيتم فتح واتساب لإرسال التفاصيل للمكتبة.");
+
   window.location.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(messageText);
+
  }catch(e){
   console.error(e);
   alert("لم نتمكن من حفظ الطلب. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.\n"+e.message);
@@ -648,11 +845,18 @@ function normalizeCategory(category){
  const aliases={
   "مستلزمات عيد الميلاد":"عيد الميلاد",
   "عيد الميلاد":"عيد الميلاد",
+
   "تصوير الأوراق والمستندات":"تصوير مستندات",
   "تصوير مستندات":"تصوير مستندات",
+
   "صيانة أجهزة الكمبيوتر والمحمول":"صيانة أجهزة",
-  "صيانة أجهزة":"صيانة أجهزة"
+  "صيانة أجهزة":"صيانة أجهزة",
+
+  "العاب":"الألعاب",
+  "ألعاب":"الألعاب",
+  "الألعاب":"الألعاب"
  };
+
  return aliases[category]||category||"أدوات مكتبية";
 }
 
@@ -664,18 +868,26 @@ function renderProducts(products){
  products.forEach(product=>{
   const card=document.createElement("div");
   card.className="product";
+
   const category=normalizeCategory(product.category);
+
   card.dataset.category=category;
   card.dataset.name=((product.name||"")+" "+(product.description||"")+" "+category).toLowerCase();
 
   const imageBox=document.createElement("div");
   imageBox.className="product-image";
+
   if(product.imageUrl){
    const img=document.createElement("img");
    img.src=product.imageUrl;
    img.alt=product.name||"صورة المنتج";
    img.loading="lazy";
-   img.onerror=()=>{imageBox.replaceChildren();imageBox.textContent=product.emoji||"📦";};
+
+   img.onerror=()=>{
+    imageBox.replaceChildren();
+    imageBox.textContent=product.emoji||"📦";
+   };
+
    imageBox.appendChild(img);
   }else{
    imageBox.textContent=product.emoji||"📦";
@@ -683,38 +895,52 @@ function renderProducts(products){
 
   const title=document.createElement("h3");
   title.textContent=product.name||"منتج من المكتبة";
+
   const description=document.createElement("p");
   description.textContent=product.description||category;
+
   const bottom=document.createElement("div");
   bottom.className="product-bottom";
+
   const price=document.createElement("span");
   price.className="price";
+
   price.textContent=product.price!==undefined&&product.price!==null&&String(product.price).trim()!==""
-   ?String(product.price)+" جنيه":"اسأل عن السعر";
+   ?String(product.price)+" جنيه"
+   :"اسأل عن السعر";
 
   const add=document.createElement("button");
   add.className="add-btn";
   add.textContent="أضف +";
-  add.addEventListener("click",()=>window.addToCart(product.name||"منتج من المكتبة"));
+
+  add.addEventListener("click",()=>{
+   window.addToCart(product.name||"منتج من المكتبة");
+  });
 
   bottom.append(price,add);
   card.append(imageBox,title,description,bottom);
   grid.appendChild(card);
  });
+
  filterProducts();
 }
 
 async function loadProducts(){
  const grid=$("productGrid");
  grid.innerHTML='<p class="empty">جاري تحميل منتجات المكتبة...</p>';
+
  try{
   const snap=await getDocs(collection(db,"products"));
+
   storeProducts=[];
+
   snap.forEach(d=>{
    const p={id:d.id,...d.data()};
    if(p.active!==false)storeProducts.push(p);
   });
+
   storeProducts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
   if(storeProducts.length){
    renderProducts(storeProducts);
   }else{
@@ -730,39 +956,68 @@ async function loadProducts(){
 function filterProducts(){
  const term=$("search").value.trim().toLowerCase();
  let shown=0;
+
  document.querySelectorAll("#productGrid .product").forEach(p=>{
-  const ok=(activeCategory==="الكل"||p.dataset.category===activeCategory)&&(p.dataset.name.includes(term)||p.textContent.toLowerCase().includes(term));
+  const ok=
+   (activeCategory==="الكل"||p.dataset.category===activeCategory)&&
+   (p.dataset.name.includes(term)||p.textContent.toLowerCase().includes(term));
+
   p.style.display=ok?"":"none";
+
   if(ok)shown++;
  });
+
  $("noResults").hidden=shown!==0;
- $("productsSubtitle").textContent=activeCategory==="الكل"?"اختار المنتج أو الخدمة واضفها للسلة":"القسم المختار: "+activeCategory;
+
+ $("productsSubtitle").textContent=
+  activeCategory==="الكل"
+   ?"اختار المنتج أو الخدمة واضفها للسلة"
+   :"القسم المختار: "+activeCategory;
 }
 
 $("search").addEventListener("input",filterProducts);
-document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{
- activeCategory=b.dataset.category;
- document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));
- filterProducts();
- showPage("productsPage");
-}));
+
+document.querySelectorAll(".category").forEach(b=>{
+ b.addEventListener("click",()=>{
+  activeCategory=normalizeCategory(b.dataset.category);
+
+  document.querySelectorAll(".category").forEach(x=>{
+   x.classList.toggle("active",normalizeCategory(x.dataset.category)===activeCategory);
+  });
+
+  filterProducts();
+  showPage("productsPage");
+ });
+});
 
 /* تحميل الإعلانات وصورها من Firestore */
 async function loadAnnouncements(){
  const area=$("announcementsArea");
+
  try{
   const snap=await getDocs(collection(db,"announcements"));
+
   announcements=[];
+
   snap.forEach(d=>{
    const a=d.data();
    if(a.active!==false)announcements.push(a);
   });
+
   announcements.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  if(!announcements.length){area.hidden=true;return;}
+
+  if(!announcements.length){
+   area.hidden=true;
+   return;
+  }
+
   area.hidden=false;
   announcementIndex=0;
+
   renderAnnouncement();
+
   if(announcementTimer)clearInterval(announcementTimer);
+
   if(announcements.length>1){
    announcementTimer=setInterval(()=>{
     announcementIndex=(announcementIndex+1)%announcements.length;
@@ -778,16 +1033,23 @@ async function loadAnnouncements(){
 function renderAnnouncement(){
  const a=announcements[announcementIndex];
  if(!a)return;
+
  const content=$("announcementContent");
  const dots=$("announcementDots");
+
  content.replaceChildren();
+
  const card=document.createElement("div");
  card.className="announcement-card";
+
  const h=document.createElement("h3");
  h.textContent=a.title||"إعلان جديد";
+
  const p=document.createElement("p");
  p.textContent=a.details||"";
+
  card.append(h,p);
+
  if(a.imageUrl){
   const img=document.createElement("img");
   img.className="announcement-image";
@@ -796,14 +1058,17 @@ function renderAnnouncement(){
   img.loading="lazy";
   card.appendChild(img);
  }
+
  if(a.discount){
   const badge=document.createElement("span");
   badge.className="announcement-discount";
   badge.textContent=a.discount;
   card.appendChild(badge);
  }
+
  content.appendChild(card);
  dots.replaceChildren();
+
  announcements.forEach((_,i)=>{
   const dot=document.createElement("i");
   if(i===announcementIndex)dot.className="active";
@@ -812,6 +1077,7 @@ function renderAnnouncement(){
 }
 
 $("year").textContent=new Date().getFullYear();
+
 updateCart();
 loadProducts();
 loadAnnouncements();
@@ -824,5 +1090,6 @@ if("serviceWorker"in navigator){
  });
 }
 </script>
+
 </body>
 </html>

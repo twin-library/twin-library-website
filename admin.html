@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -56,8 +55,6 @@ label{font-size:12px;font-weight:bold}
 .item-image{display:block;width:100%;max-height:220px;object-fit:contain;background:#faf8ff;border-radius:10px;margin:8px 0}
 .upload-help{font-size:11px;color:var(--muted);margin:0 0 12px}
 .upload-status{font-size:12px;margin:5px 0 10px;min-height:18px}
-
-/* لوحة المدير الرئيسية */
 .welcome{background:linear-gradient(120deg,#6738ed,#a34ce9,#f34eaa);color:white;border:0}
 .welcome h2{font-size:22px;margin-bottom:3px}
 .welcome p{margin:0;font-size:13px;opacity:.9}
@@ -71,6 +68,14 @@ label{font-size:12px;font-weight:bold}
 .quick-button span{display:block;font-size:22px}
 .quick-button small{display:block;color:var(--muted);font-weight:normal;font-size:11px}
 .dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stock-box{background:#f8f5ff;border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0}
+.stock-number{font-size:23px;font-weight:bold;color:var(--p)}
+.stock-low{color:var(--red);font-weight:bold}
+.stock-good{color:var(--green);font-weight:bold}
+.check-row{display:flex;align-items:center;gap:9px;margin:12px 0;padding:10px;background:#f8f5ff;border-radius:10px}
+.check-row input{width:20px;height:20px;margin:0}
+.check-row label{font-size:13px}
+.note{background:#fff8e8;border:1px solid #f2dfb5;border-radius:10px;padding:11px;font-size:12px;color:#75551a;margin:10px 0}
 @media(min-width:650px){
  .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
  .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -83,12 +88,11 @@ label{font-size:12px;font-weight:bold}
 <header>
 <div class="wrap">
 <h1>📚 لوحة إدارة مكتبة التوأم</h1>
-<p>إدارة المكتبة والمنتجات والطلبات من مكان واحد</p>
+<p>إدارة المكتبة والمنتجات والطلبات والمخزون من مكان واحد</p>
 </div>
 </header>
 
 <main>
-
 <section class="card" id="loginBox">
 <h2>🔐 دخول المدير</h2>
 <label for="email">البريد الإلكتروني</label>
@@ -98,64 +102,34 @@ label{font-size:12px;font-weight:bold}
 <button class="btn" id="loginBtn" type="button">تسجيل الدخول</button>
 <div class="login-divider">أو</div>
 <button class="btn google" id="googleLoginBtn" type="button">
-<span class="google-icon">G</span>
-الدخول باستخدام Google
+<span class="google-icon">G</span> الدخول باستخدام Google
 </button>
 <p id="loginMessage" class="error" aria-live="polite"></p>
 </section>
 
 <section id="adminPanel" class="hidden">
 
-<!-- الصفحة الرئيسية الجديدة -->
 <section class="panel active" id="dashboardPanel">
-
 <div class="card welcome">
 <h2>أهلاً بك في مكتبة التوأم 👋</h2>
 <p>إدارة ومتابعة أعمال المكتبة من مكان واحد.</p>
 </div>
 
 <div class="dashboard-stats">
-<div class="dashboard-stat">
-<span class="symbol">📦</span>
-<span class="number" id="dashOrders">—</span>
-<span class="caption">إجمالي الطلبات</span>
-</div>
-<div class="dashboard-stat">
-<span class="symbol">🔔</span>
-<span class="number" id="dashNewOrders">—</span>
-<span class="caption">الطلبات الجديدة</span>
-</div>
-<div class="dashboard-stat">
-<span class="symbol">🛍️</span>
-<span class="number" id="dashProducts">—</span>
-<span class="caption">المنتجات</span>
-</div>
-<div class="dashboard-stat">
-<span class="symbol">📢</span>
-<span class="number" id="dashAnnouncements">—</span>
-<span class="caption">الإعلانات</span>
-</div>
+<div class="dashboard-stat"><span class="symbol">📦</span><span class="number" id="dashOrders">—</span><span class="caption">إجمالي الطلبات</span></div>
+<div class="dashboard-stat"><span class="symbol">🔔</span><span class="number" id="dashNewOrders">—</span><span class="caption">الطلبات الجديدة</span></div>
+<div class="dashboard-stat"><span class="symbol">🛍️</span><span class="number" id="dashProducts">—</span><span class="caption">المنتجات</span></div>
+<div class="dashboard-stat"><span class="symbol">📢</span><span class="number" id="dashAnnouncements">—</span><span class="caption">الإعلانات</span></div>
+<div class="dashboard-stat"><span class="symbol">📦</span><span class="number" id="dashLowStock">—</span><span class="caption">منتجات قاربت على النفاد</span></div>
 </div>
 
 <div class="card">
 <h2>⚡ الوصول السريع</h2>
 <div class="quick-grid">
-<button class="quick-button" data-go="orders">
-<span>📦</span> الطلبات
-<small>متابعة طلبات العملاء</small>
-</button>
-<button class="quick-button" data-go="products">
-<span>🛍️</span> المنتجات
-<small>إضافة وتعديل المنتجات</small>
-</button>
-<button class="quick-button" data-go="announcements">
-<span>📢</span> الإعلانات
-<small>العروض والخصومات</small>
-</button>
-<button class="quick-button" data-go="products">
-<span>📚</span> إدارة الأقسام
-<small>إدارة منتجات الأقسام</small>
-</button>
+<button class="quick-button" data-go="orders"><span>📦</span> الطلبات<small>متابعة طلبات العملاء</small></button>
+<button class="quick-button" data-go="products"><span>🛍️</span> المنتجات<small>إضافة وتعديل المنتجات</small></button>
+<button class="quick-button" data-go="inventory"><span>📊</span> المخزون<small>الكميات والتوريد والتنبيهات</small></button>
+<button class="quick-button" data-go="announcements"><span>📢</span> الإعلانات<small>العروض والخصومات</small></button>
 </div>
 </div>
 
@@ -166,19 +140,8 @@ label{font-size:12px;font-weight:bold}
 </div>
 <div id="latestOrders" class="muted">جاري تحميل الطلبات...</div>
 </div>
-
-<div class="card">
-<h2>🚀 تطويرات قادمة</h2>
-<div class="quick-grid">
-<div class="quick-button"><span>📊</span> التقارير<small>قريباً</small></div>
-<div class="quick-button"><span>📦</span> المخزون<small>قريباً</small></div>
-<div class="quick-button"><span>🧾</span> الكاشير<small>قريباً</small></div>
-<div class="quick-button"><span>👥</span> العملاء<small>قريباً</small></div>
-</div>
-</div>
 </section>
 
-<!-- إحصائيات مختصرة -->
 <div class="card">
 <div class="stats">
 <div class="stat"><b id="ordersCount">—</b><span class="muted">كل الطلبات</span></div>
@@ -191,6 +154,7 @@ label{font-size:12px;font-weight:bold}
 <button class="tab active" data-tab="dashboard">🏠 الرئيسية</button>
 <button class="tab" data-tab="orders">📦 الطلبات</button>
 <button class="tab" data-tab="products">🛍️ المنتجات</button>
+<button class="tab" data-tab="inventory">📊 المخزون</button>
 <button class="tab" data-tab="announcements">📢 الإعلانات</button>
 </nav>
 
@@ -209,6 +173,7 @@ label{font-size:12px;font-weight:bold}
 <option value="delivered">تم التسليم</option>
 <option value="cancelled">ملغي</option>
 </select>
+<div class="note">تنبيه: خصم المخزون التلقائي من الطلبات لم يتم تفعيله بعد. سنفعّله بعد تحديث الموقع وربط الطلبات بمعرّفات المنتجات.</div>
 <div id="ordersList" class="muted">جاري تحميل الطلبات...</div>
 </div>
 </section>
@@ -257,6 +222,28 @@ label{font-size:12px;font-weight:bold}
 <label for="productDescription">وصف المنتج أو الخدمة</label>
 <textarea id="productDescription" placeholder="اكتب وصفًا مختصرًا"></textarea>
 
+<div class="stock-box">
+<h3 style="margin:0 0 8px;font-size:15px">📦 إعدادات المخزون</h3>
+<div class="check-row">
+<input id="productTrackStock" type="checkbox">
+<label for="productTrackStock">متابعة كمية هذا المنتج في المخزون</label>
+</div>
+<div id="stockProductFields" class="hidden">
+<div class="grid">
+<div>
+<label for="productStockQuantity">الكمية الافتتاحية</label>
+<input id="productStockQuantity" type="number" min="0" step="1" value="0">
+</div>
+<div>
+<label for="productLowThreshold">حد التنبيه عند قرب النفاد</label>
+<input id="productLowThreshold" type="number" min="0" step="1" value="5">
+</div>
+</div>
+<p id="stockEditHint" class="muted">أدخل الكمية الافتتاحية للمنتج عند تفعيل متابعة المخزون لأول مرة.</p>
+</div>
+<p class="muted">الخدمات مثل التصوير والصيانة لا تحتاج متابعة مخزون. فعّل الاختيار للمنتجات المادية فقط.</p>
+</div>
+
 <hr>
 <label for="productImage">📸 صورة المنتج من معرض الموبايل</label>
 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
@@ -277,6 +264,57 @@ label{font-size:12px;font-weight:bold}
 <button class="btn secondary" id="refreshProducts" type="button">تحديث</button>
 </div>
 <div id="productsList" class="muted">جاري تحميل المنتجات...</div>
+</div>
+</section>
+
+<section class="panel" id="inventoryPanel">
+<div class="card">
+<h2>📊 إدارة المخزون</h2>
+<p class="muted">هنا تتابع الكميات وتضيف التوريدات وتسجل المرتجعات اليدوية.</p>
+<div class="dashboard-stats">
+<div class="dashboard-stat"><span class="number" id="inventoryTracked">—</span><span class="caption">منتجات تتم متابعة مخزونها</span></div>
+<div class="dashboard-stat"><span class="number" id="inventoryLow">—</span><span class="caption">منتجات قاربت على النفاد</span></div>
+<div class="dashboard-stat"><span class="number" id="inventoryOut">—</span><span class="caption">منتجات نفدت</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>➕ توريد كمية أو إرجاع يدوي</h2>
+<p class="muted">اختر المنتج واكتب الكمية. الإرجاع اليدوي يزيد المخزون بعد مراجعتك للطلب.</p>
+
+<label for="movementProduct">المنتج</label>
+<select id="movementProduct">
+<option value="">اختر منتجًا</option>
+</select>
+
+<label for="movementType">نوع الحركة</label>
+<select id="movementType">
+<option value="توريد">توريد كمية جديدة</option>
+<option value="إرجاع يدوي">إرجاع كمية يدويًا</option>
+</select>
+
+<label for="movementQuantity">الكمية</label>
+<input id="movementQuantity" type="number" min="1" step="1" placeholder="اكتب الكمية">
+
+<label for="movementReason">السبب أو الملاحظات</label>
+<textarea id="movementReason" placeholder="مثلاً: توريد بضاعة جديدة أو إرجاع طلب ملغي رقم ..."></textarea>
+
+<button class="btn" id="saveMovement" type="button">حفظ حركة المخزون</button>
+<p id="movementMessage" class="muted" aria-live="polite"></p>
+</div>
+
+<div class="card">
+<div class="item-top">
+<h2>⚠️ المنتجات التي تحتاج متابعة</h2>
+<button class="btn secondary" id="refreshInventory" type="button">تحديث</button>
+</div>
+<div id="inventoryList" class="muted">جاري تحميل المخزون...</div>
+</div>
+
+<div class="card">
+<h2>📜 سجل حركات المخزون</h2>
+<p class="muted">آخر 50 حركة مسجلة، مع التاريخ والكمية والسبب.</p>
+<div id="movementsList" class="muted">جاري تحميل سجل الحركات...</div>
 </div>
 </section>
 
@@ -325,40 +363,38 @@ label{font-size:12px;font-weight:bold}
 <button class="btn danger" id="logoutBtn" type="button">تسجيل الخروج</button>
 <p id="globalMessage" class="muted" aria-live="polite"></p>
 </div>
-
 </section>
 </main>
 
 <script type="module">
 import {
- GoogleAuthProvider,
- signInWithPopup,
- linkWithPopup
+ GoogleAuthProvider,signInWithPopup,linkWithPopup
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
- auth,db,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged,
+ runTransaction
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+ auth,db,signInWithEmailAndPassword,signOut,onAuthStateChanged,
  collection,addDoc,getDocs,deleteDoc,doc,updateDoc,serverTimestamp
 } from "./firebase.js";
 
-const ADMIN_UID = "Ec3sRJoRgAg4jbweijMRhH81rgF3";
+const ADMIN_UID="Ec3sRJoRgAg4jbweijMRhH81rgF3";
+const CLOUDINARY_CLOUD_NAME="wgesw25u";
+const CLOUDINARY_UPLOAD_PRESET="twin_library_upload";
 
-const CLOUDINARY_CLOUD_NAME = "wgesw25u";
-const CLOUDINARY_UPLOAD_PRESET = "twin_library_upload";
-
-const $ = id => document.getElementById(id);
-const googleProvider = new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
-let manager = null;
-let ordersCache = [];
-let productsCache = [];
-let announcementsCache = [];
-let productImageUrl = "";
-let announcementImageUrl = "";
+let manager=null;
+let ordersCache=[];
+let productsCache=[];
+let announcementsCache=[];
+let movementsCache=[];
+let productImageUrl="";
+let announcementImageUrl="";
 
 function message(id,text,kind="muted"){
  const el=$(id);
@@ -367,7 +403,7 @@ function message(id,text,kind="muted"){
 }
 
 function requireAdmin(){
- if(!manager || manager.uid!==ADMIN_UID){
+ if(!manager||manager.uid!==ADMIN_UID){
   throw new Error("غير مسموح: حساب المدير فقط.");
  }
 }
@@ -377,36 +413,31 @@ function formatDate(timestamp){
   return timestamp?.seconds
    ?new Date(timestamp.seconds*1000).toLocaleString("ar-EG")
    :"—";
- }catch{
-  return "—";
- }
+ }catch{return "—";}
 }
 
 function statusLabel(status){
  return ({
-  new:"جديد",
-  preparing:"جاري التجهيز",
-  ready:"جاهز",
-  delivered:"تم التسليم",
-  cancelled:"ملغي"
+  new:"جديد",preparing:"جاري التجهيز",ready:"جاهز",
+  delivered:"تم التسليم",cancelled:"ملغي"
  })[status]||"قيد المراجعة";
+}
+
+function isTracked(p){
+ return p.trackStock===true&&Number.isFinite(Number(p.stockQuantity));
+}
+
+function isLowStock(p){
+ return isTracked(p)&&Number(p.stockQuantity)<=Number(p.lowStockThreshold??5);
 }
 
 // رفع الصور إلى Cloudinary
 async function uploadImage(file,statusId){
  requireAdmin();
- if(!file) return "";
-
+ if(!file)return "";
  const allowedTypes=["image/jpeg","image/png","image/webp"];
-
- if(!allowedTypes.includes(file.type)){
-  throw new Error("اختار صورة JPG أو PNG أو WEBP فقط.");
- }
-
- if(file.size>5*1024*1024){
-  throw new Error("حجم الصورة أكبر من 5 ميجابايت. اختار صورة أصغر.");
- }
-
+ if(!allowedTypes.includes(file.type))throw new Error("اختار صورة JPG أو PNG أو WEBP فقط.");
+ if(file.size>5*1024*1024)throw new Error("حجم الصورة أكبر من 5 ميجابايت.");
  message(statusId,"جاري رفع الصورة... انتظر حتى يكتمل الرفع.","muted");
 
  const formData=new FormData();
@@ -417,14 +448,12 @@ async function uploadImage(file,statusId){
   `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
   {method:"POST",body:formData}
  );
-
  const result=await response.json();
 
- if(!response.ok || !result.secure_url){
+ if(!response.ok||!result.secure_url){
   console.error("Cloudinary upload error:",result);
-  throw new Error(result.error?.message || "فشل رفع الصورة. راجع إعدادات Cloudinary.");
+  throw new Error(result.error?.message||"فشل رفع الصورة. راجع إعدادات Cloudinary.");
  }
-
  message(statusId,"تم رفع الصورة بنجاح ✅","success");
  return result.secure_url;
 }
@@ -433,27 +462,22 @@ function setupImagePreview(inputId,previewId,statusId){
  $(inputId).addEventListener("change",()=>{
   const file=$(inputId).files[0];
   const preview=$(previewId);
-
   preview.style.display="none";
   preview.removeAttribute("src");
   message(statusId,"");
-
-  if(!file) return;
+  if(!file)return;
 
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
    alert("اختار صورة JPG أو PNG أو WEBP فقط.");
    $(inputId).value="";
    return;
   }
-
   if(file.size>5*1024*1024){
    alert("حجم الصورة أكبر من 5 ميجابايت.");
    $(inputId).value="";
    return;
   }
-
-  const localUrl=URL.createObjectURL(file);
-  preview.src=localUrl;
+  preview.src=URL.createObjectURL(file);
   preview.style.display="block";
  });
 }
@@ -461,7 +485,6 @@ function setupImagePreview(inputId,previewId,statusId){
 setupImagePreview("productImage","productPreview","productUploadStatus");
 setupImagePreview("announcementImage","announcementPreview","announcementUploadStatus");
 
-// التنقل بين الأقسام
 function openTab(tabName){
  document.querySelectorAll(".tab").forEach(b=>
   b.classList.toggle("active",b.dataset.tab===tabName)
@@ -472,9 +495,7 @@ function openTab(tabName){
 }
 
 document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>{
-  openTab(button.dataset.tab);
- });
+ button.addEventListener("click",()=>openTab(button.dataset.tab));
 });
 
 document.querySelectorAll("[data-go]").forEach(button=>{
@@ -489,17 +510,13 @@ $("loginBtn").addEventListener("click",async()=>{
  message("loginMessage","");
  const email=$("email").value.trim();
  const password=$("password").value;
-
- if(!email || !password){
+ if(!email||!password){
   message("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.","error");
   return;
  }
-
  $("loginBtn").disabled=true;
-
  try{
   const result=await signInWithEmailAndPassword(auth,email,password);
-
   if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
    message("loginMessage","هذا الحساب غير مُعرّف كحساب المدير.","error");
@@ -507,75 +524,60 @@ $("loginBtn").addEventListener("click",async()=>{
  }catch(e){
   console.error(e);
   message("loginMessage","تعذر تسجيل الدخول. راجع البيانات واتصال الإنترنت.","error");
- }finally{
-  $("loginBtn").disabled=false;
- }
+ }finally{$("loginBtn").disabled=false;}
 });
 
 $("googleLoginBtn").addEventListener("click",async()=>{
  message("loginMessage","");
  $("googleLoginBtn").disabled=true;
-
  try{
   const result=await signInWithPopup(auth,googleProvider);
-
   if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
    message("loginMessage","حساب Google هذا غير مربوط بحساب المدير. سجل بالإيميل أولاً واربط حساب Google.","error");
   }
  }catch(e){
   console.error(e);
-
   if(e.code==="auth/account-exists-with-different-credential"){
-   message("loginMessage","هذا البريد مرتبط بطريقة دخول أخرى. سجل بالإيميل وكلمة المرور أولاً ثم اضغط ربط حساب Google داخل لوحة الإدارة.","error");
+   message("loginMessage","هذا البريد مرتبط بطريقة دخول أخرى. سجل بالإيميل أولاً ثم اربط Google.","error");
   }else if(e.code==="auth/popup-closed-by-user"){
    message("loginMessage","تم إغلاق نافذة Google قبل إتمام الدخول.","error");
   }else{
-   message("loginMessage","تعذر الدخول باستخدام Google. تأكد من إعداد تسجيل Google في Firebase.","error");
+   message("loginMessage","تعذر الدخول باستخدام Google. تأكد من إعداد Firebase.","error");
   }
- }finally{
-  $("googleLoginBtn").disabled=false;
- }
+ }finally{$("googleLoginBtn").disabled=false;}
 });
 
 $("linkGoogleBtn").addEventListener("click",async()=>{
  message("linkMessage","");
-
  try{
   requireAdmin();
   $("linkGoogleBtn").disabled=true;
-
   const result=await linkWithPopup(auth.currentUser,googleProvider);
-
   message("linkMessage","تم ربط Google بحساب المدير بنجاح.","success");
   console.log("Google linked:",result.user.uid);
  }catch(e){
   console.error(e);
-
   if(e.code==="auth/provider-already-linked"){
    message("linkMessage","حساب Google مربوط بالفعل.","success");
-  }else if(e.code==="auth/credential-already-in-use" || e.code==="auth/email-already-in-use"){
-   message("linkMessage","حساب Google مرتبط بحساب آخر. لا يمكن ربطه بهذا الحساب مباشرة.","error");
+  }else if(e.code==="auth/credential-already-in-use"||e.code==="auth/email-already-in-use"){
+   message("linkMessage","حساب Google مرتبط بحساب آخر.","error");
   }else if(e.code==="auth/popup-closed-by-user"){
    message("linkMessage","تم إغلاق نافذة Google.","error");
   }else{
    message("linkMessage","تعذر ربط Google. حاول مرة أخرى.","error");
   }
- }finally{
-  $("linkGoogleBtn").disabled=false;
- }
+ }finally{$("linkGoogleBtn").disabled=false;}
 });
 
 onAuthStateChanged(auth,async user=>{
  manager=user;
- const allowed=!!user && user.uid===ADMIN_UID;
-
+ const allowed=!!user&&user.uid===ADMIN_UID;
  $("loginBox").classList.toggle("hidden",allowed);
  $("adminPanel").classList.toggle("hidden",!allowed);
-
  if(allowed){
   openTab("dashboard");
-  await Promise.all([loadOrders(),loadProducts(),loadAnnouncements()]);
+  await Promise.all([loadOrders(),loadProducts(),loadAnnouncements(),loadMovements()]);
  }else if(user){
   await signOut(auth);
   message("loginMessage","الحساب الحالي ليس حساب المدير.","error");
@@ -583,63 +585,55 @@ onAuthStateChanged(auth,async user=>{
 });
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
-
 $("refreshOrders").addEventListener("click",loadOrders);
 $("refreshProducts").addEventListener("click",loadProducts);
 $("refreshAnnouncements").addEventListener("click",loadAnnouncements);
+$("refreshInventory").addEventListener("click",async()=>{
+ await Promise.all([loadProducts(),loadMovements()]);
+});
 $("dashboardRefresh").addEventListener("click",async()=>{
- await Promise.all([loadOrders(),loadProducts(),loadAnnouncements()]);
+ await Promise.all([loadOrders(),loadProducts(),loadAnnouncements(),loadMovements()]);
 });
 
-// تحديث إحصائيات لوحة المدير
+// لوحة المدير
 function renderDashboard(){
  $("dashOrders").textContent=ordersCache.length;
  $("dashNewOrders").textContent=ordersCache.filter(o=>
-  o.status==="new" || o.status==="جديد" || !o.status
+  o.status==="new"||o.status==="جديد"||!o.status
  ).length;
  $("dashProducts").textContent=productsCache.length;
  $("dashAnnouncements").textContent=announcementsCache.length;
+ $("dashLowStock").textContent=productsCache.filter(isLowStock).length;
 
  const host=$("latestOrders");
  host.replaceChildren();
-
  const latest=ordersCache.slice(0,5);
-
  if(!latest.length){
   host.textContent="لا توجد طلبات حتى الآن.";
   host.className="empty";
   return;
  }
-
  host.className="";
-
  latest.forEach(o=>{
   const box=document.createElement("article");
   box.className="item";
-
   const head=document.createElement("div");
   head.className="item-top";
-
   const title=document.createElement("b");
   title.textContent="طلب #"+o.id;
-
   const pill=document.createElement("span");
   pill.className="pill";
   pill.textContent=statusLabel(o.status);
-
   head.append(title,pill);
-
   const details=document.createElement("p");
   details.textContent=
    "العميل: "+(o.customerName||o.name||"—")+
    "\nالإجمالي: "+(o.total??o.totalPrice??"غير محدد")+
    "\nالتاريخ: "+formatDate(o.createdAt);
-
   const button=document.createElement("button");
   button.className="btn secondary";
   button.textContent="عرض الطلبات";
   button.addEventListener("click",()=>openTab("orders"));
-
   box.append(head,details,button);
   host.appendChild(box);
  });
@@ -649,22 +643,16 @@ function renderDashboard(){
 async function loadOrders(){
  const host=$("ordersList");
  host.textContent="جاري تحميل الطلبات...";
-
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"orders"));
-
   ordersCache=[];
   snap.forEach(d=>ordersCache.push({id:d.id,...d.data()}));
-
-  ordersCache.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
+  ordersCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   $("ordersCount").textContent=ordersCache.length;
-  $("newOrdersCount").textContent=
-   ordersCache.filter(o=>o.status==="new" || o.status==="جديد" || !o.status).length;
-
+  $("newOrdersCount").textContent=ordersCache.filter(o=>
+   o.status==="new"||o.status==="جديد"||!o.status
+  ).length;
   renderOrders();
   renderDashboard();
  }catch(e){
@@ -679,48 +667,37 @@ function renderOrders(){
  const host=$("ordersList");
  host.replaceChildren();
  const filter=$("orderFilter").value;
-
  const list=ordersCache.filter(o=>
-  filter==="all" ||
-  o.status===filter ||
-  (filter==="new" && (!o.status || o.status==="جديد")) ||
-  (filter==="preparing" && o.status==="قيد التجهيز") ||
-  (filter==="delivered" && o.status==="تم التسليم") ||
-  (filter==="cancelled" && o.status==="ملغي")
+  filter==="all"||
+  o.status===filter||
+  (filter==="new"&&(!o.status||o.status==="جديد"))||
+  (filter==="preparing"&&o.status==="قيد التجهيز")||
+  (filter==="delivered"&&o.status==="تم التسليم")||
+  (filter==="cancelled"&&o.status==="ملغي")
  );
-
  if(!list.length){
   host.textContent="لا توجد طلبات في هذا الاختيار.";
   host.className="empty";
   return;
  }
-
  host.className="";
-
  list.forEach(o=>{
   const box=document.createElement("article");
   box.className="item";
-
   const head=document.createElement("div");
   head.className="item-top";
-
   const title=document.createElement("b");
   title.textContent="طلب #"+o.id;
-
   const pill=document.createElement("span");
   pill.className="pill";
   pill.textContent=statusLabel(o.status);
   head.append(title,pill);
 
   const details=document.createElement("p");
-
-  const itemText=Array.isArray(o.items)
-   ?o.items.map(i=>{
-     if(typeof i==="string")return i;
-     return `${i.name||i.title||"منتج"} × ${i.quantity||i.qty||1}`;
-    }).join("، ")
-   :"";
-
+  const itemText=Array.isArray(o.items)?o.items.map(i=>{
+   if(typeof i==="string")return i;
+   return `${i.name||i.title||"منتج"} × ${i.quantity||i.qty||1}`;
+  }).join("، "):"";
   details.textContent=
    `العميل: ${o.customerName||o.name||"—"}\n`+
    `البريد: ${o.email||"—"}\n`+
@@ -732,70 +709,57 @@ function renderOrders(){
 
   const label=document.createElement("label");
   label.textContent="تحديث حالة الطلب";
-
   const select=document.createElement("select");
-
-  [
-   ["new","جديد"],
-   ["preparing","جاري التجهيز"],
-   ["ready","جاهز"],
-   ["delivered","تم التسليم"],
-   ["cancelled","ملغي"]
-  ].forEach(([v,t])=>{
+  [["new","جديد"],["preparing","جاري التجهيز"],["ready","جاهز"],["delivered","تم التسليم"],["cancelled","ملغي"]].forEach(([v,t])=>{
    const op=document.createElement("option");
-   op.value=v;
-   op.textContent=t;
-   select.appendChild(op);
+   op.value=v;op.textContent=t;select.appendChild(op);
   });
-
   const current=o.status||"new";
-  const oldStatusMap={
-   "جديد":"new",
-   "قيد التجهيز":"preparing",
-   "تم التسليم":"delivered",
-   "ملغي":"cancelled"
-  };
+  const oldStatusMap={"جديد":"new","قيد التجهيز":"preparing","تم التسليم":"delivered","ملغي":"cancelled"};
   select.value=oldStatusMap[current]||current;
 
   const save=document.createElement("button");
   save.className="btn";
   save.textContent="حفظ الحالة";
-
   save.addEventListener("click",async()=>{
    try{
     requireAdmin();
     save.disabled=true;
-
     await updateDoc(doc(db,"orders",o.id),{
-     status:select.value,
-     updatedAt:serverTimestamp()
+     status:select.value,updatedAt:serverTimestamp()
     });
-
     message("globalMessage","تم تحديث حالة الطلب.","success");
     await loadOrders();
    }catch(e){
     console.error(e);
     alert("تعذر تحديث الطلب. راجع قواعد Firestore.");
-   }finally{
-    save.disabled=false;
-   }
+   }finally{save.disabled=false;}
   });
-
   box.append(head,details,label,select,save);
   host.appendChild(box);
  });
 }
 
-// المنتجات
-function clearProductForm(){
- ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>{
-  $(id).value="";
- });
+// المنتجات وإعدادات المخزون
+function updateStockFields(){
+ const enabled=$("productTrackStock").checked;
+ $("stockProductFields").classList.toggle("hidden",!enabled);
+}
 
+$("productTrackStock").addEventListener("change",updateStockFields);
+
+function clearProductForm(){
+ ["productId","productName","productPrice","productEmoji","productDescription"].forEach(id=>$(id).value="");
  $("productCategory").selectedIndex=0;
  $("productImage").value="";
  $("productPreview").style.display="none";
  $("productPreview").removeAttribute("src");
+ $("productTrackStock").checked=false;
+ $("productStockQuantity").value="0";
+ $("productLowThreshold").value="5";
+ $("productStockQuantity").disabled=false;
+ $("stockEditHint").textContent="أدخل الكمية الافتتاحية للمنتج عند تفعيل متابعة المخزون لأول مرة.";
+ updateStockFields();
  productImageUrl="";
  message("productUploadStatus","");
  $("productFormTitle").textContent="🛍️ إضافة منتج أو خدمة";
@@ -808,20 +772,30 @@ $("cancelProductEdit").addEventListener("click",clearProductForm);
 $("saveProduct").addEventListener("click",async()=>{
  try{
   requireAdmin();
-
   const id=$("productId").value;
   const name=$("productName").value.trim();
   const category=$("productCategory").value;
   const priceText=$("productPrice").value.trim();
   const price=priceText===""?null:Number(priceText);
+  const trackStock=$("productTrackStock").checked;
+  const openingQty=Number($("productStockQuantity").value);
+  const threshold=Number($("productLowThreshold").value);
 
-  if(!name){
-   alert("اكتب اسم المنتج أو الخدمة.");
+  if(!name){alert("اكتب اسم المنتج أو الخدمة.");return;}
+  if(price!==null&&(!Number.isFinite(price)||price<0)){alert("اكتب سعرًا صحيحًا.");return;}
+  if(trackStock&&(!Number.isInteger(threshold)||threshold<0)){alert("اكتب حد تنبيه صحيحًا.");return;}
+  if(trackStock&&!id&&(!Number.isInteger(openingQty)||openingQty<0)){alert("اكتب كمية افتتاحية صحيحة.");return;}
+
+  const existing=id?productsCache.find(p=>p.id===id):null;
+  if(id&&!existing)throw new Error("لم يتم العثور على المنتج. حدّث القائمة وحاول مرة أخرى.");
+
+  if(id&&existing.trackStock===true&&!trackStock&&Number(existing.stockQuantity||0)>0){
+   alert("لا يمكن إيقاف متابعة المخزون لأن المنتج لديه كمية متبقية. سجّل حركة المخزون أولاً.");
    return;
   }
 
-  if(price!==null && (!Number.isFinite(price)||price<0)){
-   alert("اكتب سعرًا صحيحًا.");
+  if(id&&!existing.trackStock&&trackStock&&(!Number.isInteger(openingQty)||openingQty<0)){
+   alert("اكتب الكمية الافتتاحية بشكل صحيح.");
    return;
   }
 
@@ -829,14 +803,10 @@ $("saveProduct").addEventListener("click",async()=>{
   $("saveProduct").textContent="جاري الحفظ...";
 
   const selectedFile=$("productImage").files[0];
-  if(selectedFile){
-   productImageUrl=await uploadImage(selectedFile,"productUploadStatus");
-  }
+  if(selectedFile)productImageUrl=await uploadImage(selectedFile,"productUploadStatus");
 
   const data={
-   name,
-   category,
-   price,
+   name,category,price,
    emoji:$("productEmoji").value.trim()||"📦",
    description:$("productDescription").value.trim(),
    imageUrl:productImageUrl,
@@ -844,20 +814,72 @@ $("saveProduct").addEventListener("click",async()=>{
    active:true
   };
 
-  if(id){
+  if(!id){
+   data.trackStock=trackStock;
+   if(trackStock){
+    data.stockQuantity=openingQty;
+    data.lowStockThreshold=threshold;
+   }
+   const productRef=doc(collection(db,"products"));
+   await runTransaction(db,async transaction=>{
+    transaction.set(productRef,{...data,createdAt:serverTimestamp()});
+    if(trackStock){
+     const movementRef=doc(collection(db,"inventoryMovements"));
+     transaction.set(movementRef,{
+      productId:productRef.id,
+      productName:name,
+      type:"رصيد افتتاحي",
+      quantity:openingQty,
+      previousQuantity:0,
+      newQuantity:openingQty,
+      reason:"إضافة المنتج لأول مرة",
+      createdAt:serverTimestamp(),
+      createdBy:manager.uid
+     });
+    }
+   });
+   message("globalMessage","تمت إضافة المنتج بنجاح.","success");
+  }else if(existing.trackStock===true){
+   data.trackStock=true;
+   data.stockQuantity=Number(existing.stockQuantity||0);
+   data.lowStockThreshold=trackStock?threshold:Number(existing.lowStockThreshold||5);
+   await updateDoc(doc(db,"products",id),data);
+   message("globalMessage","تم تعديل المنتج مع الحفاظ على كميته الحالية.","success");
+  }else if(trackStock){
+   data.trackStock=true;
+   data.stockQuantity=openingQty;
+   data.lowStockThreshold=threshold;
+   await runTransaction(db,async transaction=>{
+    const productRef=doc(db,"products",id);
+    const snap=await transaction.get(productRef);
+    if(!snap.exists())throw new Error("المنتج غير موجود.");
+    if(snap.data().trackStock===true)throw new Error("تم تفعيل متابعة المخزون لهذا المنتج بالفعل. حدّث الصفحة.");
+    transaction.update(productRef,data);
+    const movementRef=doc(collection(db,"inventoryMovements"));
+    transaction.set(movementRef,{
+     productId:id,
+     productName:name,
+     type:"رصيد افتتاحي",
+     quantity:openingQty,
+     previousQuantity:0,
+     newQuantity:openingQty,
+     reason:"تفعيل متابعة المخزون لأول مرة",
+     createdAt:serverTimestamp(),
+     createdBy:manager.uid
+    });
+   });
+   message("globalMessage","تم تعديل المنتج وتفعيل متابعة المخزون.","success");
+  }else{
+   data.trackStock=false;
    await updateDoc(doc(db,"products",id),data);
    message("globalMessage","تم تعديل المنتج بنجاح.","success");
-  }else{
-   data.createdAt=serverTimestamp();
-   await addDoc(collection(db,"products"),data);
-   message("globalMessage","تمت إضافة المنتج بنجاح.","success");
   }
 
   clearProductForm();
-  await loadProducts();
+  await Promise.all([loadProducts(),loadMovements()]);
  }catch(e){
   console.error(e);
-  alert(e.message||"تعذر حفظ المنتج. راجع اتصال الإنترنت وCloudinary وFirebase.");
+  alert(e.message||"تعذر حفظ المنتج. راجع اتصال الإنترنت وFirebase.");
  }finally{
   $("saveProduct").disabled=false;
   $("saveProduct").textContent=$("productId").value?"حفظ التعديلات":"حفظ المنتج";
@@ -867,20 +889,15 @@ $("saveProduct").addEventListener("click",async()=>{
 async function loadProducts(){
  const host=$("productsList");
  host.textContent="جاري تحميل المنتجات...";
-
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"products"));
-
   productsCache=[];
   snap.forEach(d=>productsCache.push({id:d.id,...d.data()}));
-
-  productsCache.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
+  productsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   $("productsCount").textContent=productsCache.length;
   renderProducts();
+  renderInventory();
   renderDashboard();
  }catch(e){
   console.error(e);
@@ -891,50 +908,38 @@ async function loadProducts(){
 function renderProducts(){
  const host=$("productsList");
  host.replaceChildren();
-
  if(!productsCache.length){
   host.textContent="لا توجد منتجات مضافة حتى الآن.";
   host.className="empty";
   return;
  }
-
  host.className="";
-
  productsCache.forEach(p=>{
   const box=document.createElement("article");
   box.className="item";
-
   if(p.imageUrl){
    const img=document.createElement("img");
    img.className="item-image";
-   img.src=p.imageUrl;
-   img.alt=p.name||"صورة المنتج";
-   img.loading="lazy";
+   img.src=p.imageUrl;img.alt=p.name||"صورة المنتج";img.loading="lazy";
    box.appendChild(img);
   }
-
   const head=document.createElement("div");
   head.className="item-top";
-
   const title=document.createElement("b");
   title.textContent=(p.emoji||"📦")+" "+p.name;
-
   const pill=document.createElement("span");
   pill.className="pill";
   pill.textContent=p.category||"بدون قسم";
   head.append(title,pill);
-
   const desc=document.createElement("p");
   desc.textContent=(p.description||"بدون وصف")+
-   "\nالسعر: "+(p.price==null?"اسأل عن السعر":p.price+" جنيه");
-
+   "\nالسعر: "+(p.price==null?"اسأل عن السعر":p.price+" جنيه")+
+   (isTracked(p)?"\nالمخزون: "+p.stockQuantity+" قطعة":"\nالمخزون: غير محدد / لا تتم متابعته");
   const actions=document.createElement("div");
   actions.className="item-actions";
-
   const edit=document.createElement("button");
   edit.className="btn secondary";
   edit.textContent="تعديل";
-
   edit.addEventListener("click",()=>{
    $("productId").value=p.id;
    $("productName").value=p.name||"";
@@ -942,23 +947,26 @@ function renderProducts(){
    $("productPrice").value=p.price??"";
    $("productEmoji").value=p.emoji||"";
    $("productDescription").value=p.description||"";
-
+   $("productTrackStock").checked=p.trackStock===true;
+   $("productStockQuantity").value=p.stockQuantity??0;
+   $("productLowThreshold").value=p.lowStockThreshold??5;
+   $("productStockQuantity").disabled=p.trackStock===true;
+   $("stockEditHint").textContent=p.trackStock===true
+    ?"الكمية الحالية لا تتغير من هنا. استخدم شاشة المخزون لإضافة الكميات وتسجيل الحركات."
+    :"أدخل الكمية الافتتاحية عند تفعيل متابعة المخزون.";
+   updateStockFields();
    productImageUrl=p.imageUrl||"";
    $("productImage").value="";
    $("productPreview").style.display="none";
    $("productPreview").removeAttribute("src");
-
    if(productImageUrl){
     $("productPreview").src=productImageUrl;
     $("productPreview").style.display="block";
    }
-
    message("productUploadStatus",productImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
-
    $("productFormTitle").textContent="✏️ تعديل المنتج";
    $("saveProduct").textContent="حفظ التعديلات";
    $("cancelProductEdit").classList.remove("hidden");
-
    openTab("products");
    window.scrollTo({top:0,behavior:"smooth"});
   });
@@ -966,10 +974,12 @@ function renderProducts(){
   const del=document.createElement("button");
   del.className="btn danger";
   del.textContent="حذف";
-
   del.addEventListener("click",async()=>{
+   if(isTracked(p)&&Number(p.stockQuantity||0)>0){
+    alert("لا يمكن حذف منتج لديه مخزون متبقٍ. راجع الكمية أولاً.");
+    return;
+   }
    if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;
-
    try{
     requireAdmin();
     await deleteDoc(doc(db,"products",p.id));
@@ -980,19 +990,189 @@ function renderProducts(){
     alert("تعذر حذف المنتج. راجع قواعد Firestore.");
    }
   });
-
   actions.append(edit,del);
   box.append(head,desc,actions);
   host.appendChild(box);
  });
 }
 
+// شاشة المخزون
+function renderInventory(){
+ const tracked=productsCache.filter(isTracked);
+ const low=tracked.filter(isLowStock);
+ const out=tracked.filter(p=>Number(p.stockQuantity)===0);
+
+ $("inventoryTracked").textContent=tracked.length;
+ $("inventoryLow").textContent=low.length;
+ $("inventoryOut").textContent=out.length;
+ $("dashLowStock").textContent=low.length;
+
+ const select=$("movementProduct");
+ const previous=select.value;
+ select.replaceChildren();
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent="اختر منتجًا";
+ select.appendChild(first);
+ tracked.forEach(p=>{
+  const option=document.createElement("option");
+  option.value=p.id;
+  option.textContent=p.name+" — المتاح: "+p.stockQuantity;
+  select.appendChild(option);
+ });
+ if(tracked.some(p=>p.id===previous))select.value=previous;
+
+ const host=$("inventoryList");
+ host.replaceChildren();
+ if(!tracked.length){
+  host.textContent="لا توجد منتجات مفعّل لها متابعة المخزون حتى الآن. فعّل المتابعة من نموذج إضافة أو تعديل المنتج.";
+  host.className="empty";
+  return;
+ }
+ host.className="";
+ tracked.forEach(p=>{
+  const box=document.createElement("article");
+  box.className="item";
+  const head=document.createElement("div");
+  head.className="item-top";
+  const title=document.createElement("b");
+  title.textContent=(p.emoji||"📦")+" "+p.name;
+  const state=document.createElement("span");
+  state.className="pill";
+  state.textContent=Number(p.stockQuantity)===0?"نفد المخزون":isLowStock(p)?"قارب على النفاد":"متوفر";
+  head.append(title,state);
+  const qty=document.createElement("p");
+  qty.innerHTML="";
+  qty.textContent=
+   "الكمية الحالية: "+p.stockQuantity+
+   "\nحد التنبيه: "+(p.lowStockThreshold??5)+
+   "\nالقسم: "+(p.category||"—");
+  if(Number(p.stockQuantity)===0)qty.className="stock-low";
+  else if(isLowStock(p))qty.className="stock-low";
+  else qty.className="stock-good";
+  const button=document.createElement("button");
+  button.className="btn secondary";
+  button.textContent="إضافة كمية";
+  button.addEventListener("click",()=>{
+   $("movementProduct").value=p.id;
+   $("movementType").value="توريد";
+   $("movementQuantity").focus();
+   openTab("inventory");
+   window.scrollTo({top:0,behavior:"smooth"});
+  });
+  box.append(head,qty,button);
+  host.appendChild(box);
+ });
+}
+
+// تسجيل توريد أو إرجاع يدوي
+$("saveMovement").addEventListener("click",async()=>{
+ try{
+  requireAdmin();
+  const productId=$("movementProduct").value;
+  const type=$("movementType").value;
+  const quantity=Number($("movementQuantity").value);
+  const reason=$("movementReason").value.trim();
+
+  if(!productId){alert("اختار المنتج أولاً.");return;}
+  if(!Number.isInteger(quantity)||quantity<=0){alert("اكتب كمية صحيحة أكبر من صفر.");return;}
+  if(!reason){alert("اكتب سبب الحركة أو الملاحظات.");return;}
+
+  const product=productsCache.find(p=>p.id===productId);
+  if(!product||!isTracked(product))throw new Error("المنتج غير موجود أو متابعة مخزونه غير مفعّلة.");
+
+  $("saveMovement").disabled=true;
+  $("saveMovement").textContent="جاري حفظ الحركة...";
+
+  const productRef=doc(db,"products",productId);
+  const movementRef=doc(collection(db,"inventoryMovements"));
+
+  await runTransaction(db,async transaction=>{
+   const snap=await transaction.get(productRef);
+   if(!snap.exists())throw new Error("المنتج غير موجود.");
+   const data=snap.data();
+   if(data.trackStock!==true)throw new Error("متابعة مخزون هذا المنتج غير مفعّلة.");
+   const previous=Number(data.stockQuantity);
+   if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
+   const next=previous+quantity;
+
+   transaction.update(productRef,{
+    stockQuantity:next,
+    updatedAt:serverTimestamp()
+   });
+   transaction.set(movementRef,{
+    productId,
+    productName:data.name||product.name,
+    type,
+    quantity,
+    previousQuantity:previous,
+    newQuantity:next,
+    reason,
+    createdAt:serverTimestamp(),
+    createdBy:manager.uid
+   });
+  });
+
+  $("movementQuantity").value="";
+  $("movementReason").value="";
+  message("movementMessage","تم تسجيل الحركة وتحديث الكمية بنجاح ✅","success");
+  await Promise.all([loadProducts(),loadMovements()]);
+ }catch(e){
+  console.error(e);
+  message("movementMessage",e.message||"تعذر تسجيل حركة المخزون.","error");
+ }finally{
+  $("saveMovement").disabled=false;
+  $("saveMovement").textContent="حفظ حركة المخزون";
+ }
+});
+
+// سجل الحركات
+async function loadMovements(){
+ const host=$("movementsList");
+ host.textContent="جاري تحميل سجل الحركات...";
+ try{
+  requireAdmin();
+  const snap=await getDocs(collection(db,"inventoryMovements"));
+  movementsCache=[];
+  snap.forEach(d=>movementsCache.push({id:d.id,...d.data()}));
+  movementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderMovements();
+ }catch(e){
+  console.error(e);
+  host.textContent="تعذر تحميل سجل الحركات. راجع قواعد Firestore.";
+ }
+}
+
+function renderMovements(){
+ const host=$("movementsList");
+ host.replaceChildren();
+ const list=movementsCache.slice(0,50);
+ if(!list.length){
+  host.textContent="لا توجد حركات مخزون مسجلة حتى الآن.";
+  host.className="empty";
+  return;
+ }
+ host.className="";
+ list.forEach(m=>{
+  const box=document.createElement("article");
+  box.className="item";
+  const title=document.createElement("b");
+  title.textContent=(m.type||"حركة مخزون")+" — "+(m.productName||"منتج");
+  const details=document.createElement("p");
+  details.textContent=
+   "الكمية المضافة: "+(m.quantity??"—")+
+   "\nقبل الحركة: "+(m.previousQuantity??"—")+
+   "\nبعد الحركة: "+(m.newQuantity??"—")+
+   "\nالسبب: "+(m.reason||"—")+
+   "\nالتاريخ: "+formatDate(m.createdAt);
+  box.append(title,details);
+  host.appendChild(box);
+ });
+}
+
 // الإعلانات
 function clearAnnouncementForm(){
- ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>{
-  $(id).value="";
- });
-
+ ["announcementId","announcementTitle","announcementDetails","announcementDiscount"].forEach(id=>$(id).value="");
  $("announcementImage").value="";
  $("announcementPreview").style.display="none";
  $("announcementPreview").removeAttribute("src");
@@ -1008,34 +1188,21 @@ $("cancelAnnouncementEdit").addEventListener("click",clearAnnouncementForm);
 $("saveAnnouncement").addEventListener("click",async()=>{
  try{
   requireAdmin();
-
   const id=$("announcementId").value;
   const title=$("announcementTitle").value.trim();
   const details=$("announcementDetails").value.trim();
   const discount=$("announcementDiscount").value.trim();
-
-  if(!title||!details){
-   alert("اكتب عنوان الإعلان والتفاصيل.");
-   return;
-  }
+  if(!title||!details){alert("اكتب عنوان الإعلان والتفاصيل.");return;}
 
   $("saveAnnouncement").disabled=true;
   $("saveAnnouncement").textContent="جاري الحفظ...";
-
   const selectedFile=$("announcementImage").files[0];
-  if(selectedFile){
-   announcementImageUrl=await uploadImage(selectedFile,"announcementUploadStatus");
-  }
+  if(selectedFile)announcementImageUrl=await uploadImage(selectedFile,"announcementUploadStatus");
 
   const data={
-   title,
-   details,
-   discount,
-   imageUrl:announcementImageUrl,
-   active:true,
-   updatedAt:serverTimestamp()
+   title,details,discount,imageUrl:announcementImageUrl,
+   active:true,updatedAt:serverTimestamp()
   };
-
   if(id){
    await updateDoc(doc(db,"announcements",id),data);
    message("globalMessage","تم تعديل الإعلان بنجاح.","success");
@@ -1044,7 +1211,6 @@ $("saveAnnouncement").addEventListener("click",async()=>{
    await addDoc(collection(db,"announcements"),data);
    message("globalMessage","تم نشر الإعلان بنجاح.","success");
   }
-
   clearAnnouncementForm();
   await loadAnnouncements();
  }catch(e){
@@ -1059,18 +1225,12 @@ $("saveAnnouncement").addEventListener("click",async()=>{
 async function loadAnnouncements(){
  const host=$("announcementsList");
  host.textContent="جاري تحميل الإعلانات...";
-
  try{
   requireAdmin();
   const snap=await getDocs(collection(db,"announcements"));
-
   announcementsCache=[];
   snap.forEach(d=>announcementsCache.push({id:d.id,...d.data()}));
-
-  announcementsCache.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
+  announcementsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   renderAnnouncements();
   renderDashboard();
  }catch(e){
@@ -1082,70 +1242,53 @@ async function loadAnnouncements(){
 function renderAnnouncements(){
  const host=$("announcementsList");
  host.replaceChildren();
-
  if(!announcementsCache.length){
   host.textContent="لا توجد إعلانات حتى الآن.";
   host.className="empty";
   return;
  }
-
  host.className="";
-
  announcementsCache.forEach(a=>{
   const box=document.createElement("article");
   box.className="item";
-
   if(a.imageUrl){
    const img=document.createElement("img");
    img.className="item-image";
-   img.src=a.imageUrl;
-   img.alt=a.title||"صورة الإعلان";
-   img.loading="lazy";
+   img.src=a.imageUrl;img.alt=a.title||"صورة الإعلان";img.loading="lazy";
    box.appendChild(img);
   }
-
   const title=document.createElement("b");
   title.textContent=a.title||"إعلان";
-
   const details=document.createElement("p");
   details.textContent=a.details||"";
-
   const discount=document.createElement("p");
   discount.textContent=a.discount||"";
-
   const state=document.createElement("span");
   state.className="pill";
   state.textContent=a.active===false?"مخفي":"ظاهر على الموقع";
-
   const actions=document.createElement("div");
   actions.className="item-actions";
 
   const edit=document.createElement("button");
   edit.className="btn secondary";
   edit.textContent="تعديل";
-
   edit.addEventListener("click",()=>{
    $("announcementId").value=a.id;
    $("announcementTitle").value=a.title||"";
    $("announcementDetails").value=a.details||"";
    $("announcementDiscount").value=a.discount||"";
-
    announcementImageUrl=a.imageUrl||"";
    $("announcementImage").value="";
    $("announcementPreview").style.display="none";
    $("announcementPreview").removeAttribute("src");
-
    if(announcementImageUrl){
     $("announcementPreview").src=announcementImageUrl;
     $("announcementPreview").style.display="block";
    }
-
    message("announcementUploadStatus",announcementImageUrl?"الصورة الحالية محفوظة. اختار صورة جديدة فقط لو عايز تغيرها.":"");
-
    $("announcementFormTitle").textContent="✏️ تعديل الإعلان";
    $("saveAnnouncement").textContent="حفظ التعديلات";
    $("cancelAnnouncementEdit").classList.remove("hidden");
-
    openTab("announcements");
    window.scrollTo({top:0,behavior:"smooth"});
   });
@@ -1153,13 +1296,11 @@ function renderAnnouncements(){
   const toggle=document.createElement("button");
   toggle.className="btn secondary";
   toggle.textContent=a.active===false?"إظهار":"إخفاء";
-
   toggle.addEventListener("click",async()=>{
    try{
     requireAdmin();
     await updateDoc(doc(db,"announcements",a.id),{
-     active:a.active===false,
-     updatedAt:serverTimestamp()
+     active:a.active===false,updatedAt:serverTimestamp()
     });
     await loadAnnouncements();
    }catch(e){
@@ -1171,10 +1312,8 @@ function renderAnnouncements(){
   const del=document.createElement("button");
   del.className="btn danger";
   del.textContent="حذف";
-
   del.addEventListener("click",async()=>{
    if(!confirm("هل تريد حذف الإعلان نهائيًا؟"))return;
-
    try{
     requireAdmin();
     await deleteDoc(doc(db,"announcements",a.id));

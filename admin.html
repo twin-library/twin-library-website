@@ -782,7 +782,6 @@ function renderOrders(){
 
      const order=orderSnap.data();
 
-     // لا نخصم إلا عند الانتقال إلى جاري التجهيز
      if(nextStatus!=="preparing"||order.stockDeducted===true){
       transaction.update(orderRef,{
        status:nextStatus,
@@ -817,6 +816,10 @@ function renderOrders(){
       throw new Error("الطلب لا يحتوي على معرّفات منتجات صالحة. لم يتم خصم أي مخزون.");
      }
 
+     if(skipped.length){
+      throw new Error("بعض عناصر الطلب لا تحتوي على معرّف منتج. لم يتم خصم المخزون: "+skipped.join("، "));
+     }
+
      const entries=[...quantities.entries()].map(([productId,quantity])=>({
       productId,
       quantity,
@@ -827,7 +830,6 @@ function renderOrders(){
      const productSnaps=[];
      const movementSnaps=[];
 
-     // قراءة جميع المستندات قبل تنفيذ أي كتابة
      for(const entry of entries){
       productSnaps.push(await transaction.get(entry.productRef));
       movementSnaps.push(await transaction.get(entry.movementRef));
@@ -846,7 +848,6 @@ function renderOrders(){
 
       const product=productSnap.data();
 
-      // الخدمات والمنتجات غير المتتبعة لا تخصم من المخزون
       if(product.trackStock!==true){
        skipped.push(product.name||entry.productId);
        continue;
@@ -879,7 +880,6 @@ function renderOrders(){
       });
      }
 
-     // تنفيذ الخصم وتسجيل كل حركة مخزون
      deductions.forEach(item=>{
       transaction.update(item.productRef,{
        stockQuantity:item.next,
@@ -1212,50 +1212,73 @@ function renderInventory(){
  $("inventoryOut").textContent=out.length;
  $("dashLowStock").textContent=low.length;
 
+ // عرض كل المنتجات في قائمة التوريد
  const select=$("movementProduct");
  const previous=select.value;
  select.replaceChildren();
+
  const first=document.createElement("option");
  first.value="";
  first.textContent="اختر منتجًا";
  select.appendChild(first);
- tracked.forEach(p=>{
+
+ productsCache.forEach(p=>{
   const option=document.createElement("option");
   option.value=p.id;
-  option.textContent=p.name+" — المتاح: "+p.stockQuantity;
+  option.textContent=isTracked(p)
+   ?p.name+" — المتاح: "+p.stockQuantity
+   :p.name+" — لم تتم متابعة مخزونه بعد";
   select.appendChild(option);
  });
- if(tracked.some(p=>p.id===previous))select.value=previous;
+
+ if(productsCache.some(p=>p.id===previous)){
+  select.value=previous;
+ }
 
  const host=$("inventoryList");
  host.replaceChildren();
+
  if(!tracked.length){
-  host.textContent="لا توجد منتجات مفعّل لها متابعة المخزون حتى الآن. فعّل المتابعة من نموذج إضافة أو تعديل المنتج.";
+  host.textContent="لا توجد منتجات مفعّل لها متابعة المخزون حتى الآن. يمكنك اختيار أي منتج من قائمة التوريد لإضافة أول كمية.";
   host.className="empty";
   return;
  }
+
  host.className="";
  tracked.forEach(p=>{
   const box=document.createElement("article");
   box.className="item";
+
   const head=document.createElement("div");
   head.className="item-top";
+
   const title=document.createElement("b");
   title.textContent=(p.emoji||"📦")+" "+p.name;
+
   const state=document.createElement("span");
   state.className="pill";
-  state.textContent=Number(p.stockQuantity)===0?"نفد المخزون":isLowStock(p)?"قارب على النفاد":"متوفر";
+  state.textContent=Number(p.stockQuantity)===0
+   ?"نفد المخزون"
+   :isLowStock(p)?"قارب على النفاد":"متوفر";
+
   head.append(title,state);
+
   const qty=document.createElement("p");
   qty.textContent=
    "الكمية الحالية: "+p.stockQuantity+
    "\nحد التنبيه: "+(p.lowStockThreshold??5)+
    "\nالقسم: "+(p.category||"—");
-  if(Number(p.stockQuantity)===0||isLowStock(p))qty.className="stock-low";
-  else qty.className="stock-good";
+
+  if(Number(p.stockQuantity)===0||isLowStock(p)){
+   qty.className="stock-low";
+  }else{
+   qty.className="stock-good";
+  }
+
   const button=document.createElement("button");
   button.className="btn secondary";
   button.textContent="إضافة كمية";
+
   button.addEventListener("click",()=>{
    $("movementType").value="توريد";
    updateMovementMode();
@@ -1264,6 +1287,7 @@ function renderInventory(){
    openTab("inventory");
    window.scrollTo({top:0,behavior:"smooth"});
   });
+
   box.append(head,qty,button);
   host.appendChild(box);
  });
@@ -1382,24 +1406,36 @@ $("saveMovement").addEventListener("click",async()=>{
    if(!productId)throw new Error("اختار المنتج أولاً.");
 
    const product=productsCache.find(p=>p.id===productId);
-   if(!product||!isTracked(product))throw new Error("المنتج غير موجود أو متابعة مخزونه غير مفعّلة.");
+   if(!product)throw new Error("المنتج غير موجود.");
 
    const productRef=doc(db,"products",productId);
    const movementRef=doc(collection(db,"inventoryMovements"));
 
    await runTransaction(db,async transaction=>{
     const snap=await transaction.get(productRef);
+
     if(!snap.exists())throw new Error("المنتج غير موجود.");
+
     const data=snap.data();
-    if(data.trackStock!==true)throw new Error("متابعة مخزون هذا المنتج غير مفعّلة.");
-    const previous=Number(data.stockQuantity);
-    if(!Number.isInteger(previous)||previous<0)throw new Error("كمية المخزون الحالية غير صحيحة.");
+    const wasTracked=data.trackStock===true;
+
+    const previous=wasTracked?Number(data.stockQuantity):0;
+
+    if(!Number.isInteger(previous)||previous<0){
+     throw new Error("كمية المخزون الحالية غير صحيحة.");
+    }
+
     const next=previous+quantity;
 
     transaction.update(productRef,{
+     trackStock:true,
      stockQuantity:next,
+     lowStockThreshold:wasTracked
+      ?Number(data.lowStockThreshold??5)
+      :5,
      updatedAt:serverTimestamp()
     });
+
     transaction.set(movementRef,{
      productId,
      productName:data.name||product.name,
@@ -1412,6 +1448,7 @@ $("saveMovement").addEventListener("click",async()=>{
      createdBy:manager.uid
     });
    });
+
   }else if(type==="إرجاع يدوي"){
    const orderId=$("returnOrder").value;
    const productId=$("returnProduct").value;

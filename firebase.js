@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
@@ -10,17 +9,21 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
   collection,
   addDoc,
   getDocs,
+  getDocsFromCache,
   query,
   where,
   serverTimestamp,
   updateDoc,
   deleteDoc,
   doc,
-  getDoc
+  getDoc,
+  getDocFromCache
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -35,7 +38,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+
+export const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({
+    tabManager: persistentMultipleTabManager()
+  })
+});
 
 export {
   createUserWithEmailAndPassword,
@@ -45,11 +53,13 @@ export {
   collection,
   addDoc,
   getDocs,
+  getDocsFromCache,
   query,
   where,
   serverTimestamp,
   updateDoc,
   deleteDoc,
   doc,
-  getDoc
+  getDoc,
+  getDocFromCache
 };

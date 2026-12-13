@@ -111,6 +111,7 @@ footer p{color:#c9c1dc}
 .phone-box input{background:white}
 #recaptcha-container{margin:10px 0;min-height:10px;overflow:hidden}
 .auth-note{font-size:11px;color:var(--muted);margin:5px 0}
+.offline-note{background:#fff2c5;color:#694d00;border-radius:10px;padding:8px 11px;font-size:11px;margin:8px 0}
 [hidden]{display:none!important}
 @media(min-width:650px){
  .quick-grid{grid-template-columns:repeat(4,1fr)}
@@ -216,6 +217,7 @@ footer p{color:#c9c1dc}
 <div class="section-title">
  <h2>🛍️ منتجات وخدمات المكتبة</h2>
  <p id="productsSubtitle">اختار المنتج أو الخدمة واضفها للسلة</p>
+ <p id="productsOfflineNote" class="offline-note" hidden>أنت غير متصل حاليًا. المعروض هو آخر بيانات منتجات تم حفظها على هذا الجهاز.</p>
 </div>
 <input id="search" class="search" type="search" placeholder="🔎 دور على منتج أو خدمة...">
 <div class="products" id="productGrid"></div>
@@ -247,6 +249,7 @@ footer p{color:#c9c1dc}
 </div>
 <div class="account-card">
  <div id="ordersLoginNotice" class="account-status">سجل الدخول أولًا لعرض طلباتك.</div>
+ <p id="ordersOfflineNote" class="offline-note" hidden>أنت غير متصل. الطلبات المعروضة من آخر مزامنة محفوظة على هذا الجهاز، وقد لا تشمل أحدث التغييرات.</p>
  <button class="btn" onclick="trackOrders()">تحديث وعرض طلباتي</button>
  <div id="ordersStatus" aria-live="polite"></div>
 </div>
@@ -342,7 +345,7 @@ footer p{color:#c9c1dc}
 import {
  auth,db,
  createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,
- collection,addDoc,getDocs,query,where,serverTimestamp
+ collection,addDoc,getDocs,getDocsFromCache,query,where,serverTimestamp
 } from "./firebase.js";
 
 import {
@@ -364,6 +367,28 @@ let confirmationResult=null;
 let recaptchaVerifier=null;
 
 const $=id=>document.getElementById(id);
+
+/* قراءة البيانات من السيرفر، والرجوع لنسخة الجهاز عند انقطاع الاتصال */
+async function getOfflineReadyDocs(reference){
+ if(!navigator.onLine){
+  try{
+   const snapshot=await getDocsFromCache(reference);
+   return {snapshot,offline:true};
+  }catch(cacheError){
+   console.warn("لا توجد نسخة محفوظة من البيانات:",cacheError);
+   throw cacheError;
+  }
+ }
+
+ try{
+  const snapshot=await getDocs(reference);
+  return {snapshot,offline:false};
+ }catch(networkError){
+  console.warn("تعذر جلب البيانات من السيرفر، محاولة القراءة من الذاكرة:",networkError);
+  const snapshot=await getDocsFromCache(reference);
+  return {snapshot,offline:true};
+ }
+}
 
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
@@ -617,10 +642,11 @@ onAuthStateChanged(auth,user=>{
   $("loggedInControls").hidden=true;
   showMessage("ordersLoginNotice","سجل الدخول أولًا لعرض طلباتك.");
   showMessage("ordersStatus","");
+  $("ordersOfflineNote").hidden=true;
  }
 });
 
-/* عرض طلبات العميل */
+/* عرض طلبات العميل: من السيرفر أو من نسخة الجهاز المحفوظة */
 window.trackOrders=async()=>{
  if(!currentUser){
   alert("سجل الدخول أولًا علشان تقدر تشوف طلباتك.");
@@ -629,9 +655,10 @@ window.trackOrders=async()=>{
  }
 
  showMessage("ordersStatus","جاري تحميل طلباتك...");
+ $("ordersOfflineNote").hidden=true;
 
  try{
-  const result=await getDocs(
+  const {snapshot:result,offline}=await getOfflineReadyDocs(
    query(collection(db,"orders"),where("userId","==",currentUser.uid))
   );
 
@@ -646,8 +673,12 @@ window.trackOrders=async()=>{
   const host=$("ordersStatus");
   host.replaceChildren();
 
+  if(offline)$("ordersOfflineNote").hidden=false;
+
   if(!orders.length){
-   showMessage("ordersStatus","لا توجد طلبات مسجلة في حسابك حتى الآن.");
+   showMessage("ordersStatus",offline
+    ?"لا توجد طلبات محفوظة على هذا الجهاز حتى الآن. اتصل بالإنترنت وافتح طلباتك أولًا."
+    :"لا توجد طلبات مسجلة في حسابك حتى الآن.");
    return;
   }
 
@@ -682,7 +713,9 @@ window.trackOrders=async()=>{
   });
  }catch(e){
   console.error(e);
-  showMessage("ordersStatus","تعذر تحميل الطلبات. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.");
+  showMessage("ordersStatus",!navigator.onLine
+   ?"لا توجد نسخة محفوظة من طلباتك على هذا الجهاز. اتصل بالإنترنت وافتح صفحة طلباتي مرة واحدة لتحميلها."
+   :"تعذر تحميل الطلبات. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.");
  }
 };
 
@@ -797,7 +830,7 @@ window.overlayClick=e=>{
 };
 
 /* =====================================================
-   حفظ الطلب: productId + الاسم + الكمية + السعر
+   حفظ الطلب: لا يتم إرسال أو تأكيد الطلب بدون اتصال
    لا يتم خصم المخزون من صفحة الزوار
    ===================================================== */
 
@@ -813,6 +846,10 @@ window.sendOrder=async()=>{
   window.closeCart();
   showPage("accountPage");
   return;
+ }
+
+ if(!navigator.onLine){
+  return alert("أنت غير متصل بالإنترنت. لم يتم إرسال الطلب أو حفظه. اتصل بالإنترنت ثم حاول مرة أخرى.");
  }
 
  const customer=$("customerName").value.trim();
@@ -888,7 +925,7 @@ window.sendOrder=async()=>{
 
  }catch(e){
   console.error(e);
-  alert("لم نتمكن من حفظ الطلب. تأكد من اتصال الإنترنت وقواعد قاعدة البيانات.\n"+e.message);
+  alert("لم نتمكن من تأكيد حفظ الطلب. تأكد من اتصال الإنترنت، وافتح صفحة طلباتي قبل إعادة المحاولة للتأكد من عدم تسجيل الطلب بالفعل.\n"+e.message);
  }finally{
   button.disabled=false;
   button.textContent="حفظ الطلب وإرساله على واتساب 📲";
@@ -976,16 +1013,16 @@ function renderProducts(products){
   card.append(imageBox,title,description,bottom);
   grid.appendChild(card);
  });
-
  filterProducts();
 }
 
 async function loadProducts(){
  const grid=$("productGrid");
  grid.innerHTML='<p class="empty">جاري تحميل منتجات المكتبة...</p>';
+ $("productsOfflineNote").hidden=true;
 
  try{
-  const snap=await getDocs(collection(db,"products"));
+  const {snapshot:snap,offline}=await getOfflineReadyDocs(collection(db,"products"));
 
   storeProducts=[];
 
@@ -996,15 +1033,21 @@ async function loadProducts(){
 
   storeProducts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
+  if(offline)$("productsOfflineNote").hidden=false;
+
   if(storeProducts.length){
    renderProducts(storeProducts);
   }else{
-   grid.innerHTML='<p class="empty">لا توجد منتجات مضافة حاليًا. تابعونا، هنضيف منتجات جديدة قريبًا 💜</p>';
+   grid.innerHTML=offline
+    ?'<p class="empty">لا توجد منتجات محفوظة على هذا الجهاز. اتصل بالإنترنت وافتح صفحة المنتجات أولًا لتحميلها.</p>'
+    :'<p class="empty">لا توجد منتجات مضافة حاليًا. تابعونا، هنضيف منتجات جديدة قريبًا 💜</p>';
    $("noResults").hidden=true;
   }
  }catch(e){
   console.error("تعذر تحميل المنتجات:",e);
-  grid.innerHTML='<p class="empty">تعذر تحميل المنتجات حاليًا. حاول تحديث الصفحة.</p>';
+  grid.innerHTML=!navigator.onLine
+   ?'<p class="empty">لا توجد نسخة محفوظة من المنتجات على هذا الجهاز. اتصل بالإنترنت وافتح التطبيق مرة لتحميل المنتجات.</p>'
+   :'<p class="empty">تعذر تحميل المنتجات حاليًا. حاول تحديث الصفحة.</p>';
  }
 }
 
@@ -1045,12 +1088,12 @@ document.querySelectorAll(".category").forEach(b=>{
  });
 });
 
-/* تحميل الإعلانات وصورها من Firestore */
+/* تحميل الإعلانات وصورها من Firestore أو من النسخة المحفوظة */
 async function loadAnnouncements(){
  const area=$("announcementsArea");
 
  try{
-  const snap=await getDocs(collection(db,"announcements"));
+  const {snapshot:snap,offline}=await getOfflineReadyDocs(collection(db,"announcements"));
 
   announcements=[];
 
@@ -1136,6 +1179,13 @@ $("year").textContent=new Date().getFullYear();
 updateCart();
 loadProducts();
 loadAnnouncements();
+
+/* عند عودة الإنترنت، أعد تحميل أحدث بيانات المنتجات والإعلانات */
+window.addEventListener("online",()=>{
+ loadProducts();
+ loadAnnouncements();
+ if(currentUser && $("ordersPage").classList.contains("active"))trackOrders();
+});
 </script>
 
 <script>

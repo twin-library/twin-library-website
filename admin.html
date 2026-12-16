@@ -26,10 +26,46 @@ input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e4deef;bord
 .connection-banner{position:sticky;top:0;z-index:50;padding:10px 14px;text-align:center;font-weight:700;font-size:13px;border-bottom:1px solid #ddd}
 .connection-banner.online{background:#e9f8ef;color:#176b36}
 .connection-banner.offline{background:#fff2d9;color:#805000}
+
+/* ===== الهوية الرمضانية - مكتبة التوأم ===== */
+.ramadan-admin{
+  position:relative;isolation:isolate;overflow:hidden;min-height:82px;
+  display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px);
+  padding:12px 16px;text-align:center;color:#ffe9ad;
+  background:radial-gradient(circle at 50% -60%,#7652a8 0,#392653 48%,#211536 100%);
+  border-bottom:3px solid #d9b45f;
+}
+.ramadan-admin:before,.ramadan-admin:after{
+  content:"✦  ✧  ☪  ✧  ✦";position:absolute;z-index:-1;color:#f6d98b;
+  opacity:.25;letter-spacing:10px;white-space:nowrap;font-size:20px
+}
+.ramadan-admin:before{top:0;right:8px}
+.ramadan-admin:after{bottom:0;left:8px}
+.ramadan-admin .lantern{font-size:30px;filter:drop-shadow(0 0 8px #ffd66b);transform-origin:top center;animation:ramadanSwing 3s ease-in-out infinite alternate}
+.ramadan-admin .lantern:last-child{animation-delay:.65s}
+.ramadan-admin-title{font-size:16px;font-weight:bold;line-height:1.5;text-shadow:0 2px 8px #120b20}
+.ramadan-admin-title small{display:block;color:#f5c9e8;font-size:11px;font-weight:normal}
+.ramadan-greeting{margin:12px 0;padding:10px 14px;text-align:center;border:1px solid #e7cf91;border-radius:13px;color:#72501b;background:linear-gradient(110deg,#fff8e7,#fff1ce,#fff9eb);font-size:13px;font-weight:bold}
+@keyframes ramadanSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+header{border-bottom:3px solid #d9b45f}
+.btn{box-shadow:0 3px 8px #713cf41c;transition:transform .15s,filter .15s}
+.btn:active,.quick-button:active,.tab:active{transform:scale(.98)}
+.tab.active{box-shadow:0 3px 9px #713cf433}
+.welcome{border:1px solid #e7cf91;position:relative;overflow:hidden}
+.welcome:after{content:"☪ ✦";position:absolute;left:14px;bottom:-12px;font-size:48px;color:#fff;opacity:.2}
+.card h2{color:#382653}
+@media(prefers-reduced-motion:reduce){.ramadan-admin .lantern{animation:none}.btn{transition:none}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap"><h1>📚 لوحة إدارة مكتبة التوأم</h1><p>نظام الإدارة والكاشير والمبيعات والمخزون والمرتجعات</p></div></header>
+<div class="ramadan-admin">
+  <span class="lantern" aria-hidden="true">🏮</span>
+  <div class="ramadan-admin-title">🌙 رمضان كريم من مكتبة التوأم 💜<small>كل اللي محتاجه في مكان واحد</small></div>
+  <span class="lantern" aria-hidden="true">🏮</span>
+</div>
+<div class="ramadan-greeting">✨ أهلاً بيك في إدارة مكتبة التوأم — ربنا يجعل أيامكم كلها خير وبركة ✨</div>
 <div id="connectionStatus" class="connection-banner online">متصل بالإنترنت — البيانات يتم تحديثها من Firebase.</div>
 <main>
 <section class="card" id="loginBox"><h2>🔐 دخول المدير</h2><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="loginBtn">تسجيل الدخول</button><hr><button class="btn secondary" id="googleLoginBtn">G الدخول باستخدام Google</button><p id="loginMessage" class="error"></p></section>

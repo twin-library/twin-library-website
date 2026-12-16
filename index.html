@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#713cf4">
+<meta name="theme-color" content="#211b36">
 <meta name="description" content="مكتبة التوأم - أبيس الإسكندرية">
 <link rel="manifest" href="./manifest.json">
 <title>مكتبة التوأم | الموقع الرسمي</title>
@@ -16,6 +16,124 @@ button,input{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
 .top{background:#211b36;color:white;text-align:center;padding:7px;font-size:12px}
+
+/* ===== زينة رمضان - مكتبة التوأم ===== */
+.ramadan-decoration{
+ position:relative;
+ overflow:hidden;
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:24px;
+ padding:12px;
+ color:#ffe8a3;
+ background:linear-gradient(110deg,#211536,#493078,#211536);
+ border-bottom:3px solid #e7bd62;
+ text-align:center;
+}
+.ramadan-decoration::before{
+ content:"✦  ✧  ✦  ✧  ✦  ✧  ✦";
+ position:absolute;
+ top:2px;
+ left:0;
+ right:0;
+ opacity:.35;
+ font-size:15px;
+ letter-spacing:8px;
+ white-space:nowrap;
+}
+.ramadan-lantern{
+ font-size:32px;
+ display:inline-block;
+ transform-origin:top center;
+ animation:lanternSwing 3s ease-in-out infinite alternate;
+ filter:drop-shadow(0 0 7px #ffd66b);
+ position:relative;
+ z-index:1;
+}
+.ramadan-lantern:last-child{animation-delay:.7s}
+.ramadan-title{
+ font-size:15px;
+ font-weight:bold;
+ color:#ffe9a8;
+ position:relative;
+ z-index:1;
+}
+.ramadan-title small{
+ display:block;
+ font-size:10px;
+ color:#f6c5e8;
+ font-weight:normal;
+}
+@keyframes lanternSwing{
+ from{transform:rotate(-10deg)}
+ to{transform:rotate(10deg)}
+}
+
+/* زينة رمضان داخل الواجهة الرئيسية */
+.hero{
+ position:relative;
+ isolation:isolate;
+}
+.hero::before{
+ content:"☪";
+ position:absolute;
+ top:12px;
+ left:18px;
+ font-size:64px;
+ color:#ffe49a;
+ opacity:.25;
+ z-index:-1;
+ transform:rotate(-12deg);
+}
+.hero::after{
+ content:"✦  ✧  ✦  ✧  ✦";
+ position:absolute;
+ top:100px;
+ left:12px;
+ color:#ffe9a8;
+ opacity:.4;
+ font-size:19px;
+ letter-spacing:9px;
+ pointer-events:none;
+ z-index:0;
+}
+.ramadan-hero-decoration{
+ position:absolute;
+ top:12px;
+ right:15px;
+ font-size:17px;
+ color:#ffe8a3;
+ opacity:.85;
+ pointer-events:none;
+ animation:starTwinkle 2s ease-in-out infinite alternate;
+}
+.ramadan-hero-decoration span:nth-child(2){
+ display:inline-block;
+ animation:starTwinkle 1.5s ease-in-out infinite alternate;
+ animation-delay:.5s;
+}
+@keyframes starTwinkle{
+ from{opacity:.35;transform:scale(.85)}
+ to{opacity:1;transform:scale(1.15)}
+}
+.ramadan-greeting{
+ display:inline-block;
+ margin-top:13px;
+ padding:5px 13px;
+ border:1px solid #ffe49a80;
+ border-radius:30px;
+ color:#ffe9a8;
+ background:#21153635;
+ font-size:12px;
+ font-weight:bold;
+}
+@media(prefers-reduced-motion:reduce){
+ .ramadan-lantern,.ramadan-hero-decoration,
+ .ramadan-hero-decoration span{animation:none!important}
+}
+
 header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0000000b}
 .header-inner{max-width:850px;margin:auto;padding:10px 15px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:9px;font-weight:bold;font-size:18px}
@@ -126,6 +244,16 @@ footer p{color:#c9c1dc}
 <body>
 <div class="top">🚚 توصيل الطلبات للمنازل بـ 20 جنيه داخل أبيس</div>
 
+<!-- شريط رمضان -->
+<div class="ramadan-decoration">
+ <span class="ramadan-lantern">🏮</span>
+ <div class="ramadan-title">
+  🌙 رمضان كريم من مكتبة التوأم 💜
+  <small>كل اللي محتاجه في مكان واحد</small>
+ </div>
+ <span class="ramadan-lantern">🏮</span>
+</div>
+
 <header>
 <div class="header-inner">
  <div class="brand"><span class="logo">📚</span><span>مكتبة التوأم</span></div>
@@ -135,7 +263,9 @@ footer p{color:#c9c1dc}
 
 <section class="page active" id="homePage">
 <div class="hero">
+ <div class="ramadan-hero-decoration">☪ <span>✦ ✧ ✦</span></div>
  <span class="tag">✨ أهلاً بيك في مكتبة التوأم</span>
+ <div class="ramadan-greeting">🌙 رمضان كريم وكل سنة وأنتم طيبين 💜</div>
  <h1>كل اللي محتاجه...<br>هتلاقيه عندنا 💜</h1>
  <p>أدوات مدرسية ومكتبية وكتب وألعاب وهدايا وخدمات متنوعة. اختار اللي محتاجه واطلب بسهولة.</p>
  <div class="hero-art">🎒 ✏️ 📚 🎁 🎮</div>
